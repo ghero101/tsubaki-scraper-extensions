@@ -798,7 +798,48 @@ fn get_chapters(series_id, auth) {
 /// Get page image URLs for a chapter.
 /// Fetches the HTML reader page and extracts the images JSON from an inline <script> tag.
 /// Chapter ID format: {slug}|{hid}|{chap}
+/// Chapter number from a legacy "{slug}/chapter-{n}" id: "chapter-28" -> 28,
+/// "chapter-12-5" -> 12.5, "chapter-40-hiatus" -> 40. Returns "" if none.
+fn legacy_chapter_number(rest) {
+    let m = regex_find("chapter-[0-9]+([.-][0-9]+)?", rest);
+    if m == () || m == "" { return ""; }
+    let n = m.sub_string(8);
+    n.replace("-", ".");
+    n
+}
+
+/// Resolve a chapter stored in the older "{slug}/chapter-{n}" form (or a
+/// comick reader URL) to the current "slug|hid|chap" id through the chapter
+/// list. Prod 2026-11-28: ~1,300 download attempts a day failed on these
+/// with "Invalid chapter_id format" and were retried 5 times each.
+fn resolve_legacy_chapter(chapter_id) {
+    let id = chapter_id;
+    if id.contains("/comic/") { id = id.split("/comic/")[1]; }
+    let slash = id.index_of("/");
+    if slash <= 0 { return ""; }
+    let slug = id.sub_string(0, slash);
+    let num = legacy_chapter_number(id.sub_string(slash + 1));
+    if num == "" { return ""; }
+    let want = parse_float(num);
+    for ch in get_chapters(slug, ()) {
+        if parse_float(ch.number) == want { return ch.id; }
+    }
+    ""
+}
+
 fn get_chapter_pages(chapter_id, auth) {
+    if !chapter_id.contains("|") {
+        // Another site's reader URL was routed here; ComicK can't serve it.
+        if chapter_id.starts_with("http") && !chapter_id.contains("comick") {
+            throw `Invalid chapter_id format: "${chapter_id}" is another site's chapter URL, not a ComicK chapter`;
+        }
+        let resolved = resolve_legacy_chapter(chapter_id);
+        if resolved != "" {
+            let r = resolved.split("|");
+            return fetch_pages_from_html(r[0], r[1], r[2]);
+        }
+    }
+
     // Parse compound ID
     let parts = chapter_id.split("|");
     if parts.len() < 3 {
