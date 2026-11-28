@@ -465,7 +465,14 @@ fn get_chapter_pages(chapter_id, auth) {
         return pages;
     }
     let data = json_parse(raw);
-    if type_of(data) != "map" || data["images"] == () { return pages; }
+    if type_of(data) != "map" { return pages; }
+    // Novels on RoliaScan serve text chapters. There is nothing to put in a
+    // CBZ, so say so instead of returning no pages (which reads as a site
+    // change and was retried ~1,800 times a day for one novel on prod).
+    if data["chapter_type"] == "text" {
+        throw `RoliaScan chapter ${cid} is a text chapter (novel), not images — link a comic source for this series`;
+    }
+    if data["images"] == () { return pages; }
 
     let idx = 0;
     for img in data["images"] {

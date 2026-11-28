@@ -1,6 +1,6 @@
 {
-  "version": 104,
-  "updated_at": "2026-11-26T12:50:42Z",
+  "version": 106,
+  "updated_at": "2026-11-28T16:14:42Z",
   "addons": [
     {
       "id": "asurascans",
@@ -805,16 +805,16 @@
     {
       "id": "roliascan",
       "name": "RoliaScan",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Scraper for RoliaScan manga scanlation site.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/roliascan/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/roliascan/manifest.json",
-      "latest_version": "1.2.0",
+      "latest_version": "1.2.1",
       "versions": {
         "1.1.6": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-1-6.zip",
@@ -849,6 +849,11 @@
         "1.2.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-0.zip",
           "released_at": "2026-11-12T13:10:35Z",
+          "changelog": "Updated"
+        },
+        "1.2.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-1.zip",
+          "released_at": "2026-11-28T16:14:42Z",
           "changelog": "Updated"
         }
       },
@@ -1321,16 +1326,16 @@
     {
       "id": "comick",
       "name": "ComicK",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "ComicK - Massive manga, manhwa, and manhua library with multi-language support",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/comick-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comick-rhai/comick-rhai_1-2-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comick-rhai/comick-rhai_1-2-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/comick-rhai/manifest.json",
-      "latest_version": "1.2.0",
+      "latest_version": "1.2.1",
       "versions": {
         "1.0.3": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comick-rhai/comick-rhai_1-0-3.zip",
@@ -1360,6 +1365,11 @@
         "1.2.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comick-rhai/comick-rhai_1-2-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.2.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comick-rhai/comick-rhai_1-2-1.zip",
+          "released_at": "2026-11-28T16:14:42Z",
           "changelog": "Updated"
         }
       }
