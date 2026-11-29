@@ -49,10 +49,9 @@ fn get_headers() {
     }
 }
 
-/// Recognise CF challenge HTML. Ravenscans isn't currently CF-protected, but
-/// the sibling Flavor sites (arenascans, hivetoons) are — if Raven flips over
-/// later, this catches it instead of returning a useless challenge page that
-/// downstream parsing would treat as a "no results" empty payload.
+/// Recognise CF challenge HTML. Raven is CF-protected since late 2026 (the
+/// cloud box gets 403 on every page); this catches a challenge page that
+/// downstream parsing would otherwise treat as a "no results" empty payload.
 fn is_cloudflare_page(html) {
     if html == () || html == "" { return true; }
     if html.contains("Just a moment") && html.contains("_cf_chl_opt") { return true; }
@@ -1098,6 +1097,41 @@ fn get_chapters(series_id, auth) {
 
 /// Get page image URLs for a chapter
 /// Flavor/MangaStream themes use #readerarea img or ts_reader.run() JSON
+/// Fetch a chapter page and the headers its images need. Raven's image CDN
+/// (cdn1.ravenscans.org) sits behind the same Cloudflare zone as the site:
+/// once the page needs FlareSolverr, a bare image request gets 403 (prod
+/// 2026-11-29: every page of 46 chapters). The clearance cookie is scoped to
+/// .ravenscans.org and tied to the solver's user agent, so pass both on.
+fn fetch_page_session(url) {
+    let hdrs = #{ "Referer": url };
+    try {
+        let html = http_get_with_headers(url, get_headers());
+        if html.len() > 500 && !is_cloudflare_page(html) {
+            return #{ html: html, headers: hdrs };
+        }
+    } catch {}
+    if flaresolverr_is_available() {
+        try {
+            let res = flaresolverr_get_cookies(url, 60000);
+            let html = res["html"];
+            if html != () && html.len() > 500 && !is_cloudflare_page(html) {
+                let parts = [];
+                if res["cookies"] != () {
+                    for c in res["cookies"] {
+                        if c["name"] != () && c["value"] != () {
+                            parts.push(`${c["name"]}=${c["value"]}`);
+                        }
+                    }
+                }
+                if parts.len() > 0 { hdrs["Cookie"] = join(parts, "; "); }
+                if res["user_agent"] != () && res["user_agent"] != "" { hdrs["User-Agent"] = res["user_agent"]; }
+                return #{ html: html, headers: hdrs };
+            }
+        } catch {}
+    }
+    #{ html: fetch_html(url), headers: hdrs }
+}
+
 fn get_chapter_pages(chapter_id, auth) {
     let url = chapter_id;
 
@@ -1105,7 +1139,9 @@ fn get_chapter_pages(chapter_id, auth) {
         url = make_absolute_url(chapter_id);
     }
 
-    let html = fetch_html(url);
+    let session = fetch_page_session(url);
+    let html = session["html"];
+    let page_hdrs = session["headers"];
 
     if html == "" {
         return [];
@@ -1134,9 +1170,7 @@ fn get_chapter_pages(chapter_id, auth) {
                     pages.push(#{
                         index: idx,
                         url: clean_url,
-                        headers: #{
-                            "Referer": url
-                        },
+                        headers: page_hdrs,
                         referer: url
                     });
                     idx += 1;
@@ -1171,9 +1205,7 @@ fn get_chapter_pages(chapter_id, auth) {
                         pages.push(#{
                             index: idx,
                             url: full_url,
-                            headers: #{
-                                "Referer": url
-                            },
+                            headers: page_hdrs,
                             referer: url
                         });
                         idx += 1;
@@ -1201,9 +1233,7 @@ fn get_chapter_pages(chapter_id, auth) {
                     pages.push(#{
                         index: idx,
                         url: clean_url,
-                        headers: #{
-                            "Referer": url
-                        },
+                        headers: page_hdrs,
                         referer: url
                     });
                     idx += 1;
