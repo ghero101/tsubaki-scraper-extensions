@@ -431,7 +431,19 @@ fn resolve_chapter_id(url) {
         let segs = legacy.split("/");
         let slug = segs[2];
         let num = segs[3].sub_string(8);
-        let manga_id = manga_id_for(`${BASE_URL}/manga/${slug}/`);
+        // Old roliascann.com ids carry the slug the series had then. When
+        // the series page 404s the series is gone from the site (or renamed),
+        // and every retry gives the same empty answer: prod 2026-11-28 spent
+        // ~1,000 attempts a day on two such series as "NO_PAGES". Say so.
+        let manga_id = "";
+        try {
+            let html = http_get_with_headers(`${BASE_URL}/manga/${slug}/`, get_headers());
+            manga_id = trailing_number(regex_find("data-manga-id=\"\\d+\"", html));
+        } catch (err) {
+            if `${err}`.contains("HTTP 404") {
+                throw `RoliaScan no longer lists the series '${slug}' (HTTP 404) — relink this series to its current RoliaScan page or another source`;
+            }
+        }
         if manga_id != "" {
             for c in fetch_all_chapters(manga_id) {
                 if `${c["chapter"]}` == num { return `${c["id"]}`; }
