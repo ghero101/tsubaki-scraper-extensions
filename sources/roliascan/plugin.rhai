@@ -40,7 +40,12 @@ fn get_source_info() {
 // (mangalist.js): POST {page, search, sort, ...filters} -> array of
 // {id, title, url, cover, status, type, year, description}. 24 per page,
 // an empty array past the last page. No JS rendering or auth needed.
-fn load_catalog(page, search, sort) {
+// Novels are listed in the same catalogue but serve text chapters, which
+// cannot become a CBZ. They are left out so source matching never links a
+// comic to its novel (prod 2026-11-29: "Overgeared" matched the novel and
+// queued 1,564 text chapters that could only fail). Returns the comics and
+// the raw row count, which decides whether another page exists.
+fn load_catalog_page(page, search, sort) {
     let p = if page == () || page < 1 { 1 } else { page };
     let body = json_stringify(#{
         page: p,
@@ -59,16 +64,17 @@ fn load_catalog(page, search, sort) {
     try {
         raw = http_post_json_with_headers(`${BASE_URL}/wp-json/manga/v1/load`, body, headers);
     } catch {
-        return [];
+        return #{ series: [], raw: 0 };
     }
     let data = json_parse(raw);
-    if type_of(data) != "array" { return []; }
+    if type_of(data) != "array" { return #{ series: [], raw: 0 }; }
 
     let series = [];
     for item in data {
         let url = item["url"];
         let title = item["title"];
         if url == () || url == "" || title == () || title == "" { continue; }
+        if item["type"] != () && `${item["type"]}`.to_lower().contains("novel") { continue; }
         let status = ();
         let s = item["status"];
         if s != () {
@@ -94,7 +100,11 @@ fn load_catalog(page, search, sort) {
             extra: #{ roliascan_id: `${item["id"]}`, type: item["type"] }
         });
     }
-    series
+    #{ series: series, raw: data.len() }
+}
+
+fn load_catalog(page, search, sort) {
+    load_catalog_page(page, search, sort)["series"]
 }
 
 // String replace that works whichever `replace` overload Rhai resolves
@@ -121,8 +131,8 @@ fn html_unescape(s) {
 }
 
 fn search_series(query, page, auth) {
-    let series = load_catalog(page, query, "post_desc");
-    #{ series: series, has_more: series.len() >= 24, total: series.len() }
+    let res = load_catalog_page(page, query, "post_desc");
+    #{ series: res["series"], has_more: res["raw"] >= 24, total: res["series"].len() }
 }
 
 fn get_series(id_or_url, auth) {
@@ -369,6 +379,9 @@ fn get_chapters(series_id, auth) {
     for c in raw {
         let num = c["chapter"];
         if num == () || num == "" { continue; }
+        // A text (novel) chapter has no images to download; listing it only
+        // queues a download that fails with "is a text chapter".
+        if c["chapter_type"] == "text" { continue; }
         num = `${num}`;
         let g = if c["group_name"] == () { "" } else { c["group_name"] };
         let score = group_counts[g];
@@ -416,6 +429,44 @@ fn page_headers(referer) {
     }
 }
 
+// Old roliascann.com chapter ids look like /read/<slug>/chapter-<num>.
+// Returns [slug, num], or () for any other shape.
+fn legacy_chapter(url) {
+    let legacy = regex_find("/read/[^/]+/chapter-[0-9.]+", url);
+    if legacy == () || legacy == "" { return (); }
+    let segs = legacy.split("/");
+    [segs[2], segs[3].sub_string(8)]
+}
+
+// The old roliascann.com domain still serves its reader pages, with the
+// images inline (<div class="manga-child-the-content"><img src=...>). Many
+// series and renumbered chapters that roliascan.com dropped are still there:
+// prod 2026-11-29 retried ~1,000 such chapters as NO_PAGES.
+fn legacy_pages(slug, num) {
+    let pages = [];
+    let html = "";
+    try {
+        html = http_get_with_headers(`https://roliascann.com/read/${slug}/chapter-${num}`, get_headers());
+    } catch {
+        return pages;
+    }
+    let seen = #{};
+    let idx = 0;
+    for img in html_select(html, ".manga-child-the-content img") {
+        let src = element_attr(img, "src").trim();
+        if src == "" || !src.starts_with("http") || seen.contains(src) { continue; }
+        seen[src] = true;
+        pages.push(#{
+            index: idx,
+            url: src,
+            referer: "https://roliascann.com/",
+            headers: page_headers("https://roliascann.com/")
+        });
+        idx += 1;
+    }
+    pages
+}
+
 // Resolve a stored chapter id/URL to the site's numeric chapter id.
 // Current URLs end in ".../ch{N}-{id}/". Pre-redesign URLs
 // (".../read/{slug}/chapter-{N}") now redirect to an unrelated chapter, so
@@ -426,23 +477,19 @@ fn resolve_chapter_id(url) {
         let parts = m.split("-");
         return rep(parts[parts.len() - 1], "/", "");
     }
-    let legacy = regex_find("/read/[^/]+/chapter-[0-9.]+", url);
-    if legacy != () && legacy != "" {
-        let segs = legacy.split("/");
-        let slug = segs[2];
-        let num = segs[3].sub_string(8);
-        // Old roliascann.com ids carry the slug the series had then. When
-        // the series page 404s the series is gone from the site (or renamed),
-        // and every retry gives the same empty answer: prod 2026-11-28 spent
-        // ~1,000 attempts a day on two such series as "NO_PAGES". Say so.
+    let legacy = legacy_chapter(url);
+    if legacy != () {
+        let slug = legacy[0];
+        let num = legacy[1];
+        // Old roliascann.com ids carry the slug the series had then. Look the
+        // chapter up on the current site by number; when the series or the
+        // number is gone there, the caller falls back to the old domain.
         let manga_id = "";
         try {
             let html = http_get_with_headers(`${BASE_URL}/manga/${slug}/`, get_headers());
             manga_id = trailing_number(regex_find("data-manga-id=\"\\d+\"", html));
         } catch (err) {
-            if `${err}`.contains("HTTP 404") {
-                throw `RoliaScan no longer lists the series '${slug}' (HTTP 404) — relink this series to its current RoliaScan page or another source`;
-            }
+            if `${err}`.contains("HTTP 404") { return "gone"; }
         }
         if manga_id != "" {
             for c in fetch_all_chapters(manga_id) {
@@ -463,7 +510,18 @@ fn get_chapter_pages(chapter_id, auth) {
     }
     let pages = [];
     let cid = resolve_chapter_id(url);
-    if cid == "" { return pages; }
+    if cid == "" || cid == "gone" {
+        let legacy = legacy_chapter(url);
+        if legacy == () { return pages; }
+        pages = legacy_pages(legacy[0], legacy[1]);
+        if pages.len() > 0 { return pages; }
+        // Neither domain has it. Same answer on every retry, so say what
+        // happened instead of returning no pages (read as a site change).
+        if cid == "gone" {
+            throw `RoliaScan no longer lists the series '${legacy[0]}' (HTTP 404) — relink this series to its current RoliaScan page or another source`;
+        }
+        throw `RoliaScan no longer lists chapter ${legacy[1]} of '${legacy[0]}' — the site renumbered or removed it`;
+    }
 
     // chapter.js loads the images from this public endpoint:
     // {success, chapter_type: "media"|"text", images: [url, ...]}.
@@ -503,8 +561,8 @@ fn get_chapter_pages(chapter_id, auth) {
 /// Get latest updates for browsing (newest series first; the catalogue
 /// endpoint has no "recently updated" sort).
 fn get_latest_updates(page, auth) {
-    let series = load_catalog(page, "", "post_desc");
-    #{ series: series, has_more: series.len() >= 24 }
+    let res = load_catalog_page(page, "", "post_desc");
+    #{ series: res["series"], has_more: res["raw"] >= 24 }
 }
 
 /// Get popular manga
