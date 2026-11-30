@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "id": "batcave",
   "name": "BatCave",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Scraper for BatCave (batcave.biz) - Read western comics online including Marvel, DC, Image, Dark Horse, and more.",
   "author": {
     "name": "Tsubaki Community",
@@ -77,6 +77,10 @@
       "dc",
       "image",
       "dark-horse"
+    ],
+    "default_series_type": "comic",
+    "content_formats": [
+      "image"
     ]
   },
   "rate_limiting": {
