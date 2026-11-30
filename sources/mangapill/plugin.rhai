@@ -476,60 +476,11 @@ fn get_series(id_or_url, auth) {
         manga_id = extract_manga_id(id_or_url);
         url = `${BASE_URL}${id_or_url}`;
     } else {
-        // Just ID - need to find the slug from various sources
-        let headers = get_headers();
-
-        // Method 1: Check recent chapters page for manga URL
-        for page in 1..10 {
-            let chapters_html = "";
-            try {
-                chapters_html = http_get_with_headers(`${BASE_URL}/chapters?page=${page}`, headers);
-            } catch {
-                chapters_html = http_get(`${BASE_URL}/chapters?page=${page}`);
-            }
-
-            if chapters_html != "" {
-                // Look for manga link with this ID
-                let manga_pattern = "href=\"(/manga/" + manga_id + "/[^\"]+)\"";
-                let manga_result = regex_find(manga_pattern, chapters_html);
-                if manga_result != "" {
-                    let href = regex_find("/manga/[^\"]+", manga_result);
-                    url = `${BASE_URL}${href}`;
-                    break;
-                }
-            }
-
-            // Stop if no more pages
-            if !chapters_html.contains(`page=${page + 1}`) {
-                break;
-            }
-        }
-
-        // Method 2: Check latest manga pages
-        if url == "" {
-            for page in 1..5 {
-                let latest_html = "";
-                try {
-                    latest_html = http_get_with_headers(`${BASE_URL}/mangas/new?page=${page}`, headers);
-                } catch {
-                    latest_html = http_get(`${BASE_URL}/mangas/new?page=${page}`);
-                }
-
-                if latest_html != "" {
-                    let manga_pattern = "href=\"(/manga/" + manga_id + "/[^\"]+)\"";
-                    let manga_result = regex_find(manga_pattern, latest_html);
-                    if manga_result != "" {
-                        let href = regex_find("/manga/[^\"]+", manga_result);
-                        url = `${BASE_URL}${href}`;
-                        break;
-                    }
-                }
-
-                if !latest_html.contains(`page=${page + 1}`) {
-                    break;
-                }
-            }
-        }
+        // Just ID: mangapill.com/manga/<id> 301-redirects to the full
+        // /manga/<id>/<slug> page, so no slug lookup is needed. The old
+        // lookup scanned recent chapters/new-manga pages and failed with
+        // "Could not find manga URL" for any series not updated lately.
+        url = `${BASE_URL}/manga/${manga_id}`;
     }
 
     if manga_id == "" {
@@ -576,55 +527,8 @@ fn get_chapters(series_id, auth) {
     } else if series_id.contains("/manga/") {
         url = `${BASE_URL}${series_id}`;
     } else {
-        // Just ID - find the slug from chapters/latest pages
-        for page in 1..10 {
-            let chapters_html = "";
-            try {
-                chapters_html = http_get_with_headers(`${BASE_URL}/chapters?page=${page}`, headers);
-            } catch {
-                chapters_html = http_get(`${BASE_URL}/chapters?page=${page}`);
-            }
-
-            if chapters_html != "" {
-                let manga_pattern = "href=\"(/manga/" + series_id + "/[^\"]+)\"";
-                let manga_result = regex_find(manga_pattern, chapters_html);
-                if manga_result != "" {
-                    let href = regex_find("/manga/[^\"]+", manga_result);
-                    url = `${BASE_URL}${href}`;
-                    break;
-                }
-            }
-
-            if !chapters_html.contains(`page=${page + 1}`) {
-                break;
-            }
-        }
-
-        // Try latest manga pages
-        if url == "" {
-            for page in 1..5 {
-                let latest_html = "";
-                try {
-                    latest_html = http_get_with_headers(`${BASE_URL}/mangas/new?page=${page}`, headers);
-                } catch {
-                    latest_html = http_get(`${BASE_URL}/mangas/new?page=${page}`);
-                }
-
-                if latest_html != "" {
-                    let manga_pattern = "href=\"(/manga/" + series_id + "/[^\"]+)\"";
-                    let manga_result = regex_find(manga_pattern, latest_html);
-                    if manga_result != "" {
-                        let href = regex_find("/manga/[^\"]+", manga_result);
-                        url = `${BASE_URL}${href}`;
-                        break;
-                    }
-                }
-
-                if !latest_html.contains(`page=${page + 1}`) {
-                    break;
-                }
-            }
-        }
+        // Just ID: /manga/<id> redirects to the full slug URL.
+        url = `${BASE_URL}/manga/${series_id}`;
     }
 
     if url == "" {
