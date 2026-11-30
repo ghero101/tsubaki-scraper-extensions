@@ -1,6 +1,6 @@
 {
-  "version": 109,
-  "updated_at": "2026-11-30T00:30:48Z",
+  "version": 110,
+  "updated_at": "2026-11-30T01:42:14Z",
   "addons": [
     {
       "id": "asurascans",
@@ -81,16 +81,16 @@
     {
       "id": "batcave",
       "name": "BatCave",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "description": "Scraper for BatCave (batcave.biz) - Read western comics online including Marvel, DC, Image, Dark Horse, and more.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/batcave/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-9.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-10.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/batcave/manifest.json",
-      "latest_version": "1.0.9",
+      "latest_version": "1.0.10",
       "versions": {
         "1.0.4": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-4.zip",
@@ -115,6 +115,11 @@
         "1.0.9": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-9.zip",
           "released_at": "2026-06-24T14:39:16Z",
+          "changelog": "Updated"
+        },
+        "1.0.10": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-10.zip",
+          "released_at": "2026-11-30T01:42:14Z",
           "changelog": "Updated"
         }
       },
@@ -982,16 +987,16 @@
     {
       "id": "webtoon",
       "name": "Webtoon",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "description": "Scraper for Webtoon (webtoons.com), the official platform for digital comics and webcomics.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/webtoon/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-5-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-5-2.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/webtoon/manifest.json",
-      "latest_version": "1.5.1",
+      "latest_version": "1.5.2",
       "versions": {
         "1.4.8": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-4-8.zip",
@@ -1031,6 +1036,11 @@
         "1.5.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-5-1.zip",
           "released_at": "2026-11-30T00:30:48Z",
+          "changelog": "Updated"
+        },
+        "1.5.2": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-5-2.zip",
+          "released_at": "2026-11-30T01:42:14Z",
           "changelog": "Updated"
         }
       },
@@ -1550,16 +1560,16 @@
     {
       "id": "toonily",
       "name": "Toonily",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Toonily - Korean manhwa and webtoon reader",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": true,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/toonily-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/toonily-rhai/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.3": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-0-3.zip",
@@ -1579,6 +1589,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-1-1.zip",
+          "released_at": "2026-11-30T01:42:14Z",
           "changelog": "Updated"
         }
       }
