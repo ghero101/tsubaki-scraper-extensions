@@ -1,6 +1,6 @@
 {
-  "version": 109,
-  "updated_at": "2026-11-30T01:09:57Z",
+  "version": 110,
+  "updated_at": "2026-11-30T01:42:14Z",
   "addons": [
     {
       "id": "asurascans",
@@ -119,7 +119,7 @@
         },
         "1.0.10": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-10.zip",
-          "released_at": "2026-11-30T01:09:57Z",
+          "released_at": "2026-11-30T01:42:14Z",
           "changelog": "Updated"
         }
       },
@@ -542,16 +542,16 @@
     {
       "id": "mangapill",
       "name": "MangaPill",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Scraper for MangaPill (mangapill.com), a popular manga aggregator site with a large collection of manga titles.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangapill/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangapill/mangapill_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangapill/mangapill_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangapill/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.6": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangapill/mangapill_1-0-6.zip",
@@ -581,6 +581,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangapill/mangapill_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangapill/mangapill_1-1-1.zip",
+          "released_at": "2026-11-30T00:30:48Z",
           "changelog": "Updated"
         }
       },
@@ -982,16 +987,16 @@
     {
       "id": "webtoon",
       "name": "Webtoon",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "description": "Scraper for Webtoon (webtoons.com), the official platform for digital comics and webcomics.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/webtoon/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-5-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-5-2.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/webtoon/manifest.json",
-      "latest_version": "1.5.1",
+      "latest_version": "1.5.2",
       "versions": {
         "1.4.8": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-4-8.zip",
@@ -1030,7 +1035,12 @@
         },
         "1.5.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-5-1.zip",
-          "released_at": "2026-11-30T01:09:57Z",
+          "released_at": "2026-11-30T00:30:48Z",
+          "changelog": "Updated"
+        },
+        "1.5.2": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/webtoon/webtoon_1-5-2.zip",
+          "released_at": "2026-11-30T01:42:14Z",
           "changelog": "Updated"
         }
       },
@@ -1188,16 +1198,16 @@
     {
       "id": "kagane",
       "name": "Kagane",
-      "version": "1.13.1",
+      "version": "1.13.2",
       "description": "Scraper for Kagane (kagane.moe), a manga reading site with a large collection including exclusive content.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": true,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/kagane/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-13-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-13-2.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/kagane/manifest.json",
-      "latest_version": "1.13.1",
+      "latest_version": "1.13.2",
       "versions": {
         "1.3.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-3-1.zip",
@@ -1273,6 +1283,11 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-13-1.zip",
           "released_at": "2026-11-13T16:57:28Z",
           "changelog": "A chapter list that fails to load (e.g. a Cloudflare timeout) is now reported as an error instead of an empty list, so scans retry or use the series' other sources."
+        },
+        "1.13.2": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-13-2.zip",
+          "released_at": "2026-11-30T00:30:48Z",
+          "changelog": "Updated"
         }
       },
       "previous_ids": [
@@ -1578,7 +1593,7 @@
         },
         "1.1.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-1-1.zip",
-          "released_at": "2026-11-30T01:09:57Z",
+          "released_at": "2026-11-30T01:42:14Z",
           "changelog": "Updated"
         }
       }

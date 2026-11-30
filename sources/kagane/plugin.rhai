@@ -763,7 +763,25 @@ fn get_chapters(series_id, auth) {
 
     let books = data["series_books"];
     if books == () || type_of(books) != "array" {
-        throw `Failed to fetch chapters for ${sid}: response had no series_books list`;
+        // Say what came back instead: prod 2026-11-29 had ~20 series fail
+        // here 5x per pass with nothing to tell a removed series ("not
+        // found") from an API change.
+        let why = "";
+        for k in ["error", "message", "detail", "status"] {
+            let v = data[k];
+            if v != () && `${v}` != "" {
+                why = `${k}: ${v}`;
+                break;
+            }
+        }
+        if why == "" {
+            why = `keys: ${data.keys()}`;
+        }
+        let low = why.to_lower();
+        if low.contains("not found") || low.contains("404") {
+            throw `Kagane no longer lists the series ${sid} (${why}) — relink this series to another source`;
+        }
+        throw `Failed to fetch chapters for ${sid}: response had no series_books list (${why})`;
     }
 
     let chapters = [];

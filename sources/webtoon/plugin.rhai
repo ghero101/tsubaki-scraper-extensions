@@ -469,17 +469,14 @@ fn get_chapters(series_id, auth) {
             });
         }
 
-        // Check for next page - Webtoon pagination uses numbered links inside .paginate
-        // The current page has span.on, we need to check if there are more pages
-        let paginate = html_select(html, ".paginate a");
+        // Next page: any pagination link to page N+1 (the numbered links,
+        // or the "next group" arrow after page 10). The old check looked for
+        // the current page's `span.on`, which Webtoon replaced with
+        // aria-current, so only page 1 (the newest 9-10 episodes) was read.
         let has_next = false;
-        let current_page_found = false;
-        for pg_link in paginate {
-            let span_els = html_select(pg_link, "span.on");
-            if span_els.len() > 0 {
-                current_page_found = true;
-            } else if current_page_found {
-                // Found a link after the current page
+        for pg_link in html_select(html, ".paginate a") {
+            let href = element_attr(pg_link, "href");
+            if href != () && (href.ends_with(`page=${page + 1}`) || href.contains(`page=${page + 1}&`)) {
                 has_next = true;
                 break;
             }

@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "webtoon",
   "name": "Webtoon",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Scraper for Webtoon (webtoons.com), the official platform for digital comics and webcomics.",
   "author": {
     "name": "Tsubaki Community",
