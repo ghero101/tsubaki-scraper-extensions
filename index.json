@@ -1,6 +1,6 @@
 {
-  "version": 113,
-  "updated_at": "2026-12-01T02:17:24Z",
+  "version": 114,
+  "updated_at": "2026-12-01T03:56:20Z",
   "addons": [
     {
       "id": "asurascans",
@@ -820,16 +820,16 @@
     {
       "id": "roliascan",
       "name": "RoliaScan",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "description": "Scraper for RoliaScan manga scanlation site.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/roliascan/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-4.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-5.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/roliascan/manifest.json",
-      "latest_version": "1.2.4",
+      "latest_version": "1.2.5",
       "versions": {
         "1.1.6": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-1-6.zip",
@@ -884,6 +884,11 @@
         "1.2.4": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-4.zip",
           "released_at": "2026-12-01T01:11:33Z",
+          "changelog": "Updated"
+        },
+        "1.2.5": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-5.zip",
+          "released_at": "2026-12-01T03:56:20Z",
           "changelog": "Updated"
         }
       },
