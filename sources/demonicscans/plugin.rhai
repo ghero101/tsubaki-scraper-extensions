@@ -273,14 +273,17 @@ fn get_chapters(series_id, auth) {
         let href = element_attr(link, "href");
         if href == () || href == "" { continue; }
 
-        // Chapter number from the title attr ("Dandadan 237") or link text.
+        // Chapter number: the &chapter=N query param is authoritative. The
+        // title attr is "<Series> <N>" ("Dandadan 237"), so when the param is
+        // missing take the LAST number in it: the first one belongs to titles
+        // like "Level 999 Goblin 12", which filed chapter 12 as 999.
         let label = element_attr(link, "title");
         if label == () || label == "" { label = element_text(link).trim(); }
-        let ch_num = regex_find("\\d+(\\.\\d+)?", label);
+        let ch_num = regex_find("chapter=\\d+(\\.\\d+)?", href);
+        if ch_num != "" { ch_num = regex_find("\\d+(\\.\\d+)?", ch_num); }
         if ch_num == "" {
-            // Fall back to the &chapter=N query param.
-            ch_num = regex_find("chapter=\\d+(\\.\\d+)?", href);
-            if ch_num != "" { ch_num = regex_find("\\d+(\\.\\d+)?", ch_num); }
+            let nums = regex_find_all("\\d+(\\.\\d+)?", label);
+            if nums.len() > 0 { ch_num = nums[nums.len() - 1]; }
         }
         if ch_num == "" { ch_num = `${idx + 1}`; }
 

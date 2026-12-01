@@ -383,6 +383,17 @@ fn get_chapters(series_id, auth) {
         // queues a download that fails with "is a text chapter".
         if c["chapter_type"] == "text" { continue; }
         num = `${num}`;
+        // The API's `chapter` can be the whole number while the title carries
+        // the part ("chapter": 2, "title": "Chapter 2.2"). Keyed by the whole
+        // number, 2, 2.1 and 2.2 collapsed into one chapter and the parts were
+        // never listed. Use the title's number when it refines this one.
+        if c["title"] != () {
+            let t = regex_find("(?i)chapter\\s*\\d+\\.\\d+", `${c["title"]}`);
+            if t != "" {
+                let tn = regex_find("\\d+\\.\\d+", t);
+                if tn != "" && tn.split(".")[0] == num.split(".")[0] { num = tn; }
+            }
+        }
         let g = if c["group_name"] == () { "" } else { c["group_name"] };
         let score = group_counts[g];
         if g.to_lower().contains("low quality") { score -= 100000; }
