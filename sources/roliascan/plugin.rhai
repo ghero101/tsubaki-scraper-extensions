@@ -359,6 +359,23 @@ fn fetch_all_chapters(manga_id) {
     all
 }
 
+// The API's `chapter` can be the whole number while the title carries the
+// part ("chapter": 2, "title": "Chapter 2.2"). Keyed by the whole number, 2,
+// 2.1 and 2.2 collapsed into one chapter and the parts were never listed, and
+// an old "chapter-2" id resolved to whichever part came first. Use the
+// title's number when it refines this one.
+fn api_chapter_number(c) {
+    let num = `${c["chapter"]}`;
+    if c["title"] != () {
+        let t = regex_find("(?i)chapter\\s*\\d+\\.\\d+", `${c["title"]}`);
+        if t != "" {
+            let tn = regex_find("\\d+\\.\\d+", t);
+            if tn != "" && tn.split(".")[0] == num.split(".")[0] { num = tn; }
+        }
+    }
+    num
+}
+
 fn get_chapters(series_id, auth) {
     let url = normalize_url(series_id);
     let manga_id = manga_id_for(url);
@@ -382,18 +399,7 @@ fn get_chapters(series_id, auth) {
         // A text (novel) chapter has no images to download; listing it only
         // queues a download that fails with "is a text chapter".
         if c["chapter_type"] == "text" { continue; }
-        num = `${num}`;
-        // The API's `chapter` can be the whole number while the title carries
-        // the part ("chapter": 2, "title": "Chapter 2.2"). Keyed by the whole
-        // number, 2, 2.1 and 2.2 collapsed into one chapter and the parts were
-        // never listed. Use the title's number when it refines this one.
-        if c["title"] != () {
-            let t = regex_find("(?i)chapter\\s*\\d+\\.\\d+", `${c["title"]}`);
-            if t != "" {
-                let tn = regex_find("\\d+\\.\\d+", t);
-                if tn != "" && tn.split(".")[0] == num.split(".")[0] { num = tn; }
-            }
-        }
+        num = api_chapter_number(c);
         let g = if c["group_name"] == () { "" } else { c["group_name"] };
         let score = group_counts[g];
         if g.to_lower().contains("low quality") { score -= 100000; }
@@ -440,13 +446,18 @@ fn page_headers(referer) {
     }
 }
 
-// Old roliascann.com chapter ids look like /read/<slug>/chapter-<num>.
-// Returns [slug, num], or () for any other shape.
+// Old roliascann.com chapter ids look like /read/<slug>/chapter-<num>, where
+// a part is written either way: "chapter-16.5" or "chapter-16-5".
+// Returns [slug, num, token]: num is the dotted number ("16.5") for matching
+// the current site's list, token is the URL spelling for the old domain.
+// Reading only the digits before the dash fetched chapter 16 for 16.5.
+// Returns () for any other shape.
 fn legacy_chapter(url) {
-    let legacy = regex_find("/read/[^/]+/chapter-[0-9.]+", url);
+    let legacy = regex_find("/read/[^/]+/chapter-[0-9]+(?:[.-][0-9]+)?", url);
     if legacy == () || legacy == "" { return (); }
-    let segs = legacy.split("/");
-    [segs[2], segs[3].sub_string(8)]
+    let segs = rep(legacy, "/read/", "").split("/");
+    let token = segs[1].sub_string(8);
+    [segs[0], rep(token, "-", "."), token]
 }
 
 // The old roliascann.com domain still serves its reader pages, with the
@@ -504,7 +515,8 @@ fn resolve_chapter_id(url) {
         }
         if manga_id != "" {
             for c in fetch_all_chapters(manga_id) {
-                if `${c["chapter"]}` == num { return `${c["id"]}`; }
+                if c["chapter_type"] == "text" { continue; }
+                if api_chapter_number(c) == num { return `${c["id"]}`; }
             }
         }
         return "";
@@ -524,7 +536,7 @@ fn get_chapter_pages(chapter_id, auth) {
     if cid == "" || cid == "gone" {
         let legacy = legacy_chapter(url);
         if legacy == () { return pages; }
-        pages = legacy_pages(legacy[0], legacy[1]);
+        pages = legacy_pages(legacy[0], legacy[2]);
         if pages.len() > 0 { return pages; }
         // Neither domain has it. Same answer on every retry, so say what
         // happened instead of returning no pages (read as a site change).
