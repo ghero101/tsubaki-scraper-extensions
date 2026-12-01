@@ -664,43 +664,55 @@ fn get_chapters(series_id, auth) {
     // Primary: the chapter list loads via a JSON API (the series page ships only
     // a "chapter-list-loading" stub plus sidebar links to OTHER series — the old
     // a[href*='/chapter-'] selector wrongly scraped those, producing chapters
-    // that don't belong to this series). Returns the most recent ~50 chapters.
-    let json_str = fetch_api(`/api/manga/${slug}/chapters`);
-    if json_str != "" {
-        let parsed = ();
-        try { parsed = json_parse(json_str); } catch {}
-        if parsed != () && parsed["success"] == true && parsed["data"] != () {
-            let list = parsed["data"]["chapters"];
-            if list != () {
-                for ch in list {
-                    let num = `${ch["chapter_num"]}`;
-                    if num == "" || seen[num] != () { continue; }
-                    seen[num] = true;
-                    // Skip the site's spam/placeholder chapters (absurd numbers
-                    // like 67676767 that only resolve to a 2-image "not found"
-                    // page). No real manga exceeds a few thousand chapters.
-                    if parse_float(num) > 100000.0 { continue; }
-                    let cslug = ch["chapter_slug"];
-                    if cslug == () || cslug == "" { cslug = `chapter-${num}`; }
-                    let cname = ch["chapter_name"];
-                    if cname == () || cname == "" { cname = `Chapter ${num}`; }
-                    let chapter_path = `/manga/${slug}/${cslug}`;
-                    chapters.push(#{
-                        id: chapter_path,
-                        series_id: slug,
-                        number: num,
-                        title: cname,
-                        volume: (),
-                        language: "en",
-                        scanlator: (),
-                        url: chapter_path,
-                        published_at: ch["updated_at"],
-                        page_count: (),
-                        extra: #{}
-                    });
+    // that don't belong to this series). The API pages by offset/limit and
+    // defaults to the newest 50 (prod 2026-12-01: every manganato series stopped
+    // at 50 chapters), so walk it until pagination.has_more is false.
+    let offset = 0;
+    for guard in 0..40 {
+        let json_str = fetch_api(`/api/manga/${slug}/chapters?offset=${offset}&limit=500`);
+        let more = false;
+        if json_str != "" {
+            let parsed = ();
+            try { parsed = json_parse(json_str); } catch {}
+            if parsed != () && parsed["success"] == true && parsed["data"] != () {
+                let list = parsed["data"]["chapters"];
+                let pg = parsed["data"]["pagination"];
+                if list != () && type_of(pg) == "map" && pg["has_more"] == true && list.len() > 0 {
+                    more = true;
+                    offset += list.len();
+                }
+                if list != () {
+                    for ch in list {
+                        let num = `${ch["chapter_num"]}`;
+                        if num == "" || seen[num] != () { continue; }
+                        seen[num] = true;
+                        // Skip the site's spam/placeholder chapters (absurd numbers
+                        // like 67676767 that only resolve to a 2-image "not found"
+                        // page). No real manga exceeds a few thousand chapters.
+                        if parse_float(num) > 100000.0 { continue; }
+                        let cslug = ch["chapter_slug"];
+                        if cslug == () || cslug == "" { cslug = `chapter-${num}`; }
+                        let cname = ch["chapter_name"];
+                        if cname == () || cname == "" { cname = `Chapter ${num}`; }
+                        let chapter_path = `/manga/${slug}/${cslug}`;
+                        chapters.push(#{
+                            id: chapter_path,
+                            series_id: slug,
+                            number: num,
+                            title: cname,
+                            volume: (),
+                            language: "en",
+                            scanlator: (),
+                            url: chapter_path,
+                            published_at: ch["updated_at"],
+                            page_count: (),
+                            extra: #{}
+                        });
+                    }
                 }
             }
         }
+        if !more { break; }
     }
     if chapters.len() > 0 {
         return chapters;
