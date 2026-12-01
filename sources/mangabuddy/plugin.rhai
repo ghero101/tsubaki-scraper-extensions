@@ -13,7 +13,9 @@
 //   Search:   /search?q={query}&page={n}     (server-side filtered)
 //             -> same ssrItems / ssrPagination shape
 //   Series:   /{slug}                         e.g. /jinx
-//             -> props.pageProps.initialManga  (+ .chapters[] sibling)
+//             -> props.pageProps.initialManga (newest 50 chapters only)
+//   Chapters: https://api.mangak.io/titles/{initialManga.id}/chapters
+//             -> data.chapters[] (all; `number` is the list position)
 //   Reader:   /{slug}/{chapter-slug}          e.g. /jinx/bounus-92-5
 //             -> props.pageProps.{...}.images[]  (array of full image URLs)
 //
@@ -498,6 +500,67 @@ fn get_series(id_or_url, auth) {
     }
 }
 
+/// Whole chapter list from the site's API: {success, data: {chapters: [...]}}.
+/// Returns () when the API is unavailable.
+fn fetch_api_chapters(manga_id) {
+    let headers = get_headers();
+    headers["Accept"] = "application/json";
+    headers["Origin"] = BASE_URL;
+    headers["Referer"] = `${BASE_URL}/`;
+    let raw = "";
+    try {
+        raw = http_get_with_headers(`https://api.mangak.io/titles/${manga_id}/chapters`, headers);
+    } catch {
+        return ();
+    }
+    let data = json_parse(raw);
+    if type_of(data) != "map" || type_of(data["data"]) != "map" { return (); }
+    let arr = data["data"]["chapters"];
+    if type_of(arr) != "array" { return (); }
+    arr
+}
+
+/// Chapter number for one list entry, or () to leave the entry out.
+/// The API's `number` is the entry's position in the list (199 for
+/// "Chapter 111"), not the chapter number, so read the name:
+///   "Chapter 3.1"                  -> "3.1"
+///   "Special.103 : ..." / "Extra.102" / "Bounus.92.5" / "Special. : ..."
+///                                  -> 10000 + position, so specials sort
+///                                     after the main run and never collide
+///                                     with a chapter (or with each other)
+///   "Vol.2 Chapter 132"            -> "132"
+///   "Notice.102 : ..." / "Hitaus. : Hiatus" / "Author's note" /
+///   "Chapter announcement" / "Chapter spoiler"
+///                                  -> () (announcements, not chapters)
+/// Numbering specials by their own digits put "Notice.102" and
+/// "Special.102" on chapter 102.
+fn chapter_number_for(item, name) {
+    let field = num_to_str(item["chapterNumber"]);
+    if field != "" { return field; }
+    // "Chapter 3.1", "Ch.3", "Vol.2 Chapter 132" (the volume is a label;
+    // chapters keep counting across volumes).
+    let ch = regex_find("(?i)^\\s*(?:vol(?:ume)?\\.?\\s*\\d+\\s*[-:,]?\\s*)?(?:chapter|chap|ch)\\.?\\s*\\d+(?:\\.\\d+)?", name);
+    if ch != "" {
+        let nums = regex_find("(?i)(?:chapter|chap|ch)\\.?\\s*\\d+(?:\\.\\d+)?", ch);
+        return regex_find("\\d+(?:\\.\\d+)?", nums);
+    }
+    // The kind is the leading word, after any bare "Chapter" ("Chapter : Notice").
+    let lower = name.to_lower().trim();
+    let lead = regex_find("^chapter[\\s.:]*", lower);
+    if lead != "" { lower = lower.sub_string(lead.len()); }
+    for word in ["notice", "announcement", "spoiler", "hiatus", "hitaus", "author"] {
+        if lower.starts_with(word) { return (); }
+    }
+    let pos = num_to_str(item["number"]);
+    if pos != "" && regex_find("^\\d+$", pos) != "" {
+        return `${10000 + parse_int(pos)}`;
+    }
+    // No position (embedded list): a bare leading number is the chapter.
+    let n = regex_find("^\\s*\\d+(?:\\.\\d+)?", name);
+    if n != "" { return n.trim(); }
+    ()
+}
+
 /// Get all chapters for a series
 fn get_chapters(series_id, auth) {
     let slug = series_id;
@@ -513,8 +576,20 @@ fn get_chapters(series_id, auth) {
         return [];
     }
 
-    // The full chapter list lives in pageProps.chapters[] (sibling of initialManga).
-    let chapter_arr = props["chapters"];
+    // The page embeds only the newest 50 chapters. The site's own client
+    // loads the whole list from api.mangak.io/titles/{id}/chapters, so use
+    // that first and fall back to the embedded list.
+    let chapter_arr = ();
+    let manga_id = props["mangaHsid"];
+    if type_of(props["initialManga"]) == "map" && props["initialManga"]["id"] != () {
+        manga_id = props["initialManga"]["id"];
+    }
+    if manga_id != () && manga_id != "" {
+        chapter_arr = fetch_api_chapters(`${manga_id}`);
+    }
+    if type_of(chapter_arr) != "array" || chapter_arr.len() == 0 {
+        chapter_arr = props["chapters"];
+    }
     if type_of(chapter_arr) != "array" {
         // Some payloads nest it under initialManga.chapters
         let manga = props["initialManga"];
@@ -547,14 +622,8 @@ fn get_chapters(series_id, auth) {
         seen[ch_id] = true;
 
         let name = get_str(item, "name");
-
-        // Chapter number: prefer the numeric `chapterNumber` field.
-        let number = num_to_str(item["chapterNumber"]);
-        if number == "" {
-            // Fallback: pull a number out of the name.
-            let n = regex_find("\\d+\\.?\\d*", name);
-            if n != "" { number = n; } else { number = "0"; }
-        }
+        let number = chapter_number_for(item, name);
+        if number == () { continue; }
 
         let display_title = name;
         if display_title == "" {
@@ -562,6 +631,7 @@ fn get_chapters(series_id, auth) {
         }
 
         let published = get_str(item, "updatedAt");
+        if published == "" { published = get_str(item, "updated_at"); }
         if published == "" { published = get_str(item, "date"); }
         if published == "" { published = (); }
 
