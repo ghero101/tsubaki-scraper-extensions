@@ -1,6 +1,6 @@
 {
-  "version": 112,
-  "updated_at": "2026-12-01T01:15:07Z",
+  "version": 113,
+  "updated_at": "2026-12-01T02:17:24Z",
   "addons": [
     {
       "id": "asurascans",
@@ -1307,16 +1307,16 @@
     {
       "id": "manganato-gg",
       "name": "MangaNato (Unified)",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "description": "Unified scraper for MangaNato sites including manganato.gg, mangakakalot.gg, nelomanga.net, natomanga.com, and manganato.com. Distributes requests across all mirrors for maximum reliability.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manganato-gg/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manganato-gg/manganato-gg_1-3-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manganato-gg/manganato-gg_1-3-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manganato-gg/manifest.json",
-      "latest_version": "1.3.0",
+      "latest_version": "1.3.1",
       "versions": {
         "1.2.5": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manganato-gg/manganato-gg_1-2-5.zip",
@@ -1361,6 +1361,11 @@
         "1.3.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manganato-gg/manganato-gg_1-3-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.3.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manganato-gg/manganato-gg_1-3-1.zip",
+          "released_at": "2026-12-01T02:17:24Z",
           "changelog": "Updated"
         }
       },
