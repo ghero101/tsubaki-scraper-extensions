@@ -738,6 +738,65 @@ fn get_series(id_or_url, auth) {
     }
 }
 
+/// The series' chapters from the compact book index, as book maps
+/// (book_id, title, chapter_no, sort_no, volume_no, page_count, created_at,
+/// groups). Throws when the answer isn't an index.
+fn kagane_book_index(sid) {
+    let idx = api_get(`/series/${sid}/books/index?fields=List`);
+    if type_of(idx) != "map" || type_of(idx["fields"]) != "array" || type_of(idx["books"]) != "array" {
+        let why = "not an index";
+        if type_of(idx) == "map" {
+            for k in ["error", "message", "detail"] {
+                let v = idx[k];
+                if v != () && `${v}` != "" {
+                    why = `${k}: ${v}`;
+                    break;
+                }
+            }
+        }
+        throw `book index: ${why}`;
+    }
+    let fields = idx["fields"];
+    let groups = idx["groups"];
+    if type_of(groups) != "array" {
+        groups = [];
+    }
+    let out = [];
+    for row in idx["books"] {
+        if type_of(row) != "array" {
+            continue;
+        }
+        let b = #{};
+        let i = 0;
+        while i < fields.len() && i < row.len() {
+            b[fields[i]] = row[i];
+            i += 1;
+        }
+        // released_at is epoch seconds; the host accepts epoch numbers.
+        if b["released_at"] != () {
+            b["created_at"] = b["released_at"];
+        }
+        let names = [];
+        let ix = b["group_ix"];
+        if type_of(ix) == "array" {
+            for g in ix {
+                if type_of(g) == "i64" && g >= 0 && g < groups.len() {
+                    let t = groups[g]["title"];
+                    if t != () && t != "" {
+                        names.push(#{ title: t });
+                    }
+                }
+            }
+        }
+        b["groups"] = names;
+        if b["book_id"] != () {
+            b["book_id"] = `${b["book_id"]}`;
+        }
+        out.push(b);
+    }
+    out
+}
+
 /// Get all chapters for a series via Yuzuki API.
 fn get_chapters(series_id, auth) {
     let sid = series_id;
@@ -750,38 +809,53 @@ fn get_chapters(series_id, auth) {
     // A failed fetch must throw, not return []: an empty list reads as "the
     // site delisted every chapter", so FindNewChapters logged a misleading
     // 0-chapter warning and never tried the series' other sources.
-    let data = ();
+    //
+    // 2026-12: /series/{id} stopped embedding `series_books` (it keeps only
+    // total_books/current_books). The chapter list is now the compact index
+    // /series/{id}/books/index?fields=List: {count, fields, groups, books},
+    // where each book is a row whose column order `fields` gives, and
+    // `group_ix` points into `groups`. Rows are turned back into the old
+    // book maps so the mapping below is unchanged. The old embedded list is
+    // still read as a fallback.
+    let books = ();
+    let index_err = "";
     try {
-        data = api_get(`/series/${sid}`);
+        books = kagane_book_index(sid);
     } catch (err) {
-        throw `Failed to fetch chapters for ${sid}: ${err}`;
+        index_err = `${err}`;
     }
 
-    if type_of(data) != "map" {
-        throw `Failed to fetch chapters for ${sid}: no series data`;
-    }
-
-    let books = data["series_books"];
-    if books == () || type_of(books) != "array" {
-        // Say what came back instead: prod 2026-11-29 had ~20 series fail
-        // here 5x per pass with nothing to tell a removed series ("not
-        // found") from an API change.
-        let why = "";
-        for k in ["error", "message", "detail", "status"] {
-            let v = data[k];
-            if v != () && `${v}` != "" {
-                why = `${k}: ${v}`;
-                break;
+    if books == () {
+        let data = ();
+        try {
+            data = api_get(`/series/${sid}`);
+        } catch (err) {
+            throw `Failed to fetch chapters for ${sid}: ${index_err} / ${err}`;
+        }
+        if type_of(data) != "map" {
+            throw `Failed to fetch chapters for ${sid}: ${index_err} / no series data`;
+        }
+        books = data["series_books"];
+        if books == () || type_of(books) != "array" {
+            // Say what came back: a removed series ("not found") must not
+            // read like an API change.
+            let why = "";
+            for k in ["error", "message", "detail", "status"] {
+                let v = data[k];
+                if v != () && `${v}` != "" {
+                    why = `${k}: ${v}`;
+                    break;
+                }
             }
+            if why == "" {
+                why = `keys: ${data.keys()}`;
+            }
+            let low = why.to_lower();
+            if low.contains("not found") || low.contains("404") {
+                throw `Kagane no longer lists the series ${sid} (${why}) — relink this series to another source`;
+            }
+            throw `Failed to fetch chapters for ${sid}: book index failed (${index_err}) and the series had no series_books list (${why})`;
         }
-        if why == "" {
-            why = `keys: ${data.keys()}`;
-        }
-        let low = why.to_lower();
-        if low.contains("not found") || low.contains("404") {
-            throw `Kagane no longer lists the series ${sid} (${why}) — relink this series to another source`;
-        }
-        throw `Failed to fetch chapters for ${sid}: response had no series_books list (${why})`;
     }
 
     let chapters = [];
