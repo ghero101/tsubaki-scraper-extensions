@@ -1,6 +1,6 @@
 {
-  "version": 110,
-  "updated_at": "2026-11-30T01:42:14Z",
+  "version": 112,
+  "updated_at": "2026-12-01T01:15:07Z",
   "addons": [
     {
       "id": "asurascans",
@@ -130,16 +130,16 @@
     {
       "id": "demonicscans",
       "name": "DemonicScans",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "description": "Scraper for DemonicScans manga scanlation site.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/demonicscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-8.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-9.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/demonicscans/manifest.json",
-      "latest_version": "1.0.8",
+      "latest_version": "1.0.9",
       "versions": {
         "1.0.8": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-8.zip",
@@ -170,6 +170,11 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-7.zip",
           "changelog": "Updated",
           "released_at": "2026-05-20T12:28:22Z"
+        },
+        "1.0.9": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-9.zip",
+          "released_at": "2026-12-01T01:11:33Z",
+          "changelog": "Updated"
         }
       },
       "previous_ids": [
@@ -815,16 +820,16 @@
     {
       "id": "roliascan",
       "name": "RoliaScan",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "description": "Scraper for RoliaScan manga scanlation site.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/roliascan/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-3.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-4.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/roliascan/manifest.json",
-      "latest_version": "1.2.3",
+      "latest_version": "1.2.4",
       "versions": {
         "1.1.6": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-1-6.zip",
@@ -874,6 +879,11 @@
         "1.2.3": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-3.zip",
           "released_at": "2026-11-29T22:45:49Z",
+          "changelog": "Updated"
+        },
+        "1.2.4": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/roliascan/roliascan_1-2-4.zip",
+          "released_at": "2026-12-01T01:11:33Z",
           "changelog": "Updated"
         }
       },
@@ -1463,16 +1473,16 @@
     {
       "id": "fanfox",
       "name": "FanFox",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "FanFox (MangaFox) - Large manga aggregator with extensive library",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/fanfox-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_1-2-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_1-2-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/fanfox-rhai/manifest.json",
-      "latest_version": "1.2.0",
+      "latest_version": "1.2.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_latest.zip",
@@ -1517,6 +1527,11 @@
         "1.2.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_1-2-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.2.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_1-2-1.zip",
+          "released_at": "2026-12-01T01:15:07Z",
           "changelog": "Updated"
         }
       }
