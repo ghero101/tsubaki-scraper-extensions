@@ -1,6 +1,12 @@
 // Omega Scans Scraper Add-on (Rhai)
 // Pure API-based scraper for omegascans.org
 //
+// Omega Scans runs HeanCMS. This addon replaces the old "heancms" addon,
+// which was the same site under another id (its base URL setting was never
+// read, so it always scraped omegascans.org). Chapters stored by that addon
+// have "series/chapter" ids; get_chapter_pages accepts them alongside this
+// addon's "series|chapter" ids so existing chapters keep downloading.
+//
 // API Endpoints (api.omegascans.org):
 //   GET /query         - Search/browse series
 //   GET /series/{slug} - Series details
@@ -183,16 +189,7 @@ fn get_series(id_or_url, auth) {
     }
 
     // Parse alternative titles
-    let alternate_titles = [];
-    if alt_names != "" {
-        let parts = alt_names.split(",");
-        for p in parts {
-            let t = p.trim();
-            if t != "" && t != title {
-                alternate_titles.push(t);
-            }
-        }
-    }
+    let alternate_titles = split_alt_names(alt_names, title);
 
     // Parse genres/tags
     let genres = [];
@@ -377,31 +374,41 @@ fn chapter_number_from(slug, name) {
     digits.replace("-", ".").replace("_", ".")
 }
 
-/// Get page image URLs for a chapter
-fn get_chapter_pages(chapter_id, auth) {
-    let series_slug = "";
-    let chapter_slug = "";
-
-    if chapter_id.contains("|") {
-        // Compound ID: series_slug|chapter_slug
-        let parts = chapter_id.split("|");
-        series_slug = parts[0];
-        chapter_slug = parts[1];
-    } else if chapter_id.starts_with("http") {
-        // Full URL: extract slugs
-        let parts = chapter_id.split("/series/");
-        if parts.len() > 1 {
-            let path = parts[1];
-            let segments = path.split("/");
-            if segments.len() >= 2 {
-                series_slug = segments[0];
-                chapter_slug = segments[1].split("?")[0];
-            }
+/// Split a chapter id into (series_slug, chapter_slug). Accepts this addon's
+/// "series|chapter", the old HeanCMS addon's "series/chapter", and reader URLs
+/// (".../series/{series}/{chapter}"). Returns [] when it can't.
+fn split_chapter_id(chapter_id) {
+    let id = `${chapter_id}`.trim();
+    if id.starts_with("http") {
+        let parts = id.split("/series/");
+        if parts.len() < 2 { return []; }
+        id = parts[1].split("?")[0].split("#")[0];
+    } else if id.contains("|") {
+        let parts = id.split("|");
+        if parts.len() == 2 && parts[0] != "" && parts[1] != "" {
+            return [parts[0], parts[1]];
         }
-    } else {
-        // Assume it's just a chapter slug with no series context
         return [];
     }
+    let segments = [];
+    for seg in id.split("/") {
+        if seg != "" { segments.push(seg); }
+    }
+    if segments.len() >= 2 {
+        return [segments[0], segments[1]];
+    }
+    []
+}
+
+/// Get page image URLs for a chapter
+fn get_chapter_pages(chapter_id, auth) {
+    let ids = split_chapter_id(chapter_id);
+    if ids.len() != 2 {
+        return [];
+    }
+    let series_slug = ids[0];
+    let chapter_slug = ids[1];
+    let referer = `${BASE_URL}/series/${series_slug}/${chapter_slug}`;
 
     let url = `${API_URL}/chapter/${series_slug}/${chapter_slug}`;
     let response = http_get_with_headers(url, get_headers());
@@ -415,6 +422,11 @@ fn get_chapter_pages(chapter_id, auth) {
         return [];
     }
 
+    // Paid chapters answer 200 with {"paywall": true} and no images.
+    if data["paywall"] == true {
+        return [];
+    }
+
     let chapter = data["chapter"];
     if chapter == () {
         return [];
@@ -422,37 +434,46 @@ fn get_chapter_pages(chapter_id, auth) {
 
     let chapter_data = chapter["chapter_data"];
     if chapter_data == () {
+        chapter_data = chapter["chapterData"];
+    }
+    // Some responses carry chapter_data as a JSON string.
+    if type_of(chapter_data) == "string" && chapter_data != "" {
+        chapter_data = json_parse(chapter_data);
+    }
+    if chapter_data == () || type_of(chapter_data) != "map" {
         return [];
     }
 
     let images = chapter_data["images"];
-    if images == () || images.len() == 0 {
+    if images == () || type_of(images) != "array" {
         return [];
     }
 
     let pages = [];
-    let idx = 0;
-
-    for img_url in images {
+    for img in images {
+        let img_url = img;
+        if type_of(img) == "map" {
+            img_url = img["url"];
+            if img_url == () { img_url = img["src"]; }
+        }
         if img_url == () || img_url == "" {
             continue;
         }
 
-        // Ensure absolute URL
+        // Relative paths live on the API host (the site host 404s them).
         let full_url = img_url;
         if !img_url.starts_with("http") {
-            full_url = `${API_URL}/${img_url}`;
+            full_url = if img_url.starts_with("/") { `${API_URL}${img_url}` } else { `${API_URL}/${img_url}` };
         }
 
         pages.push(#{
-            index: idx,
+            index: pages.len(),
             url: full_url,
             headers: #{
-                "Referer": BASE_URL
+                "Referer": referer
             },
-            referer: BASE_URL
+            referer: referer
         });
-        idx += 1;
     }
 
     pages
@@ -504,16 +525,7 @@ fn parse_series_from_query(item) {
     }
 
     // Alternative titles
-    let alternate_titles = [];
-    if alt_names != "" {
-        let parts = alt_names.split(",");
-        for p in parts {
-            let t = p.trim();
-            if t != "" && t != title {
-                alternate_titles.push(t);
-            }
-        }
-    }
+    let alternate_titles = split_alt_names(alt_names, title);
 
     #{
         id: slug,
@@ -528,6 +540,22 @@ fn parse_series_from_query(item) {
         tags: [],
         description: description
     }
+}
+
+/// Alternative names come as "A | B" (current) or "A, B" (older series).
+fn split_alt_names(alt_names, title) {
+    let out = [];
+    if alt_names == () || alt_names == "" {
+        return out;
+    }
+    let sep = if `${alt_names}`.contains("|") { "|" } else { "," };
+    for p in `${alt_names}`.split(sep) {
+        let t = p.trim();
+        if t != "" && t != title && !out.contains(t) {
+            out.push(t);
+        }
+    }
+    out
 }
 
 /// Strip HTML tags from text

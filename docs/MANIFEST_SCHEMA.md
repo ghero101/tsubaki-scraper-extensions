@@ -239,9 +239,11 @@ let url = safe_get_setting("base_url");
 let enabled = safe_get_setting("use_new_chapter_endpoint");
 ```
 
-The `settings` array is the framework-extension pattern. The canonical example
-is `heancms-rhai`, which lets users point one addon at any HeanCMS site (Omega
-Scans, Reaper Scans, etc.) by editing the `base_url` setting.
+The `settings` array is the framework-extension pattern: one addon pointed at
+any site on the same platform by editing a `base_url` setting. The host must
+actually pass settings to the script for this to work. The old `heancms` addon
+declared one but never read it, so it only ever scraped omegascans.org and was
+retired in favour of `omegascans` (see `previous_ids`).
 
 ---
 

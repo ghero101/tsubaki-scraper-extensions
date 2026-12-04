@@ -2,8 +2,8 @@
   "manifest_version": 1,
   "id": "omegascans",
   "name": "Omega Scans",
-  "version": "1.2.0",
-  "description": "Omega Scans - Adult manhwa and webtoon scanlation group",
+  "version": "1.3.0",
+  "description": "Omega Scans - adult manhwa and webtoon scanlation group (HeanCMS). Replaces the old HeanCMS addon, which scraped the same site; installing this moves HeanCMS series and chapters over.",
   "author": {
     "name": "Tsubaki Team",
     "url": "https://github.com/tsubaki"
@@ -62,5 +62,9 @@
     "url": "https://raw.githubusercontent.com/ghero101/tsubaki-extensions/master/sources/omegascans-rhai/manifest.json",
     "auto_update": true,
     "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-extensions/master/dist/omegascans-rhai/omegascans-rhai_latest.zip"
-  }
+  },
+  "previous_ids": [
+    "heancms",
+    "heancms-rhai"
+  ]
 }
