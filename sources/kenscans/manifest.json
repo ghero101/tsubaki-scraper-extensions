@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "kenscans",
   "name": "Ken Scans",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Ken Scans — read chapters straight from the scanlation group's own site (kencomics.com).",
   "author": {
     "name": "Tsubaki Community",
@@ -22,13 +22,12 @@
     "allowed_domains": [
       "kencomics.com",
       "www.kencomics.com",
-      "api.kencomics.com",
       "storage.kencomics.com",
-      "media.kencomics.com"
+      "images.weserv.nl"
     ],
     "requires_cookies": false,
     "requires_javascript": false,
-    "cloudflare_protected": false
+    "cloudflare_protected": true
   },
   "features": {
     "search": true,
@@ -49,8 +48,7 @@
     "tags": [
       "scanlation",
       "scanlator",
-      "manhwa",
-      "iken"
+      "manhwa"
     ]
   },
   "rate_limiting": {

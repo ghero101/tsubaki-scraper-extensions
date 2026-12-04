@@ -79,7 +79,7 @@ fn fetch_html(url) {
     // Tier 3: FlareSolverr if available
     if flaresolverr_is_available() {
         try {
-            let html = flaresolverr_get(url, 30000);
+            let html = flaresolverr_get(url, 60000);
             if html.len() > 500 && !is_cloudflare_page(html) {
                 return html;
             }

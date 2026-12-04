@@ -1,6 +1,6 @@
 {
-  "version": 117,
-  "updated_at": "2026-12-04T00:24:02Z",
+  "version": 118,
+  "updated_at": "2026-12-04T02:40:03Z",
   "addons": [
     {
       "id": "asurascans",
@@ -1847,16 +1847,16 @@
     {
       "id": "manhuafast",
       "name": "ManhuaFast",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "ManhuaFast - Manhua, manhwa, and manga reader",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manhuafast-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manhuafast-rhai/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-0-0.zip",
@@ -1876,6 +1876,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-1-1.zip",
+          "released_at": "2026-12-04T02:40:03Z",
           "changelog": "Updated"
         }
       }
@@ -1929,16 +1934,16 @@
     {
       "id": "ravenscans",
       "name": "Raven Scans",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "description": "Raven Scans - Manga and manhwa scanlation group",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/ravenscans-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-2-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-2-2.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/ravenscans-rhai/manifest.json",
-      "latest_version": "1.2.1",
+      "latest_version": "1.2.2",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-0-0.zip",
@@ -1973,6 +1978,11 @@
         "1.2.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-2-1.zip",
           "released_at": "2026-11-29T03:31:25Z",
+          "changelog": "Updated"
+        },
+        "1.2.2": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-2-2.zip",
+          "released_at": "2026-12-04T02:40:03Z",
           "changelog": "Updated"
         }
       }
@@ -2284,16 +2294,16 @@
     {
       "id": "kenscans",
       "name": "Ken Scans",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Ken Scans — read chapters straight from the scanlation group's own site (kencomics.com).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/kenscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kenscans/kenscans_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kenscans/kenscans_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/kenscans/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kenscans/kenscans_1-0-0.zip",
@@ -2308,6 +2318,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kenscans/kenscans_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kenscans/kenscans_1-2-0.zip",
+          "released_at": "2026-12-04T02:40:03Z",
           "changelog": "Updated"
         }
       }
