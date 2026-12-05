@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "kenscans",
   "name": "Ken Scans",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Ken Scans — read chapters straight from the scanlation group's own site (kencomics.com).",
   "author": {
     "name": "Tsubaki Community",
@@ -23,11 +23,13 @@
       "kencomics.com",
       "www.kencomics.com",
       "storage.kencomics.com",
-      "images.weserv.nl"
+      "images.weserv.nl",
+      "tsubaki-browser"
     ],
     "requires_cookies": false,
     "requires_javascript": false,
-    "cloudflare_protected": true
+    "cloudflare_protected": true,
+    "notes": "Cloudflare's WAF blocks direct requests for kencomics.com/api/v1 (FlareSolverr's too) but allows the site's own same-origin fetch(), so API calls fall back to the headless browser's in-page fetch (tsubaki-browser /fetch-in-page, Tsubaki 0.3.58+)."
   },
   "features": {
     "search": true,

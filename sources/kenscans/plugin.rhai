@@ -16,6 +16,10 @@
 //                     created_at, released_at}]}
 //   Pages:        GET /api/v1/chapters/{chapterId} -> {content:[signed image URLs]}
 //
+// The API is only reachable from the site's own pages (Cloudflare WAF), so
+// requests go through the headless browser's in-page fetch when the direct
+// ones are blocked; see browser_fetch.
+//
 // Coin-locked chapters (is_locked) are skipped: they can't be read for free
 // and show up once the group unlocks them. Novels share the catalogue and are
 // dropped (no page images).
@@ -46,17 +50,25 @@ fn looks_like_json(body) {
     t.starts_with("{") || t.starts_with("[")
 }
 
-/// FlareSolverr renders JSON inside Chrome's viewer page (<pre>…</pre>).
-fn json_from_rendered(html) {
-    let i = html.index_of("<pre");
-    if i < 0 { return html; }
-    let rest = html.sub_string(i);
-    let gt = rest.index_of(">");
-    if gt < 0 { return html; }
-    let body = rest.sub_string(gt + 1);
-    let end = body.index_of("</pre>");
-    if end >= 0 { body = body.sub_string(0, end); }
-    body.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").trim()
+/// Fetch API URLs from inside a kencomics.com page in the headless browser
+/// (extract_server.js /fetch-in-page). Cloudflare's WAF answers any direct
+/// request for /api/v1 with 403, FlareSolverr included, but lets the site's
+/// own same-origin fetch() through (verified 2026-12-04). Tries the host's
+/// own IP first, then the residential proxy. Returns the body or "".
+fn browser_fetch(url) {
+    for use_proxy in [false, true] {
+        let req = json_stringify(#{ page_url: BASE_URL + "/", urls: [url], use_proxy: use_proxy });
+        let resp = "";
+        try { resp = http_post("http://tsubaki-browser:3001/fetch-in-page", req); } catch { resp = ""; }
+        if !looks_like_json(resp) { continue; }
+        let data = ();
+        try { data = json_parse(resp); } catch { data = (); }
+        if type_of(data) != "map" || type_of(data["results"]) != "array" { continue; }
+        for r in data["results"] {
+            if r["status"] == 200 && looks_like_json(r["body"]) { return r["body"]; }
+        }
+    }
+    ""
 }
 
 fn fetch(url) {
@@ -65,15 +77,9 @@ fn fetch(url) {
     if looks_like_json(body) { return body; }
     try { body = http_get_plain(url, get_headers()); } catch { body = ""; }
     if looks_like_json(body) { return body; }
-    // Cloudflare's bot check answers datacenter IPs with a 403 page.
-    if flaresolverr_is_available() {
-        try {
-            let html = flaresolverr_get(url, 60000);
-            let j = json_from_rendered(html);
-            if looks_like_json(j) { return j; }
-        } catch {}
-    }
-    ""
+    // Cloudflare blocks direct API requests (FlareSolverr's too): fetch it
+    // from a site page in the headless browser instead.
+    browser_fetch(url)
 }
 
 fn fetch_json(url) {
