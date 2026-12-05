@@ -61,8 +61,10 @@ fn is_cloudflare_page(html) {
 }
 
 /// Directory names a MangaStream/Flavor site files its series under. Raven
-/// used /series/ until late 2026; the others are the theme's usual names.
-fn series_bases() { ["series", "manga", "comics", "comic", "webtoon"] }
+/// used /series/ until late 2026 and /manga/ since (prod 2026-12-05:
+/// "/manga/?page=1&order=title" -> "Manga – Raven Scans", 250 kB, while
+/// /series/ 404s); the others are the theme's usual names.
+fn series_bases() { ["manga", "series", "comics", "comic", "webtoon"] }
 
 /// The directory name in a series URL ("series", "manga", …), or "".
 fn series_base_in(url) {
@@ -617,7 +619,65 @@ fn parse_series_listing(html) {
         });
     }
 
+    if series.len() == 0 { series = parse_series_links(html); }
     #{ series: series }
+}
+
+/// Theme-agnostic fallback: every link to a series page (/{dir}/{slug}/,
+/// not a chapter), merged per slug, with the title from the link's title
+/// attribute, its text or its image's alt, and the cover from its image.
+/// The /manga/ directory served cards the .bsx/.bs selectors don't match
+/// (prod 2026-12-05), so this keeps the listing working whatever the markup.
+fn parse_series_links(html) {
+    let order = [];
+    let by_slug = #{};
+    for a in html_select(html, "a[href]") {
+        let href = element_attr(a, "href");
+        if href == () || href == "" { continue; }
+        // Only this site's own links (a hijacked or ad page must not count).
+        if href.starts_with("http") && !href.contains("ravenscans.") { continue; }
+        let base = series_base_in(href);
+        if base == "" || href.contains("chapter") || href.contains("?") || href.contains("/page/") { continue; }
+        let after = href.split(`/${base}/`);
+        if after.len() < 2 { continue; }
+        let slug = after[1].split("/")[0].split("#")[0];
+        if slug == "" || slug == "feed" || slug == "page" { continue; }
+
+        let title = element_attr(a, "title");
+        if title == () { title = ""; }
+        title = title.trim();
+        if title == "" { title = element_text(a).trim(); }
+        let cover = ();
+        let imgs = html_select(a, "img");
+        if imgs.len() > 0 {
+            cover = make_absolute_url(get_image_url(imgs[0]));
+            if title == "" {
+                let alt = element_attr(imgs[0], "alt");
+                if alt != () { title = alt.trim(); }
+            }
+        }
+        if title.len() > 200 { title = ""; }
+
+        if !by_slug.contains(slug) {
+            by_slug[slug] = #{ title: "", cover: (), url: make_absolute_url(href) };
+            order.push(slug);
+        }
+        let e = by_slug[slug];
+        if e.title == "" && title != "" { e.title = title; }
+        if e.cover == () && cover != () { e.cover = cover; }
+        by_slug[slug] = e;
+    }
+    let series = [];
+    for slug in order {
+        let e = by_slug[slug];
+        if e.title == "" { continue; }
+        series.push(#{
+            id: slug, title: e.title, url: e.url, cover_url: e.cover,
+            alternate_titles: [], authors: [], artists: [], status: (),
+            genres: [], tags: [], description: ()
+        });
+    }
+    series
 }
 
 /// Get detailed series information
@@ -977,6 +1037,10 @@ fn get_chapters(series_id, auth) {
     if chapter_items.len() == 0 {
         chapter_items = html_select(html, ".bxcl li");
     }
+    // Madara theme (served under /manga/): li.wp-manga-chapter
+    if chapter_items.len() == 0 {
+        chapter_items = html_select(html, "li.wp-manga-chapter");
+    }
 
     for item in chapter_items {
         // Find the chapter link
@@ -1064,7 +1128,7 @@ fn get_chapters(series_id, auth) {
 
         // Get release date - Flavor uses .chapterdate
         let published_at = ();
-        let date_els = html_select(item, ".chapterdate");
+        let date_els = html_select(item, ".chapterdate, .chapter-release-date");
         if date_els.len() > 0 {
             let date_text = element_text(date_els[0]).trim();
             if date_text != "" {
