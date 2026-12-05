@@ -2,14 +2,14 @@
   "manifest_version": 2,
   "id": "nhentai",
   "name": "nhentai",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "nhentai doujinshi/manga source. Contains EXPLICIT adult content - 18+ only. By using this addon, you confirm you are of legal age.",
   "author": {
     "name": "Tsubaki Community",
     "url": "https://github.com/tsubaki"
   },
   "license": "MIT",
-  "repository": "https://github.com/ghero101/tsubaki-extensions",
+  "repository": "https://github.com/ghero101/tsubaki-scraper-extensions",
   "addon_type": "scraper",
   "category": "manga",
   "icon_path": "icon.png",
@@ -19,16 +19,16 @@
     "file": "plugin.rhai"
   },
   "capabilities": {
-    "level": "browser_automation",
+    "level": "http_only",
     "allowed_domains": [
       "nhentai.net",
       "tsubaki-browser"
     ],
-    "requires_cookies": true,
-    "requires_javascript": true,
+    "requires_cookies": false,
+    "requires_javascript": false,
     "cloudflare_protected": true,
     "requires_proxy": true,
-    "notes": "Fetches nhentai web pages through FlareSolverr (which egresses through the VPN) and parses the rendered HTML. The JSON API (nhentai.net/api) is Cloudflare/IP-blocked even via FlareSolverr, so this scrapes the rendered pages instead. The single 'nhentai.net' allowed domain covers the t./i. image CDNs via subdomain match."
+    "notes": "Reads nhentai's public JSON API (nhentai.net/api/v2, docs at /api/v2/docs), which answers directly without a Cloudflare challenge. FlareSolverr through the residential proxy is only a fallback. The site's HTML is now a JavaScript shell with nothing to scrape. 'nhentai.net' covers the i./t. image CDNs via subdomain match."
   },
   "features": {
     "search": true,
@@ -85,14 +85,6 @@
           "label": "Chinese"
         }
       ]
-    },
-    "results_per_page": {
-      "type": "number",
-      "label": "Results Per Page",
-      "description": "Number of results to fetch per search page",
-      "default": 25,
-      "min": 10,
-      "max": 25
     }
   },
   "warnings": [
