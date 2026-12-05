@@ -60,6 +60,41 @@ fn is_cloudflare_page(html) {
     false
 }
 
+/// Directory names a MangaStream/Flavor site files its series under. Raven
+/// used /series/ until late 2026; the others are the theme's usual names.
+fn series_bases() { ["series", "manga", "comics", "comic", "webtoon"] }
+
+/// The directory name in a series URL ("series", "manga", …), or "".
+fn series_base_in(url) {
+    if url == () { return ""; }
+    let u = `${url}`;
+    for b in series_bases() {
+        if u.contains(`/${b}/`) { return b; }
+    }
+    ""
+}
+
+/// WordPress 404 page ("Page not found – Raven Scans").
+fn is_not_found(html) {
+    let t = regex_find("<title>[^<]*", html).to_lower();
+    t.contains("page not found") || t.contains("nothing found") || t.contains("404")
+}
+
+/// A series page by URL; when that 404s (the directory moved), the same slug
+/// under the other directory names.
+fn fetch_series_page(url, slug) {
+    let html = fetch_html(url);
+    if html != "" && !is_not_found(html) { return html; }
+    if slug == "" { return html; }
+    for base in series_bases() {
+        let u = `${BASE_URL}/${base}/${slug}/`;
+        if u == url { continue; }
+        let h = fetch_html(u);
+        if h != "" && !is_not_found(h) { return h; }
+    }
+    html
+}
+
 /// Three-tier fetch: rquest impersonation → plain reqwest → FlareSolverr.
 /// The FlareSolverr tier is dormant defense — only activates if the site
 /// starts serving CF challenges.
@@ -117,8 +152,9 @@ fn get_source_info() {
 /// Extract manga slug from a URL
 /// Series URL pattern: /series/{slug}/
 fn extract_slug(url) {
-    if url.contains("/series/") {
-        let parts = url.split("/series/");
+    let base = series_base_in(url);
+    if base != "" {
+        let parts = url.split(`/${base}/`);
         if parts.len() > 1 {
             let after = parts[1];
             // Split by / and get the first non-empty segment (the slug)
@@ -136,7 +172,7 @@ fn extract_slug(url) {
     let parts = url.split("/");
     let last_non_empty = "";
     for part in parts {
-        if part != "" && !part.contains("?") && !part.contains(".") && part != "http:" && part != "https:" && part != "ravenscans.net" && part != "ravenscans.org" && part != "series" {
+        if part != "" && !part.contains("?") && !part.contains(".") && part != "http:" && part != "https:" && part != "ravenscans.net" && part != "ravenscans.org" && !series_bases().contains(part) {
             last_non_empty = part;
         }
     }
@@ -359,7 +395,7 @@ fn search_series(query, page, auth) {
         }
 
         // Only process manga links
-        if !href.contains("/series/") {
+        if series_base_in(href) == "" {
             continue;
         }
         // Skip chapter links
@@ -482,48 +518,10 @@ fn search_series(query, page, auth) {
 
 /// Browse manga by category/order
 fn browse(page, category, auth) {
-    if category == "latest" || category == "new" || category == () || category == "" {
-        return get_latest_updates(page, auth);
-    }
-
-    // Flavor theme browse: /series/ with optional ordering
-    let url = `${BASE_URL}/series/`;
-    if page > 1 {
-        url = `${BASE_URL}/series/page/${page}/`;
-    }
-
-    // Flavor theme may support ?order=popular, ?order=update, etc.
-    if category == "popular" || category == "views" {
-        url += "?order=popular";
-    } else if category == "az" || category == "alphabetical" {
-        url += "?order=title";
-    } else if category == "rating" {
-        url += "?order=rating";
-    }
-
-    let html = fetch_html(url);
-
-    if html == "" {
-        return #{ series: [], has_more: false };
-    }
-
-    let result = parse_series_listing(html);
-    let series = result.series;
-
-    // Check for more pages
-    let has_more = false;
-    let next_links = html_select(html, "a.next, a.nextpostslink, .hpage a.r, .nextprev a, .pagination a.next, .wp-pagenavi a.nextpostslink");
-    if next_links.len() > 0 {
-        has_more = true;
-    }
-    if !has_more && series.len() >= 15 {
-        has_more = true;
-    }
-    if page >= 100 {
-        has_more = false;
-    }
-
-    #{ series: series, has_more: has_more }
+    if category == "popular" || category == "views" { return theme_listing("popular", page); }
+    if category == "az" || category == "alphabetical" { return theme_listing("title", page); }
+    if category == "rating" { return theme_listing("rating", page); }
+    get_latest_updates(page, auth)
 }
 
 /// Parse a series listing page (used by both browse and latest updates)
@@ -553,7 +551,7 @@ fn parse_series_listing(html) {
             continue;
         }
 
-        if !href.contains("/series/") {
+        if series_base_in(href) == "" {
             continue;
         }
         if href.contains("chapter") {
@@ -635,7 +633,7 @@ fn get_series(id_or_url, auth) {
         slug = extract_slug(id_or_url);
     }
 
-    let html = fetch_html(url);
+    let html = fetch_series_page(url, slug);
 
     if html == "" {
         throw `Failed to fetch series: ${id_or_url}`;
@@ -958,7 +956,7 @@ fn get_chapters(series_id, auth) {
         slug = extract_slug(series_id);
     }
 
-    let html = fetch_html(url);
+    let html = fetch_series_page(url, slug);
 
     if html == "" {
         return [];
@@ -1259,10 +1257,26 @@ fn get_catalog(page, auth) {
 fn theme_listing(order, page) {
     // Flavor theme: ?order=update for latest, ?order=title for A-Z. The
     // page goes in the query: /series/page/N/ serves page 1 again on this theme.
+    //
+    // Late 2026 /series/?page=N&order=title started answering "Page not found"
+    // (prod 2026-12-05, pages 2 and 3), so the directory moved. Try the
+    // usual MangaStream directory names in turn and keep the first that
+    // serves cards; if none does, page 1 falls back to the home page's cards.
     let p = if page < 1 { 1 } else { page };
-    let url = `${BASE_URL}/series/?page=${p}&order=${order}`;
-
-    let html = fetch_html(url);
+    let html = "";
+    for base in series_bases() {
+        let h = fetch_html(`${BASE_URL}/${base}/?page=${p}&order=${order}`);
+        if h == "" || is_not_found(h) { continue; }
+        if parse_series_listing(h).series.len() > 0 { html = h; break; }
+        if html == "" { html = h; }
+    }
+    if html == "" && p == 1 {
+        let h = fetch_html(`${BASE_URL}/`);
+        if h != "" && !is_not_found(h) {
+            let r = parse_series_listing(h);
+            return #{ series: r.series, has_more: false };
+        }
+    }
 
     if html == "" {
         return #{ series: [], has_more: false };

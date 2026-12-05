@@ -1,6 +1,6 @@
 {
-  "version": 119,
-  "updated_at": "2026-12-05T03:12:30Z",
+  "version": 120,
+  "updated_at": "2026-12-05T04:09:29Z",
   "addons": [
     {
       "id": "asurascans",
@@ -1939,16 +1939,16 @@
     {
       "id": "ravenscans",
       "name": "Raven Scans",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "description": "Raven Scans - Manga and manhwa scanlation group",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/ravenscans-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-2-2.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-3-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/ravenscans-rhai/manifest.json",
-      "latest_version": "1.2.2",
+      "latest_version": "1.3.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-0-0.zip",
@@ -1988,6 +1988,11 @@
         "1.2.2": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-2-2.zip",
           "released_at": "2026-12-04T02:40:03Z",
+          "changelog": "Updated"
+        },
+        "1.3.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-3-0.zip",
+          "released_at": "2026-12-05T04:09:29Z",
           "changelog": "Updated"
         }
       }
