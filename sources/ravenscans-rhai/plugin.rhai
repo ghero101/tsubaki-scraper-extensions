@@ -619,7 +619,15 @@ fn parse_series_listing(html) {
         });
     }
 
-    if series.len() == 0 { series = parse_series_links(html); }
+    // Merge in every series link as well: on the /manga/ directory the theme
+    // cards matched only a handful of items (prod 2026-12-05: 7 series and
+    // no next page), so the selectors alone can't be trusted any more.
+    for s in parse_series_links(html) {
+        if !seen.contains(s.id) {
+            seen[s.id] = true;
+            series.push(s);
+        }
+    }
     #{ series: series }
 }
 
@@ -1351,7 +1359,7 @@ fn theme_listing(order, page) {
 
     // Check for next page
     let has_more = false;
-    let next_links = html_select(html, "a.next, a.nextpostslink, .hpage a.r, .nextprev a, .pagination a.next, .wp-pagenavi a.nextpostslink");
+    let next_links = html_select(html, "a.next, a.nextpostslink, .hpage a.r, .nextprev a, .pagination a.next, .wp-pagenavi a.nextpostslink, a.next.page-numbers, a[rel=next], link[rel=next], .nav-previous a");
     if next_links.len() > 0 {
         has_more = true;
     }
