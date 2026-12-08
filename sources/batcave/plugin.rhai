@@ -145,7 +145,34 @@ fn fetch_via_browser(url) {
     ()
 }
 
+/// Rendered page from tsubaki-browser's /fetch-in-page (render mode):
+/// FlareSolverr clears Cloudflare for the home page, the browser opens it with
+/// that clearance (so the PoW guard's JS runs and sets __guard_token), then
+/// loads `url` from the same tab and returns the DOM once script redirects have
+/// landed. The backend's own headless browser never got past Cloudflare
+/// (prod 2026-12-05: three /comix/ pages, no cards). Host IP first, then the
+/// residential proxy.
+fn fetch_via_page_browser(url) {
+    for use_proxy in [false, true] {
+        let req = json_stringify(#{ page_url: BASE_URL + "/", urls: [url], render: true, render_wait_ms: 10000, use_proxy: use_proxy });
+        let resp = "";
+        try { resp = http_post("http://tsubaki-browser:3001/fetch-in-page", req); } catch { resp = ""; }
+        if resp == () || !`${resp}`.trim().starts_with("{") { continue; }
+        let data = ();
+        try { data = json_parse(resp); } catch { data = (); }
+        if type_of(data) != "map" || type_of(data["results"]) != "array" { continue; }
+        for r in data["results"] {
+            let body = r["body"];
+            if body != () && is_real_content(body) { return body; }
+        }
+    }
+    ()
+}
+
 fn fetch_html(url) {
+    let rendered = fetch_via_page_browser(url);
+    if rendered != () { return rendered; }
+
     if browser_is_available() {
         let html = fetch_via_browser(url);
         if html != () && html != "" {

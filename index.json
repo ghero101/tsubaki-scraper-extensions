@@ -1,6 +1,6 @@
 {
-  "version": 121,
-  "updated_at": "2026-12-05T05:14:56Z",
+  "version": 122,
+  "updated_at": "2026-12-08T01:17:59Z",
   "addons": [
     {
       "id": "asurascans",
@@ -81,16 +81,16 @@
     {
       "id": "batcave",
       "name": "BatCave",
-      "version": "1.0.10",
+      "version": "1.1.0",
       "description": "Scraper for BatCave (batcave.biz) - Read western comics online including Marvel, DC, Image, Dark Horse, and more.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/batcave/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-10.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-1-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/batcave/manifest.json",
-      "latest_version": "1.0.10",
+      "latest_version": "1.1.0",
       "versions": {
         "1.0.4": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-4.zip",
@@ -120,6 +120,11 @@
         "1.0.10": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-0-10.zip",
           "released_at": "2026-11-30T01:42:14Z",
+          "changelog": "Updated"
+        },
+        "1.1.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/batcave/batcave_1-1-0.zip",
+          "released_at": "2026-12-08T01:17:59Z",
           "changelog": "Updated"
         }
       },
@@ -1939,16 +1944,16 @@
     {
       "id": "ravenscans",
       "name": "Raven Scans",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "description": "Raven Scans - Manga and manhwa scanlation group",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/ravenscans-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-3-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-3-2.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/ravenscans-rhai/manifest.json",
-      "latest_version": "1.3.1",
+      "latest_version": "1.3.2",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-0-0.zip",
@@ -1998,6 +2003,11 @@
         "1.3.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-3-1.zip",
           "released_at": "2026-12-05T05:14:56Z",
+          "changelog": "Updated"
+        },
+        "1.3.2": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/ravenscans-rhai/ravenscans-rhai_1-3-2.zip",
+          "released_at": "2026-12-08T01:17:59Z",
           "changelog": "Updated"
         }
       }
