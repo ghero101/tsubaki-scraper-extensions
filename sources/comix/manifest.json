@@ -2,8 +2,8 @@
   "manifest_version": 1,
   "id": "comix",
   "name": "Comix",
-  "version": "1.0.6",
-  "description": "Scraper for Comix (comix.to), a modern manga/manhwa/manhua reader with a large library and multiple scanlation groups.",
+  "version": "1.0.7",
+  "description": "Scraper for Comix (comix.li, formerly comix.to), a modern manga/manhwa/manhua reader with a large library and multiple scanlation groups.",
   "author": {
     "name": "Tsubaki Community",
     "url": "https://github.com/tsubaki"
@@ -21,7 +21,10 @@
     "level": "browser_automation",
     "allowed_domains": [
       "comix.to",
-      "static.comix.to"
+      "static.comix.to",
+      "comix.li",
+      "comix.st",
+      "comix.ws"
     ],
     "requires_cookies": false,
     "requires_javascript": true,
@@ -40,7 +43,7 @@
     "type": "none"
   },
   "source_info": {
-    "base_url": "https://comix.to",
+    "base_url": "https://comix.li",
     "language": "en",
     "supported_languages": [
       "en"

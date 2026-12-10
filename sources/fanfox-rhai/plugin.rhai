@@ -894,9 +894,17 @@ fn get_chapter_pages(chapter_id, auth) {
     let pages = [];
     let idx = 0;
 
-    if mobile_html != "" && !mobile_html.contains("Page not found") {
-        // Mobile roll view has all images as <img> tags with data-original or src
-        let img_els = html_select(mobile_html, "img");
+    // A chapter the mobile site doesn't have answers 200 with "You have read
+    // all updated chapters" and a "You May Also Like" strip of other series'
+    // covers (store/manga/<id>/cover.jpg), which used to pass the filter
+    // below and came back as the chapter's pages. Since 2026-12 the pages
+    // are `img.reader-page` on zjcdn.mangafox.me, so take only those.
+    if mobile_html != "" && !mobile_html.contains("Page not found")
+        && !mobile_html.contains("You have read all updated chapters") {
+        let img_els = html_select(mobile_html, "img.reader-page");
+        if img_els.len() == 0 {
+            img_els = html_select(mobile_html, "img");
+        }
 
         for img in img_els {
             // Try data-original first (lazy loaded), then src
@@ -909,12 +917,13 @@ fn get_chapter_pages(chapter_id, auth) {
             }
 
             // Must be a manga page image (from CDN or containing manga path)
-            if !img_url.contains("fmcdn") && !img_url.contains("mfcdn") && !img_url.contains("/manga/") && !img_url.contains("/store/") {
+            if !img_url.contains("fmcdn") && !img_url.contains("mfcdn") && !img_url.contains("mangafox.me") && !img_url.contains("/manga/") && !img_url.contains("/store/") {
                 continue;
             }
 
             // Skip tiny images (icons, ads) by checking URL patterns
-            if img_url.contains("/icon") || img_url.contains("/logo") || img_url.contains("/ads/") {
+            if img_url.contains("/icon") || img_url.contains("/logo") || img_url.contains("/ads/")
+                || img_url.contains("/cover.jpg") || img_url.contains("Loading") {
                 continue;
             }
 

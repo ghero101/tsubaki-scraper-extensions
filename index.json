@@ -1,6 +1,6 @@
 {
-  "version": 122,
-  "updated_at": "2026-12-08T01:17:59Z",
+  "version": 123,
+  "updated_at": "2026-12-10T02:42:24Z",
   "addons": [
     {
       "id": "asurascans",
@@ -1075,16 +1075,16 @@
     {
       "id": "comix",
       "name": "Comix",
-      "version": "1.0.6",
-      "description": "Scraper for Comix (comix.to), a modern manga/manhwa/manhua reader with a large library and multiple scanlation groups.",
+      "version": "1.0.7",
+      "description": "Scraper for Comix (comix.li, formerly comix.to), a modern manga/manhwa/manhua reader with a large library and multiple scanlation groups.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/comix/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comix/comix_1-0-6.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comix/comix_1-0-7.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/comix/manifest.json",
-      "latest_version": "1.0.6",
+      "latest_version": "1.0.7",
       "versions": {
         "1.0.5": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comix/comix_1-0-5.zip",
@@ -1114,6 +1114,11 @@
         "1.0.6": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comix/comix_1-0-6.zip",
           "released_at": "2026-11-26T12:50:22Z",
+          "changelog": "Updated"
+        },
+        "1.0.7": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/comix/comix_1-0-7.zip",
+          "released_at": "2026-12-10T02:42:24Z",
           "changelog": "Updated"
         }
       },
@@ -1168,16 +1173,16 @@
     {
       "id": "kagane",
       "name": "Kagane",
-      "version": "1.13.3",
+      "version": "1.13.4",
       "description": "Scraper for Kagane (kagane.moe), a manga reading site with a large collection including exclusive content.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": true,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/kagane/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-13-3.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-13-4.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/kagane/manifest.json",
-      "latest_version": "1.13.3",
+      "latest_version": "1.13.4",
       "versions": {
         "1.3.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-3-1.zip",
@@ -1262,6 +1267,11 @@
         "1.13.3": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-13-3.zip",
           "released_at": "2026-12-01T11:22:06Z",
+          "changelog": "Updated"
+        },
+        "1.13.4": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kagane/kagane_1-13-4.zip",
+          "released_at": "2026-12-10T02:42:24Z",
           "changelog": "Updated"
         }
       },
@@ -1443,16 +1453,16 @@
     {
       "id": "fanfox",
       "name": "FanFox",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "description": "FanFox (MangaFox) - Large manga aggregator with extensive library",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/fanfox-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_1-2-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_1-2-2.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/fanfox-rhai/manifest.json",
-      "latest_version": "1.2.1",
+      "latest_version": "1.2.2",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_latest.zip",
@@ -1502,6 +1512,11 @@
         "1.2.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_1-2-1.zip",
           "released_at": "2026-12-01T01:15:07Z",
+          "changelog": "Updated"
+        },
+        "1.2.2": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/fanfox-rhai/fanfox-rhai_1-2-2.zip",
+          "released_at": "2026-12-10T02:42:24Z",
           "changelog": "Updated"
         }
       }
