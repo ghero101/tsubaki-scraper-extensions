@@ -41,10 +41,27 @@ fn is_challenge(html) {
     false
 }
 
+/// The site closed (2026-12-10): every URL answers 404 except the home page,
+/// which is one line, "Thank you for everything :)".
+fn is_closed_page(html) {
+    html.len() < 400 && html.contains("Thank you for everything")
+}
+
+fn site_closed() {
+    throw `${SITE_NAME} has closed: rizzfables.com now shows only a farewell message. Link another source for its series.`;
+}
+
 /// Impersonating client first, then a plain client, then FlareSolverr.
 fn fetch_html(url) {
     let html = "";
     try { html = http_get_with_headers(url, get_headers()); } catch { html = ""; }
+    if is_closed_page(html) { site_closed(); }
+    if html == "" || (html.len() < 2000 && html.contains("404 Not Found")) {
+        // A 404 everywhere: check whether the home page is the farewell page.
+        let home = "";
+        try { home = http_get_with_headers(`${BASE_URL}/`, get_headers()); } catch { home = ""; }
+        if is_closed_page(home) { site_closed(); }
+    }
     if !is_challenge(html) { return html; }
     try { html = http_get_plain(url, get_headers()); } catch { html = ""; }
     if !is_challenge(html) { return html; }

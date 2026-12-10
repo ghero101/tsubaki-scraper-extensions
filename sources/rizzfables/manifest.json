@@ -2,8 +2,8 @@
   "manifest_version": 1,
   "id": "rizzfables",
   "name": "Rizz Fables",
-  "version": "1.1.0",
-  "description": "Rizz Fables — read chapters straight from the scanlation group's own site (rizzfables.com).",
+  "version": "1.2.0",
+  "description": "Rizz Fables (rizzfables.com). The site closed in December 2026; kept so existing links show why they stopped.",
   "author": {
     "name": "Tsubaki Community",
     "url": "https://github.com/ghero101"
@@ -58,5 +58,10 @@
   "rate_limiting": {
     "requests_per_minute": 30,
     "burst_limit": 5
+  },
+  "deprecated": {
+    "is_deprecated": true,
+    "reason": "Site is gone: rizzfables.com now serves only a one-line farewell page (\"Thank you for everything :)\") and every series, search and chapter URL returns 404. Checked 2026-12-10.",
+    "sunset_date": "2026-12-10"
   }
 }

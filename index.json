@@ -1,6 +1,6 @@
 {
-  "version": 123,
-  "updated_at": "2026-12-10T02:42:24Z",
+  "version": 124,
+  "updated_at": "2026-12-10T19:26:51Z",
   "addons": [
     {
       "id": "asurascans",
@@ -2530,16 +2530,16 @@
     {
       "id": "rizzfables",
       "name": "Rizz Fables",
-      "version": "1.1.0",
-      "description": "Rizz Fables — read chapters straight from the scanlation group's own site (rizzfables.com).",
+      "version": "1.2.0",
+      "description": "Rizz Fables (rizzfables.com). The site closed in December 2026; kept so existing links show why they stopped.",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/rizzfables/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rizzfables/rizzfables_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rizzfables/rizzfables_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/rizzfables/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rizzfables/rizzfables_1-0-0.zip",
@@ -2550,7 +2550,17 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rizzfables/rizzfables_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
           "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rizzfables/rizzfables_1-2-0.zip",
+          "released_at": "2026-12-10T19:26:51Z",
+          "changelog": "Site closed: marked deprecated; calls fail with a clear 'Rizz Fables has closed' message instead of returning nothing."
         }
+      },
+      "deprecated": {
+        "is_deprecated": true,
+        "reason": "Site is gone: rizzfables.com now serves only a one-line farewell page (\"Thank you for everything :)\") and every series, search and chapter URL returns 404. Checked 2026-12-10.",
+        "sunset_date": "2026-12-10"
       }
     },
     {
