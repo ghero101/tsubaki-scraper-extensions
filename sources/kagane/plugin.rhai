@@ -985,6 +985,13 @@ fn get_chapter_pages(chapter_id, auth) {
                 continue;
             }
 
+            // The browser's Widevine self-test failed: DRM cannot pass in this
+            // container, so retrying only holds a download slot (prod
+            // 2026-12-10: 763 chapters spent 5 x 180 s each on this).
+            if result.contains("reason") && result.reason == "drm_unavailable" {
+                throw `Kagane DRM unavailable: the browser's Widevine self-test failed (drm_unavailable). Skipping retries.`;
+            }
+
             // HTTP 500 error from extract_server
             if result.contains("error") {
                 last_error = `Extraction service error: ${result.error}`;
@@ -1021,7 +1028,8 @@ fn get_chapter_pages(chapter_id, auth) {
         } catch(err) {
             let err_str = `${err}`;
             // Propagate non-retryable errors immediately
-            if err_str.contains("blocking this server") || err_str.contains("Cloudflare block") {
+            if err_str.contains("blocking this server") || err_str.contains("Cloudflare block")
+                || err_str.contains("drm_unavailable") {
                 throw err_str;
             }
             last_error = `Extraction service call failed: ${err_str}`;

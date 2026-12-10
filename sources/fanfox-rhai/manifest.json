@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "fanfox",
   "name": "FanFox",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "FanFox (MangaFox) - Large manga aggregator with extensive library",
   "author": {
     "name": "Tsubaki Team",
@@ -22,7 +22,9 @@
     "allowed_domains": [
       "fanfox.net",
       "m.fanfox.net",
-      "fmcdn.mfcdn.net"
+      "fmcdn.mfcdn.net",
+      "zjcdn.mangafox.me",
+      "mangafox.me"
     ],
     "requires_cookies": false,
     "requires_javascript": false,

@@ -21,7 +21,10 @@
 //
 // Series id = the path after /title/  (e.g. "0mmlv-katlaya-rising").
 
-const BASE_URL = "https://comix.to";
+// comix.to redirects every page to /user/domain-move since 2026-12 (the
+// reader rendered that notice, so downloads came back NO_PAGES). The site
+// lists comix.li, comix.st and comix.ws; ids are paths, so old links work.
+const BASE_URL = "https://comix.li";
 
 fn req_headers() {
     #{
