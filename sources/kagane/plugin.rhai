@@ -126,17 +126,49 @@ fn api_get(path) {
     json_parse(body)
 }
 
+/// POST JSON from inside a kagane.moe page in the headless browser
+/// (tsubaki-browser /fetch-in-page with post_body). The tab holds the
+/// clearance for the exit IP that earned it, so Cloudflare lets the site's own
+/// fetch() through. Tries the residential proxy first, then the host's own IP.
+/// Returns the body, or "" when neither got JSON back.
+fn browser_post(url, json_body) {
+    for use_proxy in [true, false] {
+        let req = json_stringify(#{
+            page_url: BASE_URL + "/",
+            urls: [url],
+            use_proxy: use_proxy,
+            post_body: json_body
+        });
+        let resp = "";
+        try { resp = http_post("http://tsubaki-browser:3001/fetch-in-page", req); } catch { resp = ""; }
+        if is_blocked(resp) { continue; }
+        let data = ();
+        try { data = json_parse(resp); } catch { data = (); }
+        if type_of(data) != "map" || type_of(data["results"]) != "array" { continue; }
+        for r in data["results"] {
+            if r["status"] == 200 && !is_blocked(r["body"]) { return r["body"]; }
+        }
+    }
+    ""
+}
+
 /// POST JSON to the Yuzuki API. The search/browse endpoints are POST-only behind
-/// Cloudflare: rquest's direct POST is CF-blocked, and FlareSolverr can only
-/// *navigate* (GET) so it returns a Chrome error page for a POST route — the ONLY
-/// path that yields the JSON is a cookie'd rquest POST. So on a block we solve CF
-/// for the clearance cookie and repeat the POST carrying it + FlareSolverr's UA.
+/// Cloudflare, and FlareSolverr can only *navigate* (GET). A cookie'd rquest
+/// POST works only when the backend leaves from the IP that solved the
+/// challenge; FlareSolverr goes out through the residential proxy, so on prod
+/// it never does (2026-12-11: catalog sync and title search came back empty
+/// for weeks). The last resort is a POST from a cleared page in the browser.
 fn api_post(path, json_body) {
     let url = `${API_BASE}${path}`;
-    let body = http_post_json_with_headers(url, json_body, api_headers());
+    let body = "";
+    try { body = http_post_json_with_headers(url, json_body, api_headers()); } catch { body = ""; }
     if is_blocked(body) {
-        body = http_post_json_with_headers(url, json_body, cf_headers());
+        try { body = http_post_json_with_headers(url, json_body, cf_headers()); } catch { body = ""; }
     }
+    if is_blocked(body) {
+        body = browser_post(url, json_body);
+    }
+    if is_blocked(body) { return (); }
     json_parse(body)
 }
 
@@ -415,6 +447,30 @@ fn get_source_info() {
 
 fn browse(page, filters, auth) {
     get_latest_updates(page, auth)
+}
+
+/// Whole library for catalog sync: the search API with no filter, 30 per
+/// page, newest update first (the order the site itself lists by).
+fn get_catalog(page, auth) {
+    let api_page = page - 1;
+    if api_page < 0 { api_page = 0; }
+    let data = ();
+    try {
+        data = api_post(`/search/series?page=${api_page}&size=30&sort=updated_at,desc`, `{}`);
+    } catch {
+        return #{ series: [], has_more: false };
+    }
+    if data == () || type_of(data) != "map" {
+        return #{ series: [], has_more: false };
+    }
+    let content = data["content"];
+    if content == () || type_of(content) != "array" {
+        return #{ series: [], has_more: false };
+    }
+    let series = parse_series_list(content);
+    let is_last = data["last"];
+    let has_more = if is_last != () { !is_last } else { series.len() >= 30 };
+    #{ series: series, has_more: has_more }
 }
 
 /// Get latest updates via Yuzuki API (sorted by updated_at descending).
@@ -1003,8 +1059,13 @@ fn get_chapter_pages(chapter_id, auth) {
             if urls != () && type_of(urls) == "array" && urls.len() > 0 {
                 let pages = [];
                 let i = 0;
+                // kstatic.to serves a page only to requests carrying the
+                // site's Origin: without it every page is 404 {"error":-7}
+                // (prod 2026-12-10: 86 chapters failed with page lists in
+                // hand after the Widevine fix).
+                let headers = #{ "Origin": BASE_URL, "Referer": BASE_URL + "/" };
                 for url in urls {
-                    pages.push(#{ url: url, index: i });
+                    pages.push(#{ url: url, index: i, headers: headers });
                     i += 1;
                 }
                 return pages;
