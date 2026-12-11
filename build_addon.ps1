@@ -33,7 +33,7 @@ $distRoot = Join-Path $repo 'dist'
 # Values the Rust manifest parser accepts (tsubaki-scraper/src/plugins/manifest.rs).
 # Anything else -> "unknown variant" parse error -> extension is NOT loaded.
 $ValidLevels = @('http_only', 'browser_automation')
-$ValidTech   = @('rhai', 'lua', 'wasm', 'native', 'python')
+$ValidTech   = @('rhai', 'lua', 'wasm', 'native')
 
 function Test-Manifest {
     param([string]$Dir)

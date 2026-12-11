@@ -15,7 +15,7 @@ This is one of three type-split extension repositories:
 sources/<addon>/     # addon source (manifest.json, plugin.rhai/.lua, icon.png)
 dist/<addon>/        # built .zip packages consumed by the marketplace
 templates/           # scaffolding for new addons of this type
-docs/                # EXTENSION_API.md, MANIFEST_SCHEMA.md
+docs/                # links to the API + manifest docs in the main repo
 index.json           # marketplace index for this repo
 ```
 
