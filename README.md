@@ -27,15 +27,15 @@ The app consumes `index.json` at the repo root (raw GitHub URL). Each entry's
 ## Adding / updating an addon
 
 1. Edit files under `sources/<addon>/` and bump the `version` in `manifest.json`.
-2. Build the zip into `dist/<addon>/` (see `build.ps1` / `build.sh`).
-3. Update `index.json`.
-4. Commit and push; update via the app UI to test.
+2. Run `tsubaki-ext build`: it validates every source, zips new versions into
+   `dist/<addon>/` and updates `index.json`. (CI runs the same on push.)
+3. Commit and push; update via the app UI to test.
 
 ## Scanlator site templates
 
 Many scanlation groups run one of a few site platforms. `templates/` holds one
-Rhai scraper per platform, and `tools/new-source.py` stamps out a source from
-one (plugin, manifest; add an `icon.png`, then run `build.sh`):
+Rhai scraper per platform, and `tsubaki-ext new` stamps out a source from
+one (plugin, manifest; add an `icon.png`, then run `tsubaki-ext build`):
 
 | Template | Platform | Sources built from it |
 |---|---|---|
@@ -44,9 +44,9 @@ one (plugin, manifest; add an `icon.png`, then run `build.sh`):
 | `scraper-nextcms` | Next.js platform with `/series/comic/{slug}` and `/api/search` | Drake Scans, Elf Toon, Valir Scans |
 
 ```bash
-tools/new-source.py mangathemesia lagoonscans "Lagoon Scans" https://lagoonscans.com manga 1.0.0
-tools/new-source.py iken vortexscans "Vortex Scans" https://vortexscans.org https://api.vortexscans.org/api 1.0.0
-tools/new-source.py nextcms drakescans "Drake Scans" https://drakecomic.net - 1.0.0
+tsubaki-ext new mangathemesia lagoonscans "Lagoon Scans" https://lagoonscans.com manga 1.0.0
+tsubaki-ext new iken vortexscans "Vortex Scans" https://vortexscans.org https://api.vortexscans.org/api 1.0.0
+tsubaki-ext new nextcms drakescans "Drake Scans" https://drakecomic.net - 1.0.0
 ```
 
 Coin-locked early-access chapters are skipped by all three: they can't be
