@@ -9,8 +9,7 @@ Thank you for your interest in contributing! This guide will help you create and
 - Git
 - Basic understanding of Rhai scripting (similar to Rust/JavaScript)
 - Familiarity with web scraping concepts
-- For Linux/macOS: `jq` and `zip` installed
-- For Windows: PowerShell 5.1+
+- `tsubaki-ext`, the extension tool from the Tsubaki repo: `cargo install --path tsubaki-ext` in a Tsubaki checkout (needs Rust)
 
 ### Setting Up Development Environment
 
@@ -18,9 +17,6 @@ Thank you for your interest in contributing! This guide will help you create and
 # Clone the repository
 git clone https://github.com/ghero101/tsubaki-extensions.git
 cd tsubaki-extensions
-
-# Make build script executable (Linux/macOS)
-chmod +x build.sh
 ```
 
 ## Creating a New Extension
@@ -82,17 +78,12 @@ See [the extension API reference](https://github.com/ghero101/tsubaki/blob/v2/do
 
 ### Step 5: Validate, then build your extension
 
-```powershell
-# Windows (PowerShell): validate every manifest, then package one source.
-./build_addon.ps1 -Validate                 # catches bad level enums, id/icon/nsfw gaps
-./build_addon.ps1 -Source mysource-rhai -Bump
-
-# The zip lands in dist/mysource-rhai/ (mysource-rhai_<ver>.zip + _latest.zip)
-```
-
 ```bash
-# Linux/macOS equivalent (legacy):
-./build.sh --single mysource-rhai
+tsubaki-ext validate                       # every manifest: bad enums, id/icon/nsfw gaps, Rhai syntax
+tsubaki-ext pack sources/mysource-rhai --bump
+# The zip lands in dist/mysource-rhai/ (mysource-rhai_<ver>.zip + _latest.zip)
+
+tsubaki-ext build                          # all sources + index.json (what CI runs)
 ```
 
 To test in Tsubaki:
