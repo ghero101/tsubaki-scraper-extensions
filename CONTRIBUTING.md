@@ -43,7 +43,7 @@ mkdir sources/mysource-rhai
 
 ### Step 3: Create manifest.json
 
-See [docs/MANIFEST_SCHEMA.md](docs/MANIFEST_SCHEMA.md) for complete schema.
+See [the manifest schema](https://github.com/ghero101/tsubaki/blob/v2/docs/extensions/MANIFEST_SCHEMA.md) for complete schema.
 
 Minimal example:
 ```json
@@ -78,7 +78,7 @@ Minimal example:
 
 ### Step 4: Implement the Plugin
 
-See [docs/EXTENSION_API.md](docs/EXTENSION_API.md) for complete API reference.
+See [the extension API reference](https://github.com/ghero101/tsubaki/blob/v2/docs/extensions/EXTENSION_API.md) for complete API reference.
 
 ### Step 5: Validate, then build your extension
 
@@ -248,7 +248,7 @@ Before submitting, verify:
 
 - Open an issue for bugs or questions
 - Check existing extensions for examples
-- Review the [API documentation](docs/EXTENSION_API.md)
+- Review the [API documentation](https://github.com/ghero101/tsubaki/blob/v2/docs/extensions/EXTENSION_API.md)
 
 ## License
 
