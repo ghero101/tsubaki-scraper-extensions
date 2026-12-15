@@ -1,0 +1,373 @@
+{
+  "arg": "01J76XYYHDRTJKWACNJ3DC1BGR",
+  "network": [
+    {
+      "call": "http_get_with_headers https://weebcentral.com/chapters/01J76XYYHDRTJKWACNJ3DC1BGR/images?is_prev=False&reading_style=long_strip",
+      "ok": "<section\n\tid=\"chapter-images\"\n\tclass=\"w-full flex-1 flex flex-col pb-4 cursor-pointer\"\n\tstyle=\"gap: var(--strip-gap, 0px)\"\n\tx-data=\"{\n\t\tscrollDown() { window.scrollBy({ top: window.innerHeight * 0.75, behavior: 'smooth' }); },\n\t\tscrollUp() { window.scrollBy({ top: -window.innerHeight * 0.75, behavior: 'smooth' }); },\n\t\thandleClick(e) {\n\t\t\tconst clickX = e.clientX;\n\t\t\tconst sectionWidth = e.currentTarget.getBoundingClientRect().width;\n\t\t\tconst isLeftHalf = clickX < sectionWidth / 2;\n\n\t\t\tif (isLeftHalf) {\n\t\t\t\tthis.scrollUp();\n\t\t\t} else {\n\t\t\t\tthis.scrollDown();\n\t\t\t}\n\t\t},\n\t}\"\n\thx-get=\"https://weebcentral.com/chapters/01J76XYYHDRTJKWACNJ3DC1BGR/images\"\n\thx-trigger=\"change from:[name='reading_style']\"\n\thx-include=\"[name='reading_style'],[name='current_page']\"\n\thx-swap=\"outerHTML\"\n\t@click=\"handleClick\">\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-001.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 1\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-002.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 2\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-003.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 3\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-004.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 4\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-005.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 5\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-006.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 6\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-007.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 7\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-008.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 8\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-009.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 9\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-010.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 10\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-011.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 11\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-012.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 12\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-013.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 13\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-014.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 14\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-015.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 15\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-016.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 16\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-017.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 17\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-018.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 18\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-019.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 19\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-020.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 20\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-021.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 21\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-022.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 22\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-023.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 23\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-024.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 24\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-025.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 25\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-026.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 26\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-027.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 27\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-028.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 28\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-029.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 29\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-030.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 30\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-031.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 31\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-032.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 32\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-033.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 33\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-034.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 34\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-035.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 35\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-036.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 36\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-037.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 37\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-038.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 38\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-039.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 39\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n\t<img\n\t\tsrc=\"https://official.lowee.us/manga/Dungeon-Meshi/0001-040.png\"\n\t\tclass=\"max-w-full h-auto mx-auto\"\n\t\tstyle=\"min-height: 50vh\"\n\t\talt=\"Page 40\"\n\t\tdecoding=\"async\"\n\t\tloading=\"lazy\"\n\t\tonload=\"this.style.minHeight=''\"\n\t\tonerror=\"this.onerror=null; this.style.minHeight=''; this.src='/static/images/broken_image.jpg'\" />\n\t\n</section>"
+    }
+  ],
+  "op": "pages",
+  "output": [
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 0,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-001.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 1,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-002.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 2,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-003.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 3,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-004.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 4,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-005.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 5,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-006.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 6,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-007.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 7,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-008.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 8,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-009.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 9,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-010.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 10,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-011.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 11,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-012.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 12,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-013.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 13,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-014.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 14,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-015.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 15,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-016.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 16,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-017.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 17,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-018.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 18,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-019.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 19,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-020.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 20,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-021.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 21,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-022.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 22,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-023.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 23,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-024.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 24,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-025.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 25,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-026.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 26,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-027.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 27,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-028.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 28,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-029.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 29,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-030.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 30,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-031.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 31,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-032.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 32,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-033.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 33,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-034.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 34,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-035.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 35,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-036.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 36,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-037.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 37,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-038.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 38,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-039.png"
+    },
+    {
+      "headers": {
+        "Accept": "image/avif,image/webp,*/*",
+        "Referer": "https://weebcentral.com"
+      },
+      "index": 39,
+      "referer": "https://weebcentral.com",
+      "url": "https://official.lowee.us/manga/Dungeon-Meshi/0001-040.png"
+    }
+  ],
+  "page": 1
+}

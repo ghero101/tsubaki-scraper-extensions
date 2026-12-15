@@ -453,7 +453,7 @@ fn get_chapters(series_id, auth) {
             volume: (),
             language: "en",
             scanlator: scanlator,
-            url: href,
+            url: if href.starts_with("http") { href } else { `${BASE_URL}${href}` },
             published_at: published_at,
             page_count: (),
             extra: #{}

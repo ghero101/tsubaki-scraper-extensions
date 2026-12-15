@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "asurascans",
   "name": "Asura Scans",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "nsfw": false,
   "description": "Asura Scans - Popular scanlation group for manhwa and manga",
   "author": {
@@ -54,7 +54,8 @@
       "manhwa",
       "manga",
       "webtoon"
-    ]
+    ],
+    "id_suffix_pattern": "-[0-9a-f]{8}$"
   },
   "rate_limiting": {
     "requests_per_minute": 30,

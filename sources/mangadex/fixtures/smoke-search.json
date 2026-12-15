@@ -1,0 +1,546 @@
+{
+  "arg": "frieren",
+  "network": [
+    {
+      "call": "http_get_plain https://api.mangadex.org/manga?title=frieren&limit=25&offset=0&includes[]=cover_art&includes[]=author&includes[]=artist&contentRating[]=safe&contentRating[]=suggestive",
+      "ok": "{\"result\":\"ok\",\"response\":\"collection\",\"data\":[{\"id\":\"64a93898-3c15-4285-b304-3f23a6d825c6\",\"type\":\"manga\",\"attributes\":{\"title\":{\"ja-ro\":\"Sousou no Frieren: Betsutan\"},\"altTitles\":[{\"ja\":\"\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3 \\u5225\\u8b5a\"},{\"en\":\"Frieren: Beyond Journey's End: Another Story\"},{\"en\":\"Frieren Who Sees Off The Dead: Another Story\"},{\"ru\":\"\\u0424\\u0440\\u0438\\u0440\\u0435\\u043d, \\u043f\\u0440\\u043e\\u0432\\u043e\\u0436\\u0430\\u044e\\u0449\\u0430\\u044f \\u0432 \\u043f\\u043e\\u0441\\u043b\\u0435\\u0434\\u043d\\u0438\\u0439 \\u043f\\u0443\\u0442\\u044c: \\u041e\\u0442\\u0432\\u0435\\u0442\\u0432\\u043b\\u0435\\u043d\\u0438\\u0435\"},{\"ru\":\"\\u041f\\u0440\\u043e\\u0432\\u043e\\u0436\\u0430\\u044e\\u0449\\u0430\\u044f \\u0432 \\u043f\\u043e\\u0441\\u043b\\u0435\\u0434\\u043d\\u0438\\u0439 \\u043f\\u0443\\u0442\\u044c \\u0424\\u0440\\u0438\\u0440\\u0435\\u043d: \\u041e\\u0442\\u0432\\u0435\\u0442\\u0432\\u043b\\u0435\\u043d\\u0438\\u0435\"},{\"ru\":\"\\u041f\\u0440\\u043e\\u0432\\u043e\\u0436\\u0430\\u044e\\u0449\\u0430\\u044f \\u0432 \\u043f\\u043e\\u0441\\u043b\\u0435\\u0434\\u043d\\u0438\\u0439 \\u043f\\u0443\\u0442\\u044c \\u0424\\u0440\\u0438\\u0440\\u0435\\u043d: \\u0421\\u043f\\u0438\\u043d-\\u043e\\u0444\\u0444\"}],\"description\":{\"en\":\"A manga adaptation of [*Frieren: Beyond Journey's End -Prelude- Volume 1*](https:\\/\\/yenpress.com\\/titles\\/9798855430493-frieren-beyond-journey-s-end-prelude-vol-1-novel) (written by Hachimoku Mei)! First, the story of Fern and Heiter, which takes place between Chapters 1 and 2 of *Frieren: Beyond Journey's End*. Weaving together *Frieren: Beyond Journey's End* from different perspectives, enjoy another fantasy!\",\"ja\":\"\\u300e\\u5c0f\\u8aac \\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3 \\uff5e\\u524d\\u594f\\uff5e\\u300f(\\u8457\\u30fb\\u516b\\u76ee\\u8ff7)\\u306e\\u7269\\u8a9e\\u304c\\u3001\\u5c71\\u7530\\u9418\\u4eba\\u5148\\u751f\\u306e\\u76e3\\u4fee\\u3001\\u30a2\\u30d9\\u30c4\\u30ab\\u30b5\\u5148\\u751f\\u306e\\u4f5c\\u753b\\u306b\\u3088\\u308a\\u3001\\u6f2b\\u753b\\u300e\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3 \\u5225\\u8b5a\\u300f\\u3068\\u306a\\u3063\\u3066\\u300e\\u9031\\u520a\\u5c11\\u5e74\\u30b5\\u30f3\\u30c7\\u30fc\\u300f\\u3067\\u77ed\\u671f\\u96c6\\u4e2d\\u9023\\u8f09\\u3055\\u308c\\u308b\\u3053\\u3068\\u304c\\u6c7a\\u5b9a\\u3044\\u305f\\u3057\\u307e\\u3057\\u305f\\uff0112\\u67082\\u65e5\\u767a\\u58f2\\u306e\\u65b0\\u5e741\\u53f7\\u3088\\u308a\\u30b9\\u30bf\\u30fc\\u30c8\\u3002\\u307e\\u305a\\u306f\\u3001\\u300e\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\u300f1\\u8a71\\u30682\\u8a71\\u306e\\u9593\\u306b\\u5728\\u3063\\u305f\\u3001\\u30d5\\u30a7\\u30eb\\u30f3\\u3068\\u30cf\\u30a4\\u30bf\\u30fc\\u3001\\u4e8c\\u4eba\\u306e\\u7269\\u8a9e\\u3068\\u306a\\u308a\\u307e\\u3059\\u3002\\n\\u300e\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\u300f\\u3092\\u5225\\u8996\\u70b9\\u304b\\u3089\\u7d21\\u3050\\u3001\\u6b63\\u7d71\\u5225\\u8b5a \\u30a2\\u30ca\\u30b6\\u30fc\\u30d5\\u30a1\\u30f3\\u30bf\\u30b8\\u30fc\\u3092\\u304a\\u697d\\u3057\\u307f\\u306b\\uff01\",\"ru\":\"\\u041a\\u0440\\u0430\\u0442\\u043a\\u043e\\u0441\\u0440\\u043e\\u0447\\u043d\\u0430\\u044f \\u043c\\u0430\\u043d\\u0433\\u0430-\\u0430\\u0434\\u0430\\u043f\\u0442\\u0430\\u0446\\u0438\\u044f \\u0438\\u0441\\u0442\\u043e\\u0440\\u0438\\u0439 \\u0438\\u0437 \\u0440\\u0430\\u043d\\u043e\\u0431\\u044d \\u00ab\\u041f\\u0440\\u043e\\u0432\\u043e\\u0436\\u0430\\u044e\\u0449\\u0430\\u044f \\u0432 \\u043f\\u043e\\u0441\\u043b\\u0435\\u0434\\u043d\\u0438\\u0439 \\u043f\\u0443\\u0442\\u044c \\u0424\\u0440\\u0438\\u0440\\u0435\\u043d: \\u041f\\u0440\\u0435\\u043b\\u044e\\u0434\\u0438\\u044f\\u00bb (\\u0430\\u0432\\u0442\\u043e\\u0440 \\u2014 \\u041c\\u044d\\u0439 \\u0425\\u0430\\u0442\\u0438\\u043c\\u043e\\u043a\\u0443), \\u043d\\u0430\\u0440\\u0438\\u0441\\u043e\\u0432\\u0430\\u043d\\u043d\\u0430\\u044f \\u0426\\u0443\\u043a\\u0430\\u0441\\u043e\\u0439 \\u0410\\u0431\\u044d \\u043f\\u043e\\u0434 \\u0440\\u0443\\u043a\\u043e\\u0432\\u043e\\u0434\\u0441\\u0442\\u0432\\u043e\\u043c \\u041a\\u0430\\u043d\\u044d\\u0445\\u0438\\u0442\\u043e \\u042f\\u043c\\u0430\\u0434\\u044b. \\u041f\\u0435\\u0440\\u0432\\u0430\\u044f \\u0438\\u0441\\u0442\\u043e\\u0440\\u0438\\u044f \\u043f\\u043e\\u0441\\u0432\\u044f\\u0449\\u0435\\u043d\\u0430 \\u0424\\u0435\\u0440\\u043d \\u0438 \\u0425\\u0430\\u0439\\u0442\\u0435\\u0440\\u0443 \\u2014 \\u0441\\u043e\\u0431\\u044b\\u0442\\u0438\\u044f\\u043c, \\u043f\\u0440\\u043e\\u0438\\u0437\\u043e\\u0448\\u0435\\u0434\\u0448\\u0438\\u043c \\u043c\\u0435\\u0436\\u0434\\u0443 1-\\u0439 \\u0438 2-\\u0439 \\u0433\\u043b\\u0430\\u0432\\u0430\\u043c\\u0438 \\u043e\\u0440\\u0438\\u0433\\u0438\\u043d\\u0430\\u043b\\u044c\\u043d\\u043e\\u0439 \\u043c\\u0430\\u043d\\u0433\\u0438.\"},\"isLocked\":false,\"links\":{\"al\":\"220518\",\"mu\":\"1o4tgtp\",\"mal\":\"198445\",\"raw\":\"https:\\/\\/www.sunday-webry.com\\/episode\\/12207421984629629947\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"\",\"lastChapter\":\"\",\"publicationDemographic\":\"shounen\",\"status\":\"ongoing\",\"year\":2026,\"contentRating\":\"safe\",\"tags\":[{\"id\":\"36fd93ea-e8b8-445e-b836-358f02b3d33d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Monsters\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"391b0423-d847-456f-aff0-8b0cfc03066b\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Action\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"39730448-9a5f-48a2-85b0-a70db87b1233\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Demons\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"87cc87cd-a395-47af-b27a-93258283bbc6\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Adventure\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"a1f53773-c69a-4ce5-8cab-fffcd90b1565\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Magic\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"b9af3a63-f058-46de-a9a0-e0c13906197a\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Drama\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"cdc58593-87dd-415e-bbc0-2ec27bf404cc\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Fantasy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"e5301a23-ebd9-49dd-a0cb-2add944c7fe9\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Slice of Life\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"f4122d1c-3b44-44d0-9936-ff7502c39ad3\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Adaptation\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2026-11-29T23:07:00+00:00\",\"updatedAt\":\"2026-12-12T05:58:03+00:00\",\"version\":13,\"availableTranslatedLanguages\":[\"es-la\",\"ru\",\"fr\",\"en\"],\"latestUploadedChapter\":\"9634de51-b1ec-43a2-b538-88df6e22d26f\"},\"relationships\":[{\"id\":\"2aeafda0-4981-4c9c-a8be-9c9ceb268e2e\",\"type\":\"author\",\"attributes\":{\"name\":\"Hachimoku Mei\",\"imageUrl\":null,\"biography\":{\"en\":\"**Name In Native Language:** \\u516b\\u76ee\\u8ff7\"},\"twitter\":\"https:\\/\\/twitter.com\\/hatimokumei\",\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2026-11-29T23:08:59+00:00\",\"version\":2}},{\"id\":\"b3136811-9761-4606-93cf-583a00dde5e9\",\"type\":\"author\",\"attributes\":{\"name\":\"Yamada Kanehito\",\"imageUrl\":null,\"biography\":{\"en\":\"**Name In Native Language:** \\u5c71\\u7530\\u9418\\u4eba\\n**Other Languages:**\\n\\uc57c\\ub9c8\\ub2e4 \\uce74\\ub124\\ud788\\ud1a0\"},\"twitter\":null,\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2026-11-29T23:11:36+00:00\",\"version\":5}},{\"id\":\"ff98c5c0-daca-4c97-8c3d-1e2b98d04d9b\",\"type\":\"artist\",\"attributes\":{\"name\":\"Abe Tsukasa\",\"imageUrl\":null,\"biography\":{\"en\":\"**Name In Native Language:** \\u30a2\\u30d8\\u3099\\u30c4\\u30ab\\u30b5\\n**Other Languages:**\\n\\uc544\\ubca0 \\uce20\\uce74\\uc0ac\\n\\nDraws fully in digital.\\n\\nIn 2018, *Meet Up* won an honorable mention in the Shounen Category of the 82nd Shougakukan Newcomer Manga Awards.\\n\\n*Sousou no Frieren* #1 in Manga Taishou 2021.\"},\"twitter\":\"https:\\/\\/twitter.com\\/abetsukasa\",\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/bsky.app\\/profile\\/abetsukasa.bsky.social\",\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2026-11-29T23:13:30+00:00\",\"version\":6}},{\"id\":\"dead5ae3-c2d2-485d-9cfe-a458a59414d0\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":\"0.1\",\"fileName\":\"92590173-341d-407c-93c6-b87a273aa065.jpg\",\"locale\":\"ja\",\"createdAt\":\"2026-12-01T23:36:12+00:00\",\"updatedAt\":\"2026-12-01T23:36:12+00:00\",\"version\":1}},{\"id\":\"9906dfa8-52c9-40ac-8eef-1099a85c8611\",\"type\":\"manga\",\"related\":\"same_franchise\"},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"main_story\"},{\"id\":\"4bf80b7d-a82e-4e0d-9dc2-108ca51bddf1\",\"type\":\"creator\"}]},{\"id\":\"9906dfa8-52c9-40ac-8eef-1099a85c8611\",\"type\":\"manga\",\"attributes\":{\"title\":{\"ja-ro\":\"Sousou no Frieren Anthology ~Kotonaru Tabi o Tanoshimu Mahou~\"},\"altTitles\":[{\"ja\":\"\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\u3000\\u30a2\\u30f3\\u30bd\\u30ed\\u30b8\\u30fc\\uff5e\\u7570\\u306a\\u308b\\u65c5\\u3092\\u697d\\u3057\\u3080\\u9b54\\u6cd5\\uff5e\"},{\"en\":\"Frieren: The Anthology ~Journeys off the Beaten Path~\"},{\"en\":\"Frieren Who Sees Off The Dead Anthology ~The Magic Of Enjoying A Divergent Journey~\"},{\"vi\":\"Tuy\\u1ec3n t\\u1eadp Sousou no Frieren: Ma thu\\u1eadt gi\\u00fap b\\u1ea1n t\\u1eadn h\\u01b0\\u1edfng m\\u1ed9t chuy\\u1ebfn h\\u00e0nh tr\\u00ecnh mu\\u00f4n m\\u00e0u!\"}],\"description\":{\"en\":\"**An anthology featuring five different journeys!**\\n\\nA slightly different take from the main story of *Frieren: Beyond Journey's End*. Perhaps this kind of journey was also possible? Five different journeys depicted by five different authors.\\n\\n1. Frieren Wants to Know About Humans (Jona)\\n2. Himmel's Adventure Diary (Yamaguchi Kazumi)\\n3. The Adventures of the Hero Himmel (Miura Ren)\\n4. Frieren at the Kitchen (Kassan)\\n5. Frieren's Stopover (Igarashi Souichi)\",\"ja\":\"\\uff15\\u3064\\u306e\\u7570\\u306a\\u308b\\u65c5\\u8def\\u3092\\u697d\\u3057\\u3080\\u30a2\\u30f3\\u30bd\\u30ed\\u30b8\\u30fc\\uff01\\n\\u300e\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\u300f\\u672c\\u7de8\\u3068\\u306f\\u3072\\u3068\\u5473\\u9055\\u3063\\u305f\\n\\n\\u3053\\u3093\\u306a\\u65c5\\u3082\\u3042\\u3063\\u305f\\u304b\\u3082\\uff1f\\n\\n5\\u4eba\\u306e\\u4f5c\\u5bb6\\u304c\\u63cf\\u304f\\u30015\\u3064\\u306e\\u7570\\u306a\\u308b\\u65c5\\u8def\\u3002\\n\\n\\u25a0\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\u306f\\u4eba\\u9593\\u3092\\u77e5\\u308a\\u305f\\u3044\\uff08\\u57ce\\u5948\\uff09\\n\\n\\u25a0\\u30d2\\u30f3\\u30e1\\u30eb\\u65c5\\u306b\\u3063\\u304d\\uff08\\u5c71\\u53e3\\u548c\\u6d77\\uff09\\n\\n\\u25a0\\u52c7\\u8005\\u30d2\\u30f3\\u30e1\\u30eb\\u306e\\u5192\\u967a\\u8b5a\\uff08\\u4e09\\u6d66\\u84ee\\uff09\\n\\n\\u25a0\\u53a8\\u623f\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\uff08\\u868a\\u3063\\u3055\\u3093\\uff09\\n\\n\\u25a0\\u5bc4\\u308a\\u9053\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\uff08\\u4e94\\u5341\\u5d50\\u60e3\\u4e00\\uff09\"},\"isLocked\":false,\"links\":{\"al\":\"173310\",\"bl\":\"20072011\",\"bw\":\"de547f016b-0b20-48b3-8cfb-c1e786ee9798\",\"mu\":\"mlfc52k\",\"amz\":\"https:\\/\\/www.amazon.co.jp\\/dp\\/4098530996\",\"cdj\":\"https:\\/\\/www.cdjapan.co.jp\\/product\\/NEOBK-2920040\",\"ebj\":\"https:\\/\\/ebookjapan.yahoo.co.jp\\/books\\/803754\\/\",\"mal\":\"164432\",\"raw\":\"https:\\/\\/blog.www.sunday-webry.com\\/entry\\/20230522\",\"engtl\":\"https:\\/\\/www.shogakukanasia.com\\/manga-catalogue\\/p\\/frieren-the-anthology-journeys-off-the-beaten-path\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"1\",\"lastChapter\":\"5\",\"publicationDemographic\":\"shounen\",\"status\":\"completed\",\"year\":2023,\"contentRating\":\"safe\",\"tags\":[{\"id\":\"36fd93ea-e8b8-445e-b836-358f02b3d33d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Monsters\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"39730448-9a5f-48a2-85b0-a70db87b1233\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Demons\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"51d83883-4103-437c-b4b1-731cb73d786c\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Anthology\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"87cc87cd-a395-47af-b27a-93258283bbc6\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Adventure\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"a1f53773-c69a-4ce5-8cab-fffcd90b1565\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Magic\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"b9af3a63-f058-46de-a9a0-e0c13906197a\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Drama\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"cdc58593-87dd-415e-bbc0-2ec27bf404cc\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Fantasy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"e197df38-d0e7-43b5-9b09-2842d0c326dd\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Web Comic\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"e5301a23-ebd9-49dd-a0cb-2add944c7fe9\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Slice of Life\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2023-05-25T08:24:45+00:00\",\"updatedAt\":\"2026-12-05T16:17:33+00:00\",\"version\":23,\"availableTranslatedLanguages\":[\"vi\",\"pt-br\",\"en\",\"es-la\",\"fr\"],\"latestUploadedChapter\":\"4151e747-77ee-4f06-bf28-16c3b23cc5fe\"},\"relationships\":[{\"id\":\"152b4216-ce74-4fa7-b408-8af9d332db55\",\"type\":\"author\",\"attributes\":{\"name\":\"Jona (\\u57ce\\u5948)\",\"imageUrl\":null,\"biography\":{\"en\":\"### Alternative Names\\n* **\\u57ce\\u5948** (Native Japanese - Kanji)\\n* **\\u3058\\u3087\\u3046\\u306a** (Japanese - Hiragana)\\n* **Jouna** (Traditional Hepburn Romanization)\\n* **J\\u014dna** (Modified\\/Revised Hepburn Romanization)\\n\\n### Trackers\\n* [AniList](https:\\/\\/anilist.co\\/staff\\/306151\\/)\\n* [Anime-Planet](https:\\/\\/www.anime-planet.com\\/people\\/jona)\\n* [MangaUpdates](https:\\/\\/www.mangaupdates.com\\/author\\/7k6dglp\\/)\\n* [MyAnimeList](https:\\/\\/myanimelist.net\\/people\\/61728\\/)\"},\"twitter\":\"https:\\/\\/twitter.com\\/0827jona\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/79724101\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2022-10-15T13:30:53+00:00\",\"updatedAt\":\"2026-10-05T23:28:09+00:00\",\"version\":6}},{\"id\":\"52333290-d0b6-4c83-8848-1c23c998dc8b\",\"type\":\"author\",\"attributes\":{\"name\":\"Yamaguchi Kazumi\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u5c71\\u53e3\\u548c\\u6d77\"},\"twitter\":null,\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2023-05-25T08:28:43+00:00\",\"updatedAt\":\"2023-06-06T05:17:29+00:00\",\"version\":2}},{\"id\":\"8057f2f9-ddb8-4e25-8337-0a4519aaf108\",\"type\":\"author\",\"attributes\":{\"name\":\"Igarashi Souichi\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u4e94\\u5341\\u5d50\\u60e3\\u4e00\"},\"twitter\":null,\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2023-05-25T08:29:05+00:00\",\"updatedAt\":\"2023-06-06T05:22:33+00:00\",\"version\":2}},{\"id\":\"b7685513-57b4-43c0-ad90-6da4418209cb\",\"type\":\"author\",\"attributes\":{\"name\":\"Miura Ren\",\"imageUrl\":null,\"biography\":{\"en\":\"**Name In Native Language:** \\u4e09\\u6d66\\u84ee\"},\"twitter\":\"https:\\/\\/twitter.com\\/D19980912\",\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/rookie.shonenjump.com\\/users\\/11844546810161244765\",\"createdAt\":\"2023-05-25T08:27:48+00:00\",\"updatedAt\":\"2026-08-11T10:54:56+00:00\",\"version\":3}},{\"id\":\"c0ba420c-674f-4eb5-bfae-593a137c9ca5\",\"type\":\"author\",\"attributes\":{\"name\":\"Kassan\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u868a\\u3063\\u3055\\u3093\"},\"twitter\":\"https:\\/\\/twitter.com\\/inkdaisuki\",\"pixiv\":\"https:\\/\\/pixiv.net\\/users\\/22592663\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2023-05-25T08:23:06+00:00\",\"updatedAt\":\"2024-05-07T20:19:15+00:00\",\"version\":3}},{\"id\":\"152b4216-ce74-4fa7-b408-8af9d332db55\",\"type\":\"artist\",\"attributes\":{\"name\":\"Jona (\\u57ce\\u5948)\",\"imageUrl\":null,\"biography\":{\"en\":\"### Alternative Names\\n* **\\u57ce\\u5948** (Native Japanese - Kanji)\\n* **\\u3058\\u3087\\u3046\\u306a** (Japanese - Hiragana)\\n* **Jouna** (Traditional Hepburn Romanization)\\n* **J\\u014dna** (Modified\\/Revised Hepburn Romanization)\\n\\n### Trackers\\n* [AniList](https:\\/\\/anilist.co\\/staff\\/306151\\/)\\n* [Anime-Planet](https:\\/\\/www.anime-planet.com\\/people\\/jona)\\n* [MangaUpdates](https:\\/\\/www.mangaupdates.com\\/author\\/7k6dglp\\/)\\n* [MyAnimeList](https:\\/\\/myanimelist.net\\/people\\/61728\\/)\"},\"twitter\":\"https:\\/\\/twitter.com\\/0827jona\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/79724101\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2022-10-15T13:30:53+00:00\",\"updatedAt\":\"2026-10-05T23:28:09+00:00\",\"version\":6}},{\"id\":\"52333290-d0b6-4c83-8848-1c23c998dc8b\",\"type\":\"artist\",\"attributes\":{\"name\":\"Yamaguchi Kazumi\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u5c71\\u53e3\\u548c\\u6d77\"},\"twitter\":null,\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2023-05-25T08:28:43+00:00\",\"updatedAt\":\"2023-06-06T05:17:29+00:00\",\"version\":2}},{\"id\":\"8057f2f9-ddb8-4e25-8337-0a4519aaf108\",\"type\":\"artist\",\"attributes\":{\"name\":\"Igarashi Souichi\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u4e94\\u5341\\u5d50\\u60e3\\u4e00\"},\"twitter\":null,\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2023-05-25T08:29:05+00:00\",\"updatedAt\":\"2023-06-06T05:22:33+00:00\",\"version\":2}},{\"id\":\"b7685513-57b4-43c0-ad90-6da4418209cb\",\"type\":\"artist\",\"attributes\":{\"name\":\"Miura Ren\",\"imageUrl\":null,\"biography\":{\"en\":\"**Name In Native Language:** \\u4e09\\u6d66\\u84ee\"},\"twitter\":\"https:\\/\\/twitter.com\\/D19980912\",\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/rookie.shonenjump.com\\/users\\/11844546810161244765\",\"createdAt\":\"2023-05-25T08:27:48+00:00\",\"updatedAt\":\"2026-08-11T10:54:56+00:00\",\"version\":3}},{\"id\":\"c0ba420c-674f-4eb5-bfae-593a137c9ca5\",\"type\":\"artist\",\"attributes\":{\"name\":\"Kassan\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u868a\\u3063\\u3055\\u3093\"},\"twitter\":\"https:\\/\\/twitter.com\\/inkdaisuki\",\"pixiv\":\"https:\\/\\/pixiv.net\\/users\\/22592663\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2023-05-25T08:23:06+00:00\",\"updatedAt\":\"2024-05-07T20:19:15+00:00\",\"version\":3}},{\"id\":\"5adbebfd-0888-41cc-8d0b-bd66d427a361\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":\"1\",\"fileName\":\"0f874820-f723-4e37-846c-ddef0781c47a.jpg\",\"locale\":\"ja\",\"createdAt\":\"2024-10-19T17:55:36+00:00\",\"updatedAt\":\"2024-10-19T17:55:36+00:00\",\"version\":1}},{\"id\":\"64a93898-3c15-4285-b304-3f23a6d825c6\",\"type\":\"manga\",\"related\":\"same_franchise\"},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"adapted_from\"},{\"id\":\"95462a18-aa8f-40a9-b766-885f6bb0d018\",\"type\":\"creator\"}]},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"attributes\":{\"title\":{\"ja-ro\":\"Sousou no Frieren\"},\"altTitles\":[{\"en\":\"Frieren: Beyond Journey's End\"},{\"en\":\"Frieren at the Funeral\"},{\"ru\":\"\\u0424\\u0440\\u0438\\u0440\\u0435\\u043d, \\u043f\\u0440\\u043e\\u0432\\u043e\\u0436\\u0430\\u044e\\u0449\\u0430\\u044f \\u0432 \\u043f\\u043e\\u0441\\u043b\\u0435\\u0434\\u043d\\u0438\\u0439 \\u043f\\u0443\\u0442\\u044c\"},{\"ja\":\"\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\"},{\"zh-hk\":\"\\u846c\\u9001\\u7684\\u8299\\u8389\\u84ee\"},{\"ko\":\"\\uc7a5\\uc1a1\\uc758 \\ud504\\ub9ac\\ub80c\"},{\"th\":\"\\u0e04\\u0e33\\u0e2d\\u0e18\\u0e34\\u0e29\\u0e10\\u0e32\\u0e19\\u0e43\\u0e19\\u0e27\\u0e31\\u0e19\\u0e17\\u0e35\\u0e48\\u0e08\\u0e32\\u0e01\\u0e25\\u0e32 Frieren\"},{\"el\":\"\\u03a6\\u03c1\\u03af\\u03c1\\u03b5\\u03bd: \\u03a0\\u03ad\\u03c1\\u03b1 \\u03b1\\u03c0\\u03cc \\u03c4\\u03bf \\u03a4\\u03ad\\u03bb\\u03bf\\u03c2 \\u03c4\\u03bf\\u03c5 \\u03a4\\u03b1\\u03be\\u03b9\\u03b4\\u03b9\\u03bf\\u03cd\"},{\"de\":\"Frieren: Nach dem Ende der Reise\"},{\"en\":\"Frieren: Remnants Of The Departed\"},{\"es-la\":\"Frieren: M\\u00e1s all\\u00e1 del final\"},{\"es-la\":\"Frieren: M\\u00e1s all\\u00e1 del fin del viaje\"},{\"vi\":\"Ph\\u00e1p S\\u01b0 Ti\\u1ec5n T\\u00e1ng Frieren\"}],\"description\":{\"el\":\"\\u0388\\u03c7\\u03bf\\u03bd\\u03c4\\u03b1\\u03c2 \\u03bd\\u03b9\\u03ba\\u03ae\\u03c3\\u03b5\\u03b9 \\u03c4\\u03bf\\u03bd \\u03b2\\u03b1\\u03c3\\u03b9\\u03bb\\u03b9\\u03ac \\u03c4\\u03c9\\u03bd \\u03b4\\u03b1\\u03b9\\u03bc\\u03cc\\u03bd\\u03c9\\u03bd, \\u03c4\\u03bf \\u03c4\\u03b1\\u03be\\u03af\\u03b4\\u03b9 \\u03bc\\u03b9\\u03b1\\u03c2 \\u03b4\\u03b5\\u03ba\\u03b1\\u03b5\\u03c4\\u03af\\u03b1\\u03c2 \\u03c6\\u03c4\\u03ac\\u03bd\\u03b5\\u03b9 \\u03c3\\u03c4\\u03bf \\u03c4\\u03ad\\u03bb\\u03bf\\u03c2 \\u03c4\\u03bf\\u03c5 \\u03ba\\u03b1\\u03b9 \\u03bc\\u03b9\\u03b1 \\u03bd\\u03ad\\u03b1 \\u03b5\\u03c0\\u03bf\\u03c7\\u03ae \\u03b5\\u03b9\\u03c1\\u03ae\\u03bd\\u03b7\\u03c2 \\u03be\\u03b5\\u03ba\\u03b9\\u03bd\\u03ac. \\u0397 \\u03b6\\u03c9\\u03ae \\u03cc\\u03bc\\u03c9\\u03c2 \\u03c3\\u03c5\\u03bd\\u03b5\\u03c7\\u03af\\u03b6\\u03b5\\u03c4\\u03b1\\u03b9, \\u03b5\\u03b9\\u03b4\\u03b9\\u03ba\\u03ac \\u03b3\\u03b9\\u03b1 \\u03c4\\u03b7\\u03bd \\u03a6\\u03c1\\u03af\\u03c1\\u03b5\\u03bd, \\u03c0\\u03c9\\u03c2 \\u03c9\\u03c2 \\u03be\\u03c9\\u03c4\\u03b9\\u03ba\\u03cc \\u03ad\\u03c7\\u03b5\\u03b9 \\u03b1\\u03ba\\u03cc\\u03bc\\u03b1 \\u03b1\\u03b9\\u03ce\\u03bd\\u03b5\\u03c2 \\u03b6\\u03c9\\u03ae\\u03c2 \\u03bc\\u03c0\\u03c1\\u03bf\\u03c3\\u03c4\\u03ac \\u03c4\\u03b7\\u03c2. \\u039c\\u03b5 \\u03c4\\u03b9\\u03c2 \\u03b4\\u03b5\\u03ba\\u03b1\\u03b5\\u03c4\\u03af\\u03b5\\u03c2 \\u03bd\\u03b1 \\u03c0\\u03b5\\u03c1\\u03bd\\u03ac\\u03bd\\u03b5, \\u03b7 \\u03a6\\u03c1\\u03af\\u03c1\\u03b5\\u03bd \\u03ad\\u03c1\\u03c7\\u03b5\\u03c4\\u03b1\\u03b9 \\u03b1\\u03bd\\u03c4\\u03b9\\u03bc\\u03ad\\u03c4\\u03c9\\u03c0\\u03b7 \\u03bc\\u03b5 \\u03c4\\u03b7\\u03bd \\u03bc\\u03b5\\u03c4\\u03b1\\u03b2\\u03bb\\u03b7\\u03c4\\u03cc\\u03c4\\u03b7\\u03c4\\u03b1 \\u03c4\\u03bf\\u03c5 \\u03ba\\u03cc\\u03c3\\u03bc\\u03bf\\u03c5 \\u03ba\\u03b1\\u03b9 \\u03c4\\u03b7\\u03bd \\u03c0\\u03b1\\u03c1\\u03bf\\u03b4\\u03b9\\u03ba\\u03cc\\u03c4\\u03b7\\u03c4\\u03b1 \\u03c4\\u03c9\\u03bd \\u03b1\\u03bd\\u03b8\\u03c1\\u03ce\\u03c0\\u03c9\\u03bd. \\u039c\\u03b5\\u03c4\\u03ac \\u03b1\\u03c0\\u03cc \\u03bc\\u03b9\\u03b1 \\u03c4\\u03b5\\u03bb\\u03b5\\u03c5\\u03c4\\u03b1\\u03af\\u03b1 \\u03c3\\u03c5\\u03bd\\u03ac\\u03bd\\u03c4\\u03b7\\u03c3\\u03b7 \\u03bc\\u03b5 \\u03cc\\u03bb\\u03b7 \\u03c4\\u03b7\\u03bd \\u03c0\\u03b1\\u03bb\\u03b9\\u03ac \\u03c4\\u03b7\\u03c2 \\u03bf\\u03bc\\u03ac\\u03b4\\u03b1, \\u03c3\\u03c5\\u03bd\\u03b5\\u03b9\\u03b4\\u03b7\\u03c4\\u03bf\\u03c0\\u03bf\\u03b9\\u03b5\\u03af \\u03cc\\u03c4\\u03b9 \\u03bf \\u03c7\\u03c1\\u03cc\\u03bd\\u03bf\\u03c2 \\u03c0\\u03bf\\u03c5 \\u03c0\\u03ad\\u03c1\\u03b1\\u03c3\\u03b5 \\u03bc\\u03b5 \\u03c4\\u03bf\\u03c5\\u03c2 \\u03c6\\u03af\\u03bb\\u03bf\\u03c5\\u03c2 \\u03c4\\u03b7\\u03c2 \\u03ae\\u03c4\\u03b1\\u03bd \\u03c5\\u03c0\\u03b5\\u03c1\\u03b2\\u03bf\\u03bb\\u03b9\\u03ba\\u03ac \\u03c3\\u03cd\\u03bd\\u03c4\\u03bf\\u03bc\\u03bf\\u03c2 \\u03ba\\u03b1\\u03b9 \\u03cc\\u03c4\\u03b9 \\u03b4\\u03b5\\u03bd \\u03b8\\u03b1 \\u03ad\\u03c7\\u03b5\\u03b9 \\u03c0\\u03bf\\u03c4\\u03ad \\u03c4\\u03b7\\u03bd \\u03b5\\u03c5\\u03ba\\u03b1\\u03b9\\u03c1\\u03af\\u03b1 \\u03bd\\u03b1 \\u03c4\\u03bf\\u03c5\\u03c2 \\u03bc\\u03ac\\u03b8\\u03b5\\u03b9 \\u03ba\\u03b1\\u03bb\\u03cd\\u03c4\\u03b5\\u03c1\\u03b1. \\u0388\\u03c1\\u03c7\\u03bf\\u03bd\\u03c4\\u03b1\\u03c2 \\u03b1\\u03bd\\u03c4\\u03b9\\u03bc\\u03ad\\u03c4\\u03c9\\u03c0\\u03b7 \\u03bc\\u03b5 \\u03c4\\u03b7\\u03bd \\u03b1\\u03bb\\u03ae\\u03b8\\u03b5\\u03b9\\u03b1 \\u03b1\\u03c5\\u03c4\\u03ae, \\u03b7 \\u03a6\\u03c1\\u03af\\u03c1\\u03b5\\u03bd \\u03b1\\u03c0\\u03bf\\u03c6\\u03b1\\u03c3\\u03af\\u03b6\\u03b5\\u03b9 \\u03bd\\u03b1 \\u03be\\u03b5\\u03ba\\u03b9\\u03bd\\u03ae\\u03c3\\u03b5\\u03b9 \\u03ad\\u03bd\\u03b1 \\u03b1\\u03ba\\u03cc\\u03bc\\u03b1 \\u03c4\\u03b1\\u03be\\u03af\\u03b4\\u03b9 \\u03b1\\u03bb\\u03bb\\u03ac \\u03b1\\u03c5\\u03c4\\u03ae \\u03c4\\u03b7 \\u03c6\\u03bf\\u03c1\\u03ac \\u03ad\\u03c7\\u03bf\\u03bd\\u03c4\\u03b1\\u03c2 \\u03c3\\u03ba\\u03bf\\u03c0\\u03cc \\u03bd\\u03b1 \\u03bc\\u03ac\\u03b8\\u03b5\\u03b9 \\u03c4\\u03bf \\u03c4\\u03b9 \\u03c3\\u03b7\\u03bc\\u03b1\\u03af\\u03bd\\u03b5\\u03b9 \\u03bd\\u03b1 \\u03b5\\u03af\\u03c3\\u03b1\\u03b9 \\u03ac\\u03bd\\u03b8\\u03c1\\u03c9\\u03c0\\u03bf\\u03c2.\",\"en\":\"The adventure is over but life goes on for an elf mage just beginning to learn what living is all about. Elf mage Frieren and her courageous fellow adventurers have defeated the Demon King and brought peace to the land. With the great struggle over, they all go their separate ways to live a quiet life. But as an elf, Frieren, nearly immortal, will long outlive the rest of her former party. How will she come to terms with the mortality of her friends? How can she find fulfillment in her own life, and can she learn to understand what life means to the humans around her? Frieren begins a new journey to find the answer.\",\"es\":\"Frieren es una elfa, y como para todos los de su raza, los a\\u00f1os pasan en un suspiro\\u2026 pero no es as\\u00ed para sus antiguos compa\\u00f1eros de batalla, a los que Frieren ver\\u00e1 morir y envejecer. De repente Frieren se da cuenta de que pese a que la vida avanza a un ritmo m\\u00e1s lento para ella, las experiencias con sus seres queridos se le escapan de las manos. Un aire nost\\u00e1lgico envuelve a este manga fant\\u00e1stico tan entra\\u00f1able que ha vendido ya m\\u00e1s de 2,5 millones de copias en Jap\\u00f3n.\",\"fr\":\"Que deviennent les h\\u00e9ros une fois le mal vaincu ?\\nDans ce coffret collector : un jeu de 54 cartes enti\\u00e8rement personnalis\\u00e9 aux couleurs de la s\\u00e9rie et le manga avec une jaquette alternative r\\u00e9versible !\\n\\nAlors que Frieren et ses compagnons font halte dans la citadelle de Hei\\u00df, Stark propose \\u00e0 Fern d'aller en rendez-vous, sur le ton de la plaisanterie... et contre toute attente, la jeune fille accepte ! Sur les conseils de l'elfe, qui n'y conna\\u00eet pas grand-chose, le guerrier emm\\u00e8ne donc son amie faire le tour de la ville, ce qui leur permet de se rapprocher un peu.\\n\\nApr\\u00e8s cette pause bienvenue, les trois aventuriers repartent sur les routes et arrivent au haut-plateau du Nord, une zone extr\\u00eamement dangereuse o\\u00f9 pullulent aussi bien des monstres coriaces que des d\\u00e9mons retors... Parviendront-ils \\u00e0 survivre dans cette r\\u00e9gion hostile ?\",\"vi\":\"T\\u1ed5 \\u0111\\u1ed9i anh h\\u00f9ng \\u0111\\u00e3 \\u0111\\u00e1nh b\\u1ea1i \\u0111\\u01b0\\u1ee3c qu\\u1ef7 v\\u01b0\\u01a1ng v\\u00e0 k\\u1ebft th\\u00fac cu\\u1ed9c h\\u00e0nh tr\\u00ecnh c\\u1ee7a h\\u1ecd. Nh\\u01b0ng th\\u1ebf ch\\u01b0a ph\\u1ea3i l\\u00e0 h\\u1ebft, cu\\u1ed9c \\u0111\\u1eddi c\\u1ee7a c\\u00f4 n\\u00e0ng ph\\u00e1p s\\u01b0 Elf n\\u00e0y s\\u1ebd c\\u00f2n r\\u1ea5t d\\u00e0i, h\\u01a1n c\\u1ea3 nh\\u1eefng ng\\u01b0\\u1eddi \\u0111\\u1ed3ng \\u0111\\u1ed9i c\\u0169 c\\u1ee7a c\\u00f4, m\\u1ed9t cu\\u1ed9c phi\\u00eau l\\u01b0u m\\u1edbi \\u0111\\u1ec3 c\\u00f4 tr\\u1ea3i qua nhi\\u1ec1u cung b\\u1eadc c\\u1ea3m x\\u00fac, c\\u0169ng nh\\u01b0 l\\u00e0 h\\u1ecdc h\\u1ecfi th\\u00eam v\\u1ec1 con ng\\u01b0\\u1eddi.\",\"es-la\":\"Tras cumplir su misi\\u00f3n de derrotar al Rey Demonio, la maga elfo Frieren, el h\\u00e9roe Himmel, el sacerdote Heiter y el guerrero Eisen regresan a casa despu\\u00e9s de un viaje de una d\\u00e9cada donde disolver\\u00e1n su grupo y tomar\\u00e1n sus propios caminos. Pero el tiempo pasa de forma distinta para los elfos, Frieren comienza a ser testigo de como sus excompa\\u00f1eros sufren sus estragos y comienzan a morir lentamente y uno a uno. Antes de fallecer, Heiter el sacerdote, le impone a Frieren un aprendiz humana llamada Fern. Llevados por la afici\\u00f3n que tiene la alfa por recolectar hechizos m\\u00e1gicos, ambos emprender\\u00e1n una aventura, llena de magia e introspecci\\u00f3n, que los llevar\\u00e1 a revisitar lugares que hab\\u00eda conocido en su anterior traves\\u00eda, mientras enfrenta el pesar que le causa descubrir todas las posibilidades que ha desperdiciado en su viaje que le hubiesen posibilitado entablar una relaci\\u00f3n m\\u00e1s cercana con sus compa\\u00f1eros ahora fallecidos.\",\"zh-hk\":\"\\u5728\\u6253\\u5012\\u4e86\\u9b54\\u738b\\u7684\\u52c7\\u8005\\u4e00\\u884c\\u4eba\\u5f53\\u4e2d\\uff0c\\u9b54\\u6cd5\\u4f7f\\u8299\\u8389\\u83b2\\u662f\\u7cbe\\u7075\\uff0c\\u5979\\u548c\\u5176\\u4ed6\\u4e09\\u4eba\\u6709\\u4e0d\\u4e00\\u6837\\u7684\\u5730\\u65b9\\u3002 \\u751f\\u6d3b\\u5728\\u201c\\u4e4b\\u540e\\u201d\\u7684\\u4e16\\u754c\\u91cc\\uff0c\\u5979\\u611f\\u53d7\\u5230\\u4e86\\u4ec0\\u4e48\\u2014\\u2014 \\u7559\\u4e0b\\u6765\\u7684\\u4eba\\u4eec\\u6240\\u7f16\\u7ec7\\u7684\\u846c\\u9001\\u4e0e\\u7948\\u7977\\u53c8\\u610f\\u5473\\u7740\\u4ec0\\u4e48\\u2014\\u2014 \\u6545\\u4e8b\\u4ece\\u201c\\u5192\\u9669\\u7684\\u7ed3\\u675f\\u201d\\u5f00\\u59cb\\u3002 \\u8fd9\\u662f\\u8bb2\\u8ff0\\u82f1\\u96c4\\u4eec\\u7684\\u6d3b\\u6cd5\\u7684\\uff0c\\u540e\\u65e5\\u8c08\\u5947\\u5e7b\\u4f5c\\u54c1\\uff01\"},\"isLocked\":true,\"links\":{\"al\":\"118586\",\"ap\":\"frieren-beyond-journeys-end\",\"bl\":\"832389\",\"bw\":\"series\\/260459\\/list\",\"kt\":\"56355\",\"mu\":\"ugf5dzu\",\"amz\":\"https:\\/\\/www.amazon.co.jp\\/dp\\/B08KNX1RSQ\",\"ebj\":\"https:\\/\\/ebookjapan.yahoo.co.jp\\/books\\/601441\",\"mal\":\"126287\",\"raw\":\"https:\\/\\/www.sunday-webry.com\\/detail.php?title_id=1093\",\"engtl\":\"https:\\/\\/www.viz.com\\/vizmanga\\/chapters\\/frieren-the-journeys-end\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"\",\"lastChapter\":\"\",\"publicationDemographic\":\"shounen\",\"status\":\"hiatus\",\"year\":2020,\"contentRating\":\"safe\",\"tags\":[{\"id\":\"0a39b5a1-b235-4886-a747-1d05d216532d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Award Winning\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"36fd93ea-e8b8-445e-b836-358f02b3d33d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Monsters\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"39730448-9a5f-48a2-85b0-a70db87b1233\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Demons\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"87cc87cd-a395-47af-b27a-93258283bbc6\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Adventure\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"a1f53773-c69a-4ce5-8cab-fffcd90b1565\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Magic\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"b9af3a63-f058-46de-a9a0-e0c13906197a\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Drama\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"cdc58593-87dd-415e-bbc0-2ec27bf404cc\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Fantasy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"e5301a23-ebd9-49dd-a0cb-2add944c7fe9\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Slice of Life\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2020-06-30T04:20:01+00:00\",\"updatedAt\":\"2026-08-22T02:07:29+00:00\",\"version\":75,\"availableTranslatedLanguages\":[\"pt-br\",\"es-la\",\"tr\",\"ar\",\"vi\",\"id\",\"ru\",\"en\",\"it\",\"cs\",\"th\",\"el\",\"fr\",\"uk\",\"la\"],\"latestUploadedChapter\":\"a9d56469-b8d7-4bc5-8203-44c289b1c53a\"},\"relationships\":[{\"id\":\"b3136811-9761-4606-93cf-583a00dde5e9\",\"type\":\"author\",\"attributes\":{\"name\":\"Yamada Kanehito\",\"imageUrl\":null,\"biography\":{\"en\":\"**Name In Native Language:** \\u5c71\\u7530\\u9418\\u4eba\\n**Other Languages:**\\n\\uc57c\\ub9c8\\ub2e4 \\uce74\\ub124\\ud788\\ud1a0\"},\"twitter\":null,\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2026-11-29T23:11:36+00:00\",\"version\":5}},{\"id\":\"ff98c5c0-daca-4c97-8c3d-1e2b98d04d9b\",\"type\":\"artist\",\"attributes\":{\"name\":\"Abe Tsukasa\",\"imageUrl\":null,\"biography\":{\"en\":\"**Name In Native Language:** \\u30a2\\u30d8\\u3099\\u30c4\\u30ab\\u30b5\\n**Other Languages:**\\n\\uc544\\ubca0 \\uce20\\uce74\\uc0ac\\n\\nDraws fully in digital.\\n\\nIn 2018, *Meet Up* won an honorable mention in the Shounen Category of the 82nd Shougakukan Newcomer Manga Awards.\\n\\n*Sousou no Frieren* #1 in Manga Taishou 2021.\"},\"twitter\":\"https:\\/\\/twitter.com\\/abetsukasa\",\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/bsky.app\\/profile\\/abetsukasa.bsky.social\",\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2026-11-29T23:13:30+00:00\",\"version\":6}},{\"id\":\"baf9cd12-10cb-4596-a17a-1f9b9bace8ca\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":\"15\",\"fileName\":\"b9a049b0-186b-4714-a83e-bb965458914a.jpg\",\"locale\":\"ja\",\"createdAt\":\"2026-02-07T17:47:41+00:00\",\"updatedAt\":\"2026-02-07T17:47:41+00:00\",\"version\":1}},{\"id\":\"03f3f742-e2da-4f3c-b057-0bb9da6757ee\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"11180e45-12ba-47e4-a985-cb88c217195b\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"140458f7-be02-424b-98ac-1aa0cd9f45f9\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"1d55e985-8379-41bc-aeca-acd069bcadd0\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"1e46de27-70a0-4aca-8192-b5a3c589ddfd\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"2062949e-2ff0-402b-9919-e35084208be6\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"48e38031-2e40-43ad-9766-09fe9864e388\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"5d938a16-b45b-4922-b77e-7ccf8dbf38b4\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"64a93898-3c15-4285-b304-3f23a6d825c6\",\"type\":\"manga\",\"related\":\"side_story\"},{\"id\":\"72819479-d7c8-4e92-b62b-e58e9c8b4421\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"7c9462f1-dab2-4b1e-913d-55806fe94213\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"81335419-9d87-4a01-a1ea-de6348f19b38\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"829d5943-a4eb-47e3-9dce-ef2d6c519e12\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"8af7e88b-2586-4a89-a6ab-16028c821b1a\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"8edc81f2-bb70-4100-9df7-2552a14e5d75\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"9906dfa8-52c9-40ac-8eef-1099a85c8611\",\"type\":\"manga\",\"related\":\"spin_off\"},{\"id\":\"a3f81ae7-31b1-4319-9d4c-47d387c8b23e\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"b256dd98-1e69-4348-af24-8df8ddad6db2\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"b5097dd6-a42f-4dba-b281-0609378e939f\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"d1e038c4-d931-4525-9b1b-b943e2a7d7e1\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"e5afc3bc-c054-4b71-a182-a7e5ae9a4417\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"ee794d7d-322e-450f-bff3-1f52ded9a039\",\"type\":\"manga\",\"related\":\"doujinshi\"},{\"id\":\"f90624a8-7964-44da-bd33-78a4c748ef6e\",\"type\":\"manga\",\"related\":\"doujinshi\"}]},{\"id\":\"d1e038c4-d931-4525-9b1b-b943e2a7d7e1\",\"type\":\"manga\",\"attributes\":{\"title\":{\"ja-ro\":\"Frieren Cinnamoroll Kamigata\"},\"altTitles\":[{\"pt-br\":\"Fern Amarra o Cabelo de Frieren.\"},{\"en\":\"Fern ties Frieren\\u2019s hair\"},{\"ja\":\"\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\u30b7\\u30ca\\u30e2\\u30ed\\u30fc\\u30eb\\u9aea\\u578b\"}],\"description\":{},\"isLocked\":false,\"links\":{\"raw\":\"https:\\/\\/twitter.com\\/i\\/status\\/2021936596204056645\"},\"officialLinks\":null,\"originalLanguage\":\"ko\",\"lastVolume\":\"\",\"lastChapter\":\"\",\"publicationDemographic\":null,\"status\":\"completed\",\"year\":2026,\"contentRating\":\"safe\",\"tags\":[{\"id\":\"0234a31e-a729-4e28-9d6a-3f87c4966b9e\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Oneshot\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"4d32cc48-9f00-4cca-9b5a-a839f0764984\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Comedy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"b13b2a48-c720-44a9-9c77-39c9979373fb\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Doujinshi\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"e197df38-d0e7-43b5-9b09-2842d0c326dd\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Web Comic\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2026-02-17T05:49:24+00:00\",\"updatedAt\":\"2026-11-29T22:28:25+00:00\",\"version\":5,\"availableTranslatedLanguages\":[\"en\",\"zh-hk\",\"pt-br\",\"zh\",\"ru\",\"fr\"],\"latestUploadedChapter\":\"f14361ec-e4d9-4804-a2ba-e24c6d5c837f\"},\"relationships\":[{\"id\":\"6ad516a3-be52-47e2-994b-7d191625be49\",\"type\":\"author\",\"attributes\":{\"name\":\"FriFri1213\",\"imageUrl\":null,\"biography\":{},\"twitter\":\"https:\\/\\/twitter.com\\/FriFri1213\",\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2026-02-16T07:42:32+00:00\",\"updatedAt\":\"2026-03-24T10:02:25+00:00\",\"version\":2}},{\"id\":\"6ad516a3-be52-47e2-994b-7d191625be49\",\"type\":\"artist\",\"attributes\":{\"name\":\"FriFri1213\",\"imageUrl\":null,\"biography\":{},\"twitter\":\"https:\\/\\/twitter.com\\/FriFri1213\",\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2026-02-16T07:42:32+00:00\",\"updatedAt\":\"2026-03-24T10:02:25+00:00\",\"version\":2}},{\"id\":\"6cf446fb-4295-4289-8182-7821d6bbab5b\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":\"1\",\"fileName\":\"6a264b94-e30e-4d1d-8f75-817aa7e478b9.jpg\",\"locale\":\"ko\",\"createdAt\":\"2026-02-17T05:49:26+00:00\",\"updatedAt\":\"2026-02-17T05:49:26+00:00\",\"version\":1}},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"based_on\"},{\"id\":\"6f6a4d7c-3344-47a5-af94-181ee786faaf\",\"type\":\"creator\"}]},{\"id\":\"1d55e985-8379-41bc-aeca-acd069bcadd0\",\"type\":\"manga\",\"attributes\":{\"title\":{\"en\":\"Sousou no Frieren -  Fern ga Ookiku Naru Ohanashi (Doujinshi)\"},\"altTitles\":[{\"ja\":\"\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3 - \\u30d5\\u30a7\\u30eb\\u30f3\\u304c\\u5927\\u304d\\u304f\\u306a\\u308b\\u304a\\u8a71\"},{\"en\":\"Frieren at the Funeral -  Dreams About Fern\"},{\"en\":\"Frieren: Beyond Journey\\u2019s End - Dreams About Fern\"}],\"description\":{\"en\":\"**Links:**\\n- Alternative Official Raw - [Twitter](https:\\/\\/twitter.com\\/armies_soul\\/status\\/1755887073775825049)\"},\"isLocked\":false,\"links\":{\"raw\":\"https:\\/\\/www.pixiv.net\\/artworks\\/115896589\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"\",\"lastChapter\":\"\",\"publicationDemographic\":null,\"status\":\"completed\",\"year\":2024,\"contentRating\":\"suggestive\",\"tags\":[{\"id\":\"0234a31e-a729-4e28-9d6a-3f87c4966b9e\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Oneshot\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"423e2eae-a7a2-4a8b-ac03-a8351462d71d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Romance\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"4d32cc48-9f00-4cca-9b5a-a839f0764984\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Comedy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"b13b2a48-c720-44a9-9c77-39c9979373fb\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Doujinshi\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"cdc58593-87dd-415e-bbc0-2ec27bf404cc\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Fantasy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"e197df38-d0e7-43b5-9b09-2842d0c326dd\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Web Comic\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"e5301a23-ebd9-49dd-a0cb-2add944c7fe9\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Slice of Life\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2024-03-06T14:34:27+00:00\",\"updatedAt\":\"2024-04-07T14:11:53+00:00\",\"version\":8,\"availableTranslatedLanguages\":[\"en\",\"vi\"],\"latestUploadedChapter\":\"cb05c792-699c-4b07-bcf0-a0caac859a92\"},\"relationships\":[{\"id\":\"2d7512ee-19c6-4ecd-9d19-bba0413c612b\",\"type\":\"author\",\"attributes\":{\"name\":\"Shiro Ami\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alternative Names:**\\n- \\u767d\\u3042\\u307f\\n- armies_soul\"},\"twitter\":\"https:\\/\\/twitter.com\\/armies_soul\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/15652078\",\"melonBook\":null,\"fanBox\":\"https:\\/\\/armies.fanbox.cc\\/\",\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":\"https:\\/\\/skeb.jp\\/@armies_soul\",\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2024-03-06T14:32:17+00:00\",\"updatedAt\":\"2024-03-06T14:36:02+00:00\",\"version\":2}},{\"id\":\"2d7512ee-19c6-4ecd-9d19-bba0413c612b\",\"type\":\"artist\",\"attributes\":{\"name\":\"Shiro Ami\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alternative Names:**\\n- \\u767d\\u3042\\u307f\\n- armies_soul\"},\"twitter\":\"https:\\/\\/twitter.com\\/armies_soul\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/15652078\",\"melonBook\":null,\"fanBox\":\"https:\\/\\/armies.fanbox.cc\\/\",\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":\"https:\\/\\/skeb.jp\\/@armies_soul\",\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2024-03-06T14:32:17+00:00\",\"updatedAt\":\"2024-03-06T14:36:02+00:00\",\"version\":2}},{\"id\":\"f11597f5-e406-49da-becc-fd57fa5cc237\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":null,\"fileName\":\"aa7a0864-1295-490c-805d-b7461b01a733.jpg\",\"locale\":\"ja\",\"createdAt\":\"2024-03-06T14:34:31+00:00\",\"updatedAt\":\"2024-03-06T14:34:31+00:00\",\"version\":1}},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"based_on\"},{\"id\":\"f97a9a67-01cc-48d0-a542-59ea341174c0\",\"type\":\"creator\"}]},{\"id\":\"03f3f742-e2da-4f3c-b057-0bb9da6757ee\",\"type\":\"manga\",\"attributes\":{\"title\":{\"en\":\"Sousou no Frieren - Gaku Paro na Shutaferu (Doujinshi)\"},\"altTitles\":[{\"ja\":\"\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3 - \\u5b66\\u30d1\\u30ed\\u306a\\u30b7\\u30e5\\u30bf\\u30d5\\u30a7\\u30eb\"},{\"en\":\"Frieren at the Funeral - Stark X Fern: School AU\"},{\"en\":\"Frieren: Beyond Journey\\u2019s End - Stark X Fern: School AU\"},{\"uk\":\"\\u0424\\u0440\\u0456\\u0440\\u0435\\u043d: \\u043f\\u043e\\u0434\\u043e\\u0440\\u043e\\u0436 \\u043f\\u0456\\u0441\\u043b\\u044f \\u043a\\u0456\\u043d\\u0446\\u044f. \\u0421\\u0442\\u0430\\u0440\\u043a x \\u0424\\u0435\\u0440\\u043d: \\u0428\\u043a\\u0456\\u043b\\u044c\\u043d\\u0438\\u0439 \\u0412\\u0441\\u0435\\u0441\\u0432\\u0456\\u0442\"}],\"description\":{\"en\":\"**Notes:**\\n- The author skipped chapter 2.\"},\"isLocked\":false,\"links\":{\"raw\":\"https:\\/\\/twitter.com\\/search?q=from%3Aryuka_sf%20%E3%82%B7%E3%83%A5%E3%82%BF%E3%83%95%E3%82%A7%E3%83%AB%E5%AD%A6%E3%83%91%E3%83%AD&src=typed_query&f=live\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"\",\"lastChapter\":\"\",\"publicationDemographic\":null,\"status\":\"ongoing\",\"year\":2024,\"contentRating\":\"suggestive\",\"tags\":[{\"id\":\"423e2eae-a7a2-4a8b-ac03-a8351462d71d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Romance\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"4d32cc48-9f00-4cca-9b5a-a839f0764984\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Comedy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"b13b2a48-c720-44a9-9c77-39c9979373fb\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Doujinshi\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"caaa44eb-cd40-4177-b930-79d3ef2afe87\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"School Life\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"e197df38-d0e7-43b5-9b09-2842d0c326dd\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Web Comic\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"f5ba408b-0e7a-484d-8d49-4e9125ac96de\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Full Color\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2024-03-16T15:42:11+00:00\",\"updatedAt\":\"2024-04-18T16:43:16+00:00\",\"version\":8,\"availableTranslatedLanguages\":[\"en\",\"uk\"],\"latestUploadedChapter\":\"df30e55f-10ae-49ad-8b14-7ded4e6721a9\"},\"relationships\":[{\"id\":\"081552d5-5033-4fc8-acf5-f0f96423a07f\",\"type\":\"author\",\"attributes\":{\"name\":\"Echigawa Ryuuka\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alternative Names:**\\n- \\u8d8a\\u5ddd\\u30ea\\u30e5\\u30fc\\u30ab\\n\\n**Circle:** [Pucchu](https:\\/\\/mangadex.org\\/author\\/a54eeaf6-9f44-492a-85b1-5fce494f3a69\\/pucchu)\\n\\n**Links:**\\n- Alternative Twitter - [@ryuka_sf](https:\\/\\/twitter.com\\/ryuka_sf)\"},\"twitter\":\"https:\\/\\/twitter.com\\/giginoko\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/440611\",\"melonBook\":null,\"fanBox\":null,\"booth\":\"https:\\/\\/ryuka-e.booth.pm\\/\",\"namicomi\":null,\"nicoVideo\":null,\"skeb\":\"https:\\/\\/skeb.jp\\/@giginoko\",\"fantia\":\"https:\\/\\/fantia.jp\\/fanclubs\\/144173\",\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/lit.link\\/en\\/ryuka2929\",\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2024-03-18T03:40:53+00:00\",\"version\":5}},{\"id\":\"081552d5-5033-4fc8-acf5-f0f96423a07f\",\"type\":\"artist\",\"attributes\":{\"name\":\"Echigawa Ryuuka\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alternative Names:**\\n- \\u8d8a\\u5ddd\\u30ea\\u30e5\\u30fc\\u30ab\\n\\n**Circle:** [Pucchu](https:\\/\\/mangadex.org\\/author\\/a54eeaf6-9f44-492a-85b1-5fce494f3a69\\/pucchu)\\n\\n**Links:**\\n- Alternative Twitter - [@ryuka_sf](https:\\/\\/twitter.com\\/ryuka_sf)\"},\"twitter\":\"https:\\/\\/twitter.com\\/giginoko\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/440611\",\"melonBook\":null,\"fanBox\":null,\"booth\":\"https:\\/\\/ryuka-e.booth.pm\\/\",\"namicomi\":null,\"nicoVideo\":null,\"skeb\":\"https:\\/\\/skeb.jp\\/@giginoko\",\"fantia\":\"https:\\/\\/fantia.jp\\/fanclubs\\/144173\",\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/lit.link\\/en\\/ryuka2929\",\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2024-03-18T03:40:53+00:00\",\"version\":5}},{\"id\":\"e4cf9402-325a-4492-b7f1-1f6d5bb51ba3\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":null,\"fileName\":\"0de533a1-c197-4e11-86b1-36f5ae864f68.jpg\",\"locale\":\"ja\",\"createdAt\":\"2024-03-16T15:42:14+00:00\",\"updatedAt\":\"2024-03-16T15:42:14+00:00\",\"version\":1}},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"based_on\"},{\"id\":\"f97a9a67-01cc-48d0-a542-59ea341174c0\",\"type\":\"creator\"}]},{\"id\":\"8edc81f2-bb70-4100-9df7-2552a14e5d75\",\"type\":\"manga\",\"attributes\":{\"title\":{\"en\":\"Sousou no Frieren - kmtakpk's Frieren Koma (Doujinshi)\"},\"altTitles\":[{\"ja\":\"\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3 - P\\u52a9\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\\u30b3\\u30de\"},{\"en\":\"Frieren at the Funeral - kmtakpk's Frieren Koma\"},{\"en\":\"Frieren: Beyond Journey\\u2019s End - kmtakpk's Frieren Koma\"}],\"description\":{\"en\":\"A collection of 1-5 koma manga shorts about *Frieren: Beyond Journey's End*.\"},\"isLocked\":false,\"links\":{\"raw\":\"https:\\/\\/twitter.com\\/kmtakpk\\/status\\/1749967693829271613\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"\",\"lastChapter\":\"\",\"publicationDemographic\":null,\"status\":\"ongoing\",\"year\":2023,\"contentRating\":\"safe\",\"tags\":[{\"id\":\"423e2eae-a7a2-4a8b-ac03-a8351462d71d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Romance\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"4d32cc48-9f00-4cca-9b5a-a839f0764984\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Comedy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"a1f53773-c69a-4ce5-8cab-fffcd90b1565\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Magic\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"b11fda93-8f1d-4bef-b2ed-8803d3733170\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"4-Koma\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"b13b2a48-c720-44a9-9c77-39c9979373fb\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Doujinshi\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"e197df38-d0e7-43b5-9b09-2842d0c326dd\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Web Comic\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2024-02-10T15:52:41+00:00\",\"updatedAt\":\"2024-03-15T05:51:38+00:00\",\"version\":22,\"availableTranslatedLanguages\":[\"en\",\"ja\"],\"latestUploadedChapter\":\"f8d71c69-6499-4e99-9ea2-17f8db17a63d\"},\"relationships\":[{\"id\":\"260e2f10-4cbd-4d77-a5ca-d9ae22fedf89\",\"type\":\"author\",\"attributes\":{\"name\":\"kmtakpk (P\\u52a9)\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alternative Names:**\\n- \\u3084\\u307e\\u3060\\u5c4b\\n\\n**Links:**\\n- [Instagram](https:\\/\\/www.instagram.com\\/kmtakpk)\\n- [Poipiku](https:\\/\\/poipiku.com\\/1188632\\/)\\n- [Wavebox](https:\\/\\/wavebox.me\\/wave\\/7fdhk9h8bmhoygtz\\/)\"},\"twitter\":\"https:\\/\\/twitter.com\\/kmtakpk\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/11416383\",\"melonBook\":null,\"fanBox\":null,\"booth\":\"https:\\/\\/ympk.booth.pm\\/\",\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/potofu.me\\/kmtakpk\",\"createdAt\":\"2024-02-10T15:57:46+00:00\",\"updatedAt\":\"2024-02-19T15:16:58+00:00\",\"version\":7}},{\"id\":\"260e2f10-4cbd-4d77-a5ca-d9ae22fedf89\",\"type\":\"artist\",\"attributes\":{\"name\":\"kmtakpk (P\\u52a9)\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alternative Names:**\\n- \\u3084\\u307e\\u3060\\u5c4b\\n\\n**Links:**\\n- [Instagram](https:\\/\\/www.instagram.com\\/kmtakpk)\\n- [Poipiku](https:\\/\\/poipiku.com\\/1188632\\/)\\n- [Wavebox](https:\\/\\/wavebox.me\\/wave\\/7fdhk9h8bmhoygtz\\/)\"},\"twitter\":\"https:\\/\\/twitter.com\\/kmtakpk\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/11416383\",\"melonBook\":null,\"fanBox\":null,\"booth\":\"https:\\/\\/ympk.booth.pm\\/\",\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/potofu.me\\/kmtakpk\",\"createdAt\":\"2024-02-10T15:57:46+00:00\",\"updatedAt\":\"2024-02-19T15:16:58+00:00\",\"version\":7}},{\"id\":\"41dab1b4-459d-44ce-b51a-744f7bfbe1dd\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":null,\"fileName\":\"a796decd-4c85-45db-a95b-9f7ca32e1d8b.jpg\",\"locale\":\"ja\",\"createdAt\":\"2024-02-10T16:37:09+00:00\",\"updatedAt\":\"2024-02-10T16:37:09+00:00\",\"version\":1}},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"based_on\"},{\"id\":\"2a830aff-5a0d-47fa-a19a-84636d25510f\",\"type\":\"creator\"}]},{\"id\":\"e5afc3bc-c054-4b71-a182-a7e5ae9a4417\",\"type\":\"manga\",\"attributes\":{\"title\":{\"en\":\"Hokuto no Ken & Sousou no Frieren - Gouken no Frieren (Doujinshi)\"},\"altTitles\":[{\"ja\":\"\\u525b\\u62f3\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\"},{\"en\":\"Frieren of the Strong Fist\"}],\"description\":{},\"isLocked\":false,\"links\":{\"raw\":\"https:\\/\\/www.dlsite.com\\/maniax\\/work\\/=\\/product_id\\/RJ01142446.html\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"\",\"lastChapter\":\"\",\"publicationDemographic\":null,\"status\":\"completed\",\"year\":2024,\"contentRating\":\"safe\",\"tags\":[{\"id\":\"0234a31e-a729-4e28-9d6a-3f87c4966b9e\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Oneshot\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"4d32cc48-9f00-4cca-9b5a-a839f0764984\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Comedy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"799c202e-7daa-44eb-9cf7-8a3c0441531e\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Martial Arts\"},\"description\":{},\"group\":\"theme\",\"version\":1},\"relationships\":[]},{\"id\":\"b13b2a48-c720-44a9-9c77-39c9979373fb\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Doujinshi\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2024-03-14T04:14:40+00:00\",\"updatedAt\":\"2024-03-14T04:17:57+00:00\",\"version\":3,\"availableTranslatedLanguages\":[\"en\"],\"latestUploadedChapter\":\"c0917484-51bd-4982-a436-46ffd5db6a9f\"},\"relationships\":[{\"id\":\"0b1871dc-093c-4df1-bbbe-10716cddb566\",\"type\":\"author\",\"attributes\":{\"name\":\"Ojou no Yokushitsu (Circle)\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u304a\\u5b22\\u306e\\u6d74\\u5ba4\\n\\n**Members**:\\n[Tetsujin](https:\\/\\/mangadex.org\\/author\\/3cbdab14-b784-4198-9f59-376eb4bd1cf9) (\\u9244\\u4eba)\\n[Hiyo-san](https:\\/\\/mangadex.org\\/author\\/c9f63fa2-4ac7-4bfa-9122-ee3269a29d82) (\\u3072\\u3088\\u3055\\u3093)\\n\\n**Former members**:\\n[AYA](https:\\/\\/mangadex.org\\/author\\/1a852980-b68a-4eb4-bb56-fd2c1549369c)\"},\"twitter\":null,\"pixiv\":null,\"melonBook\":\"https:\\/\\/www.melonbooks.co.jp\\/circle\\/index.php?circle_id=11000\",\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/www.dlsite.com\\/maniax\\/circle\\/profile\\/=\\/maker_id\\/RG05959.html\",\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2023-06-05T20:13:15+00:00\",\"version\":2}},{\"id\":\"3cbdab14-b784-4198-9f59-376eb4bd1cf9\",\"type\":\"author\",\"attributes\":{\"name\":\"Tetsujin\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u9244\\u4eba\\n\\n**Circle**: [Ojou no Yokushitsu](https:\\/\\/mangadex.org\\/author\\/0b1871dc-093c-4df1-bbbe-10716cddb566) (\\u304a\\u5b22\\u306e\\u6d74\\u5ba4)\"},\"twitter\":\"https:\\/\\/twitter.com\\/tetsujinybc\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/19383935\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":\"https:\\/\\/ojounoyokushitsu.tumblr.com\\/\",\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2023-06-05T20:15:35+00:00\",\"version\":2}},{\"id\":\"c9f63fa2-4ac7-4bfa-9122-ee3269a29d82\",\"type\":\"author\",\"attributes\":{\"name\":\"Hiyo-san\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\nHiyosan\\n\\u3072\\u3088\\u3055\\u3093\\n\\n**Circle**: [Ojou no Yokushitsu](https:\\/\\/mangadex.org\\/author\\/0b1871dc-093c-4df1-bbbe-10716cddb566) (\\u304a\\u5b22\\u306e\\u6d74\\u5ba4)\"},\"twitter\":\"https:\\/\\/twitter.com\\/hiyogeki\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/463143\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":\"https:\\/\\/hiyogeki.tumblr.com\\/\",\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2023-06-05T20:16:27+00:00\",\"version\":2}},{\"id\":\"0b1871dc-093c-4df1-bbbe-10716cddb566\",\"type\":\"artist\",\"attributes\":{\"name\":\"Ojou no Yokushitsu (Circle)\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u304a\\u5b22\\u306e\\u6d74\\u5ba4\\n\\n**Members**:\\n[Tetsujin](https:\\/\\/mangadex.org\\/author\\/3cbdab14-b784-4198-9f59-376eb4bd1cf9) (\\u9244\\u4eba)\\n[Hiyo-san](https:\\/\\/mangadex.org\\/author\\/c9f63fa2-4ac7-4bfa-9122-ee3269a29d82) (\\u3072\\u3088\\u3055\\u3093)\\n\\n**Former members**:\\n[AYA](https:\\/\\/mangadex.org\\/author\\/1a852980-b68a-4eb4-bb56-fd2c1549369c)\"},\"twitter\":null,\"pixiv\":null,\"melonBook\":\"https:\\/\\/www.melonbooks.co.jp\\/circle\\/index.php?circle_id=11000\",\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":\"https:\\/\\/www.dlsite.com\\/maniax\\/circle\\/profile\\/=\\/maker_id\\/RG05959.html\",\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2023-06-05T20:13:15+00:00\",\"version\":2}},{\"id\":\"3cbdab14-b784-4198-9f59-376eb4bd1cf9\",\"type\":\"artist\",\"attributes\":{\"name\":\"Tetsujin\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\n\\u9244\\u4eba\\n\\n**Circle**: [Ojou no Yokushitsu](https:\\/\\/mangadex.org\\/author\\/0b1871dc-093c-4df1-bbbe-10716cddb566) (\\u304a\\u5b22\\u306e\\u6d74\\u5ba4)\"},\"twitter\":\"https:\\/\\/twitter.com\\/tetsujinybc\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/19383935\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":\"https:\\/\\/ojounoyokushitsu.tumblr.com\\/\",\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2023-06-05T20:15:35+00:00\",\"version\":2}},{\"id\":\"c9f63fa2-4ac7-4bfa-9122-ee3269a29d82\",\"type\":\"artist\",\"attributes\":{\"name\":\"Hiyo-san\",\"imageUrl\":null,\"biography\":{\"en\":\"**Alt names**:\\nHiyosan\\n\\u3072\\u3088\\u3055\\u3093\\n\\n**Circle**: [Ojou no Yokushitsu](https:\\/\\/mangadex.org\\/author\\/0b1871dc-093c-4df1-bbbe-10716cddb566) (\\u304a\\u5b22\\u306e\\u6d74\\u5ba4)\"},\"twitter\":\"https:\\/\\/twitter.com\\/hiyogeki\",\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/463143\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":\"https:\\/\\/hiyogeki.tumblr.com\\/\",\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2021-04-19T21:59:45+00:00\",\"updatedAt\":\"2023-06-05T20:16:27+00:00\",\"version\":2}},{\"id\":\"7110a82c-fb05-4977-8472-ec2cc6261a10\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":\"1\",\"fileName\":\"ecc89d1c-598a-47a2-b5c2-242210e9ee38.png\",\"locale\":\"ja\",\"createdAt\":\"2024-03-14T04:14:43+00:00\",\"updatedAt\":\"2024-03-14T04:14:43+00:00\",\"version\":1}},{\"id\":\"75251a47-952c-4e38-b1c6-3572b9bfd481\",\"type\":\"manga\",\"related\":\"based_on\"},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"based_on\"},{\"id\":\"08d52bea-8dfd-4761-b347-65cd53ab5b1f\",\"type\":\"creator\"}]},{\"id\":\"1e46de27-70a0-4aca-8192-b5a3c589ddfd\",\"type\":\"manga\",\"attributes\":{\"title\":{\"en\":\"Sousou no Frieren - Kudaranai Nichijou (Doujinshi)\"},\"altTitles\":[{\"ja\":\"\\u846c\\u9001\\u306e\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3 - \\u304f\\u3060\\u3089\\u306a\\u3044\\u65e5\\u5e38\"}],\"description\":{},\"isLocked\":false,\"links\":{\"raw\":\"https:\\/\\/www.pixiv.net\\/artworks\\/113876232\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"\",\"lastChapter\":\"\",\"publicationDemographic\":null,\"status\":\"completed\",\"year\":2023,\"contentRating\":\"safe\",\"tags\":[{\"id\":\"0234a31e-a729-4e28-9d6a-3f87c4966b9e\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Oneshot\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"423e2eae-a7a2-4a8b-ac03-a8351462d71d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Romance\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"b13b2a48-c720-44a9-9c77-39c9979373fb\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Doujinshi\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"e197df38-d0e7-43b5-9b09-2842d0c326dd\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Web Comic\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"f5ba408b-0e7a-484d-8d49-4e9125ac96de\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Full Color\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2023-12-02T06:42:34+00:00\",\"updatedAt\":\"2025-09-21T03:33:58+00:00\",\"version\":11,\"availableTranslatedLanguages\":[\"id\"],\"latestUploadedChapter\":\"f5fe5470-e1fb-4764-9389-78bcfbde3eab\"},\"relationships\":[{\"id\":\"b64f1639-3c20-41bf-8edc-7ddffbbbc67d\",\"type\":\"author\",\"attributes\":{\"name\":\"KY (Pixiv)\",\"imageUrl\":null,\"biography\":{},\"twitter\":null,\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/39448489\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2023-12-02T06:32:36+00:00\",\"updatedAt\":\"2024-02-24T22:06:41+00:00\",\"version\":3}},{\"id\":\"b64f1639-3c20-41bf-8edc-7ddffbbbc67d\",\"type\":\"artist\",\"attributes\":{\"name\":\"KY (Pixiv)\",\"imageUrl\":null,\"biography\":{},\"twitter\":null,\"pixiv\":\"https:\\/\\/www.pixiv.net\\/users\\/39448489\",\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2023-12-02T06:32:36+00:00\",\"updatedAt\":\"2024-02-24T22:06:41+00:00\",\"version\":3}},{\"id\":\"0a6e7603-4bcd-45f6-b00e-3ebc108460c7\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":\"1\",\"fileName\":\"25f619fb-1a68-455a-b1cb-c6044159b609.png\",\"locale\":\"ja\",\"createdAt\":\"2023-12-02T06:42:38+00:00\",\"updatedAt\":\"2023-12-02T06:42:38+00:00\",\"version\":1}},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"based_on\"},{\"id\":\"2d3d6d24-fd0b-44e4-8f8a-3ee3ef480d4f\",\"type\":\"creator\"}]},{\"id\":\"7c9462f1-dab2-4b1e-913d-55806fe94213\",\"type\":\"manga\",\"attributes\":{\"title\":{\"ja-ro\":\"Roujin Himmel to Frieren\"},\"altTitles\":[{\"ja\":\"\\u8001\\u4eba\\u30d2\\u30f3\\u30e1\\u30eb\\u3068\\u30d5\\u30ea\\u30fc\\u30ec\\u30f3\"},{\"en\":\"Old Man Himmel & Frieren\"}],\"description\":{},\"isLocked\":false,\"links\":{\"raw\":\"https:\\/\\/x.com\\/search?q=from%3Akazanori901%20%E3%83%95%E3%83%AA%E3%83%BC%E3%83%AC%E3%83%B3%20%E8%80%81%E3%83%92%E3%83%B3%E3%83%A1%E3%83%AB&f=live\"},\"officialLinks\":null,\"originalLanguage\":\"ja\",\"lastVolume\":\"\",\"lastChapter\":\"4\",\"publicationDemographic\":null,\"status\":\"completed\",\"year\":2025,\"contentRating\":\"safe\",\"tags\":[{\"id\":\"423e2eae-a7a2-4a8b-ac03-a8351462d71d\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Romance\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"b13b2a48-c720-44a9-9c77-39c9979373fb\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Doujinshi\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"cdc58593-87dd-415e-bbc0-2ec27bf404cc\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Fantasy\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]},{\"id\":\"e197df38-d0e7-43b5-9b09-2842d0c326dd\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Web Comic\"},\"description\":{},\"group\":\"format\",\"version\":1},\"relationships\":[]},{\"id\":\"e5301a23-ebd9-49dd-a0cb-2add944c7fe9\",\"type\":\"tag\",\"attributes\":{\"name\":{\"en\":\"Slice of Life\"},\"description\":{},\"group\":\"genre\",\"version\":1},\"relationships\":[]}],\"state\":\"published\",\"chapterNumbersResetOnNewVolume\":false,\"createdAt\":\"2025-06-26T09:10:09+00:00\",\"updatedAt\":\"2026-11-29T22:33:59+00:00\",\"version\":4,\"availableTranslatedLanguages\":[],\"latestUploadedChapter\":null},\"relationships\":[{\"id\":\"24548a4b-35ff-4dd1-87be-cf4c6a4c560a\",\"type\":\"author\",\"attributes\":{\"name\":\"Kazanori901\",\"imageUrl\":null,\"biography\":{},\"twitter\":null,\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2025-06-26T09:07:27+00:00\",\"updatedAt\":\"2025-06-26T09:07:27+00:00\",\"version\":1}},{\"id\":\"24548a4b-35ff-4dd1-87be-cf4c6a4c560a\",\"type\":\"artist\",\"attributes\":{\"name\":\"Kazanori901\",\"imageUrl\":null,\"biography\":{},\"twitter\":null,\"pixiv\":null,\"melonBook\":null,\"fanBox\":null,\"booth\":null,\"namicomi\":null,\"nicoVideo\":null,\"skeb\":null,\"fantia\":null,\"tumblr\":null,\"youtube\":null,\"weibo\":null,\"naver\":null,\"website\":null,\"createdAt\":\"2025-06-26T09:07:27+00:00\",\"updatedAt\":\"2025-06-26T09:07:27+00:00\",\"version\":1}},{\"id\":\"b5fee08b-b9d0-4709-b30e-0106a44e2be0\",\"type\":\"cover_art\",\"attributes\":{\"description\":\"\",\"volume\":\"0.1\",\"fileName\":\"510d0a93-90ae-4cd2-92ef-010da4299d54.jpg\",\"locale\":\"ja\",\"createdAt\":\"2026-11-29T22:33:58+00:00\",\"updatedAt\":\"2026-11-29T22:33:58+00:00\",\"version\":1}},{\"id\":\"b0b721ff-c388-4486-aa0f-c2b0bb321512\",\"type\":\"manga\",\"related\":\"based_on\"},{\"id\":\"6f6a4d7c-3344-47a5-af94-181ee786faaf\",\"type\":\"creator\"}]}],\"limit\":25,\"offset\":0,\"total\":10}"
+    }
+  ],
+  "op": "search",
+  "output": {
+    "has_more": false,
+    "series": [
+      {
+        "alternate_titles": [
+          "葬送のフリーレン 別譚",
+          "Frieren: Beyond Journey's End: Another Story",
+          "Frieren Who Sees Off The Dead: Another Story",
+          "Фрирен, провожающая в последний путь: Ответвление",
+          "Провожающая в последний путь Фрирен: Ответвление",
+          "Провожающая в последний путь Фрирен: Спин-офф"
+        ],
+        "artists": [
+          "Abe Tsukasa"
+        ],
+        "authors": [
+          "Hachimoku Mei",
+          "Yamada Kanehito"
+        ],
+        "chapter_count": null,
+        "content_rating": "safe",
+        "cover_url": "https://uploads.mangadex.org/covers/64a93898-3c15-4285-b304-3f23a6d825c6/92590173-341d-407c-93c6-b87a273aa065.jpg",
+        "description": "A manga adaptation of [*Frieren: Beyond Journey's End -Prelude- Volume 1*](https://yenpress.com/titles/9798855430493-frieren-beyond-journey-s-end-prelude-vol-1-novel) (written by Hachimoku Mei)! First, the story of Fern and Heiter, which takes place between Chapters 1 and 2 of *Frieren: Beyond Journey's End*. Weaving together *Frieren: Beyond Journey's End* from different perspectives, enjoy another fantasy!",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": "shounen",
+          "external_ids": {
+            "anilist": "220518",
+            "mal": "198445",
+            "mangadex": "64a93898-3c15-4285-b304-3f23a6d825c6",
+            "mangaupdates": "3636063853"
+          },
+          "last_chapter": "",
+          "last_volume": "",
+          "links": {
+            "al": "220518",
+            "mal": "198445",
+            "mu": "1o4tgtp",
+            "raw": "https://www.sunday-webry.com/episode/12207421984629629947"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "64a93898-3c15-4285-b304-3f23a6d825c6"
+        },
+        "genres": [
+          "Action",
+          "Adventure",
+          "Drama",
+          "Fantasy",
+          "Slice of Life"
+        ],
+        "id": "64a93898-3c15-4285-b304-3f23a6d825c6",
+        "status": "Ongoing",
+        "tags": [
+          "Monsters",
+          "Demons",
+          "Magic",
+          "Adaptation"
+        ],
+        "title": "Sousou no Frieren: Betsutan",
+        "url": "https://mangadex.org/title/64a93898-3c15-4285-b304-3f23a6d825c6",
+        "year": 2026
+      },
+      {
+        "alternate_titles": [
+          "葬送のフリーレン　アンソロジー～異なる旅を楽しむ魔法～",
+          "Frieren: The Anthology ~Journeys off the Beaten Path~",
+          "Frieren Who Sees Off The Dead Anthology ~The Magic Of Enjoying A Divergent Journey~",
+          "Tuyển tập Sousou no Frieren: Ma thuật giúp bạn tận hưởng một chuyến hành trình muôn màu!"
+        ],
+        "artists": [
+          "Jona (城奈)",
+          "Yamaguchi Kazumi",
+          "Igarashi Souichi",
+          "Miura Ren",
+          "Kassan"
+        ],
+        "authors": [
+          "Jona (城奈)",
+          "Yamaguchi Kazumi",
+          "Igarashi Souichi",
+          "Miura Ren",
+          "Kassan"
+        ],
+        "chapter_count": null,
+        "content_rating": "safe",
+        "cover_url": "https://uploads.mangadex.org/covers/9906dfa8-52c9-40ac-8eef-1099a85c8611/0f874820-f723-4e37-846c-ddef0781c47a.jpg",
+        "description": "**An anthology featuring five different journeys!**\n\nA slightly different take from the main story of *Frieren: Beyond Journey's End*. Perhaps this kind of journey was also possible? Five different journeys depicted by five different authors.\n\n1. Frieren Wants to Know About Humans (Jona)\n2. Himmel's Adventure Diary (Yamaguchi Kazumi)\n3. The Adventures of the Hero Himmel (Miura Ren)\n4. Frieren at the Kitchen (Kassan)\n5. Frieren's Stopover (Igarashi Souichi)",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": "shounen",
+          "external_ids": {
+            "anilist": "173310",
+            "mal": "164432",
+            "mangadex": "9906dfa8-52c9-40ac-8eef-1099a85c8611",
+            "mangaupdates": "49184761772"
+          },
+          "last_chapter": "5",
+          "last_volume": "1",
+          "links": {
+            "al": "173310",
+            "amz": "https://www.amazon.co.jp/dp/4098530996",
+            "bl": "20072011",
+            "bw": "de547f016b-0b20-48b3-8cfb-c1e786ee9798",
+            "cdj": "https://www.cdjapan.co.jp/product/NEOBK-2920040",
+            "ebj": "https://ebookjapan.yahoo.co.jp/books/803754/",
+            "engtl": "https://www.shogakukanasia.com/manga-catalogue/p/frieren-the-anthology-journeys-off-the-beaten-path",
+            "mal": "164432",
+            "mu": "mlfc52k",
+            "raw": "https://blog.www.sunday-webry.com/entry/20230522"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "9906dfa8-52c9-40ac-8eef-1099a85c8611"
+        },
+        "genres": [
+          "Adventure",
+          "Drama",
+          "Fantasy",
+          "Slice of Life"
+        ],
+        "id": "9906dfa8-52c9-40ac-8eef-1099a85c8611",
+        "status": "Completed",
+        "tags": [
+          "Monsters",
+          "Demons",
+          "Anthology",
+          "Magic",
+          "Web Comic"
+        ],
+        "title": "Sousou no Frieren Anthology ~Kotonaru Tabi o Tanoshimu Mahou~",
+        "url": "https://mangadex.org/title/9906dfa8-52c9-40ac-8eef-1099a85c8611",
+        "year": 2023
+      },
+      {
+        "alternate_titles": [
+          "Frieren: Beyond Journey's End",
+          "Frieren at the Funeral",
+          "Фрирен, провожающая в последний путь",
+          "葬送のフリーレン",
+          "葬送的芙莉蓮",
+          "장송의 프리렌",
+          "คำอธิษฐานในวันที่จากลา Frieren",
+          "Φρίρεν: Πέρα από το Τέλος του Ταξιδιού",
+          "Frieren: Nach dem Ende der Reise",
+          "Frieren: Remnants Of The Departed",
+          "Frieren: Más allá del final",
+          "Frieren: Más allá del fin del viaje",
+          "Pháp Sư Tiễn Táng Frieren"
+        ],
+        "artists": [
+          "Abe Tsukasa"
+        ],
+        "authors": [
+          "Yamada Kanehito"
+        ],
+        "chapter_count": null,
+        "content_rating": "safe",
+        "cover_url": "https://uploads.mangadex.org/covers/b0b721ff-c388-4486-aa0f-c2b0bb321512/b9a049b0-186b-4714-a83e-bb965458914a.jpg",
+        "description": "The adventure is over but life goes on for an elf mage just beginning to learn what living is all about. Elf mage Frieren and her courageous fellow adventurers have defeated the Demon King and brought peace to the land. With the great struggle over, they all go their separate ways to live a quiet life. But as an elf, Frieren, nearly immortal, will long outlive the rest of her former party. How will she come to terms with the mortality of her friends? How can she find fulfillment in her own life, and can she learn to understand what life means to the humans around her? Frieren begins a new journey to find the answer.",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": "shounen",
+          "external_ids": {
+            "anilist": "118586",
+            "kitsu": "56355",
+            "mal": "126287",
+            "mangadex": "b0b721ff-c388-4486-aa0f-c2b0bb321512",
+            "mangaupdates": "66296374554"
+          },
+          "last_chapter": "",
+          "last_volume": "",
+          "links": {
+            "al": "118586",
+            "amz": "https://www.amazon.co.jp/dp/B08KNX1RSQ",
+            "ap": "frieren-beyond-journeys-end",
+            "bl": "832389",
+            "bw": "series/260459/list",
+            "ebj": "https://ebookjapan.yahoo.co.jp/books/601441",
+            "engtl": "https://www.viz.com/vizmanga/chapters/frieren-the-journeys-end",
+            "kt": "56355",
+            "mal": "126287",
+            "mu": "ugf5dzu",
+            "raw": "https://www.sunday-webry.com/detail.php?title_id=1093"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "b0b721ff-c388-4486-aa0f-c2b0bb321512"
+        },
+        "genres": [
+          "Adventure",
+          "Drama",
+          "Fantasy",
+          "Slice of Life"
+        ],
+        "id": "b0b721ff-c388-4486-aa0f-c2b0bb321512",
+        "status": "Hiatus",
+        "tags": [
+          "Award Winning",
+          "Monsters",
+          "Demons",
+          "Magic"
+        ],
+        "title": "Sousou no Frieren",
+        "url": "https://mangadex.org/title/b0b721ff-c388-4486-aa0f-c2b0bb321512",
+        "year": 2020
+      },
+      {
+        "alternate_titles": [
+          "Fern Amarra o Cabelo de Frieren.",
+          "Fern ties Frieren’s hair",
+          "フリーレンシナモロール髪型"
+        ],
+        "artists": [
+          "FriFri1213"
+        ],
+        "authors": [
+          "FriFri1213"
+        ],
+        "chapter_count": null,
+        "content_rating": "safe",
+        "cover_url": "https://uploads.mangadex.org/covers/d1e038c4-d931-4525-9b1b-b943e2a7d7e1/6a264b94-e30e-4d1d-8f75-817aa7e478b9.jpg",
+        "description": "",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": null,
+          "external_ids": {
+            "mangadex": "d1e038c4-d931-4525-9b1b-b943e2a7d7e1"
+          },
+          "last_chapter": "",
+          "last_volume": "",
+          "links": {
+            "raw": "https://twitter.com/i/status/2021936596204056645"
+          },
+          "original_language": "ko",
+          "provider": "mangadex",
+          "provider_id": "d1e038c4-d931-4525-9b1b-b943e2a7d7e1"
+        },
+        "genres": [
+          "Comedy"
+        ],
+        "id": "d1e038c4-d931-4525-9b1b-b943e2a7d7e1",
+        "status": "Completed",
+        "tags": [
+          "Oneshot",
+          "Doujinshi",
+          "Web Comic"
+        ],
+        "title": "Frieren Cinnamoroll Kamigata",
+        "url": "https://mangadex.org/title/d1e038c4-d931-4525-9b1b-b943e2a7d7e1",
+        "year": 2026
+      },
+      {
+        "alternate_titles": [
+          "葬送のフリーレン - フェルンが大きくなるお話",
+          "Frieren at the Funeral -  Dreams About Fern",
+          "Frieren: Beyond Journey’s End - Dreams About Fern"
+        ],
+        "artists": [
+          "Shiro Ami"
+        ],
+        "authors": [
+          "Shiro Ami"
+        ],
+        "chapter_count": null,
+        "content_rating": "suggestive",
+        "cover_url": "https://uploads.mangadex.org/covers/1d55e985-8379-41bc-aeca-acd069bcadd0/aa7a0864-1295-490c-805d-b7461b01a733.jpg",
+        "description": "**Links:**\n- Alternative Official Raw - [Twitter](https://twitter.com/armies_soul/status/1755887073775825049)",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": null,
+          "external_ids": {
+            "mangadex": "1d55e985-8379-41bc-aeca-acd069bcadd0"
+          },
+          "last_chapter": "",
+          "last_volume": "",
+          "links": {
+            "raw": "https://www.pixiv.net/artworks/115896589"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "1d55e985-8379-41bc-aeca-acd069bcadd0"
+        },
+        "genres": [
+          "Romance",
+          "Comedy",
+          "Fantasy",
+          "Slice of Life"
+        ],
+        "id": "1d55e985-8379-41bc-aeca-acd069bcadd0",
+        "status": "Completed",
+        "tags": [
+          "Oneshot",
+          "Doujinshi",
+          "Web Comic"
+        ],
+        "title": "Sousou no Frieren - Fern ga Ookiku Naru Ohanashi (Doujinshi)",
+        "url": "https://mangadex.org/title/1d55e985-8379-41bc-aeca-acd069bcadd0",
+        "year": 2024
+      },
+      {
+        "alternate_titles": [
+          "葬送のフリーレン - 学パロなシュタフェル",
+          "Frieren at the Funeral - Stark X Fern: School AU",
+          "Frieren: Beyond Journey’s End - Stark X Fern: School AU",
+          "Фрірен: подорож після кінця. Старк x Ферн: Шкільний Всесвіт"
+        ],
+        "artists": [
+          "Echigawa Ryuuka"
+        ],
+        "authors": [
+          "Echigawa Ryuuka"
+        ],
+        "chapter_count": null,
+        "content_rating": "suggestive",
+        "cover_url": "https://uploads.mangadex.org/covers/03f3f742-e2da-4f3c-b057-0bb9da6757ee/0de533a1-c197-4e11-86b1-36f5ae864f68.jpg",
+        "description": "**Notes:**\n- The author skipped chapter 2.",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": null,
+          "external_ids": {
+            "mangadex": "03f3f742-e2da-4f3c-b057-0bb9da6757ee"
+          },
+          "last_chapter": "",
+          "last_volume": "",
+          "links": {
+            "raw": "https://twitter.com/search?q=from%3Aryuka_sf%20%E3%82%B7%E3%83%A5%E3%82%BF%E3%83%95%E3%82%A7%E3%83%AB%E5%AD%A6%E3%83%91%E3%83%AD&src=typed_query&f=live"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "03f3f742-e2da-4f3c-b057-0bb9da6757ee"
+        },
+        "genres": [
+          "Romance",
+          "Comedy"
+        ],
+        "id": "03f3f742-e2da-4f3c-b057-0bb9da6757ee",
+        "status": "Ongoing",
+        "tags": [
+          "Doujinshi",
+          "School Life",
+          "Web Comic",
+          "Full Color"
+        ],
+        "title": "Sousou no Frieren - Gaku Paro na Shutaferu (Doujinshi)",
+        "url": "https://mangadex.org/title/03f3f742-e2da-4f3c-b057-0bb9da6757ee",
+        "year": 2024
+      },
+      {
+        "alternate_titles": [
+          "葬送のフリーレン - P助のフリーレンコマ",
+          "Frieren at the Funeral - kmtakpk's Frieren Koma",
+          "Frieren: Beyond Journey’s End - kmtakpk's Frieren Koma"
+        ],
+        "artists": [
+          "kmtakpk (P助)"
+        ],
+        "authors": [
+          "kmtakpk (P助)"
+        ],
+        "chapter_count": null,
+        "content_rating": "safe",
+        "cover_url": "https://uploads.mangadex.org/covers/8edc81f2-bb70-4100-9df7-2552a14e5d75/a796decd-4c85-45db-a95b-9f7ca32e1d8b.jpg",
+        "description": "A collection of 1-5 koma manga shorts about *Frieren: Beyond Journey's End*.",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": null,
+          "external_ids": {
+            "mangadex": "8edc81f2-bb70-4100-9df7-2552a14e5d75"
+          },
+          "last_chapter": "",
+          "last_volume": "",
+          "links": {
+            "raw": "https://twitter.com/kmtakpk/status/1749967693829271613"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "8edc81f2-bb70-4100-9df7-2552a14e5d75"
+        },
+        "genres": [
+          "Romance",
+          "Comedy"
+        ],
+        "id": "8edc81f2-bb70-4100-9df7-2552a14e5d75",
+        "status": "Ongoing",
+        "tags": [
+          "Magic",
+          "4-Koma",
+          "Doujinshi",
+          "Web Comic"
+        ],
+        "title": "Sousou no Frieren - kmtakpk's Frieren Koma (Doujinshi)",
+        "url": "https://mangadex.org/title/8edc81f2-bb70-4100-9df7-2552a14e5d75",
+        "year": 2023
+      },
+      {
+        "alternate_titles": [
+          "剛拳のフリーレン",
+          "Frieren of the Strong Fist"
+        ],
+        "artists": [
+          "Ojou no Yokushitsu (Circle)",
+          "Tetsujin",
+          "Hiyo-san"
+        ],
+        "authors": [
+          "Ojou no Yokushitsu (Circle)",
+          "Tetsujin",
+          "Hiyo-san"
+        ],
+        "chapter_count": null,
+        "content_rating": "safe",
+        "cover_url": "https://uploads.mangadex.org/covers/e5afc3bc-c054-4b71-a182-a7e5ae9a4417/ecc89d1c-598a-47a2-b5c2-242210e9ee38.png",
+        "description": "",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": null,
+          "external_ids": {
+            "mangadex": "e5afc3bc-c054-4b71-a182-a7e5ae9a4417"
+          },
+          "last_chapter": "",
+          "last_volume": "",
+          "links": {
+            "raw": "https://www.dlsite.com/maniax/work/=/product_id/RJ01142446.html"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "e5afc3bc-c054-4b71-a182-a7e5ae9a4417"
+        },
+        "genres": [
+          "Comedy"
+        ],
+        "id": "e5afc3bc-c054-4b71-a182-a7e5ae9a4417",
+        "status": "Completed",
+        "tags": [
+          "Oneshot",
+          "Martial Arts",
+          "Doujinshi"
+        ],
+        "title": "Hokuto no Ken & Sousou no Frieren - Gouken no Frieren (Doujinshi)",
+        "url": "https://mangadex.org/title/e5afc3bc-c054-4b71-a182-a7e5ae9a4417",
+        "year": 2024
+      },
+      {
+        "alternate_titles": [
+          "葬送のフリーレン - くだらない日常"
+        ],
+        "artists": [
+          "KY (Pixiv)"
+        ],
+        "authors": [
+          "KY (Pixiv)"
+        ],
+        "chapter_count": null,
+        "content_rating": "safe",
+        "cover_url": "https://uploads.mangadex.org/covers/1e46de27-70a0-4aca-8192-b5a3c589ddfd/25f619fb-1a68-455a-b1cb-c6044159b609.png",
+        "description": "",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": null,
+          "external_ids": {
+            "mangadex": "1e46de27-70a0-4aca-8192-b5a3c589ddfd"
+          },
+          "last_chapter": "",
+          "last_volume": "",
+          "links": {
+            "raw": "https://www.pixiv.net/artworks/113876232"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "1e46de27-70a0-4aca-8192-b5a3c589ddfd"
+        },
+        "genres": [
+          "Romance"
+        ],
+        "id": "1e46de27-70a0-4aca-8192-b5a3c589ddfd",
+        "status": "Completed",
+        "tags": [
+          "Oneshot",
+          "Doujinshi",
+          "Web Comic",
+          "Full Color"
+        ],
+        "title": "Sousou no Frieren - Kudaranai Nichijou (Doujinshi)",
+        "url": "https://mangadex.org/title/1e46de27-70a0-4aca-8192-b5a3c589ddfd",
+        "year": 2023
+      },
+      {
+        "alternate_titles": [
+          "老人ヒンメルとフリーレン",
+          "Old Man Himmel & Frieren"
+        ],
+        "artists": [
+          "Kazanori901"
+        ],
+        "authors": [
+          "Kazanori901"
+        ],
+        "chapter_count": null,
+        "content_rating": "safe",
+        "cover_url": "https://uploads.mangadex.org/covers/7c9462f1-dab2-4b1e-913d-55806fe94213/510d0a93-90ae-4cd2-92ef-010da4299d54.jpg",
+        "description": "",
+        "extra": {
+          "auto_match_metadata": true,
+          "demographic": null,
+          "external_ids": {
+            "mangadex": "7c9462f1-dab2-4b1e-913d-55806fe94213"
+          },
+          "last_chapter": "4",
+          "last_volume": "",
+          "links": {
+            "raw": "https://x.com/search?q=from%3Akazanori901%20%E3%83%95%E3%83%AA%E3%83%BC%E3%83%AC%E3%83%B3%20%E8%80%81%E3%83%92%E3%83%B3%E3%83%A1%E3%83%AB&f=live"
+          },
+          "original_language": "ja",
+          "provider": "mangadex",
+          "provider_id": "7c9462f1-dab2-4b1e-913d-55806fe94213"
+        },
+        "genres": [
+          "Romance",
+          "Fantasy",
+          "Slice of Life"
+        ],
+        "id": "7c9462f1-dab2-4b1e-913d-55806fe94213",
+        "status": "Completed",
+        "tags": [
+          "Doujinshi",
+          "Web Comic"
+        ],
+        "title": "Roujin Himmel to Frieren",
+        "url": "https://mangadex.org/title/7c9462f1-dab2-4b1e-913d-55806fe94213",
+        "year": 2025
+      }
+    ],
+    "total": 10
+  },
+  "page": 1
+}
