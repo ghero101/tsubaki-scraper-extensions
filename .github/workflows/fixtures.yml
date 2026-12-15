@@ -1,0 +1,62 @@
+# =============================================================================
+# Extension fixtures: replay recorded site traffic through the server's Rhai
+# host and fail when an extension's output changed or breaks the output
+# contract (Tsubaki docs/extensions/FIXTURES.md). No network is touched: each
+# sources/<name>/fixtures/*.json carries its own tape.
+#
+# Needs the TSUBAKI_REPO_TOKEN secret (read access to ghero101/Tsubaki), the
+# same one build-extensions.yml uses.
+# =============================================================================
+
+name: Extension fixtures
+
+on:
+  pull_request:
+    paths:
+      - 'sources/**'
+      - '.github/workflows/fixtures.yml'
+  push:
+    branches: [master, main, v2]
+    paths:
+      - 'sources/**'
+      - '.github/workflows/fixtures.yml'
+  workflow_dispatch:
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Any fixtures?
+        id: any
+        run: |
+          dirs=$(ls -d sources/*/fixtures 2>/dev/null | xargs -r -n1 dirname | tr '\n' ' ')
+          echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout Tsubaki
+        if: steps.any.outputs.dirs != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ghero101/Tsubaki
+          ref: v2
+          token: ${{ secrets.TSUBAKI_REPO_TOKEN }}
+          path: .tsubaki
+
+      - name: Cache the fixture runner build
+        if: steps.any.outputs.dirs != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            .tsubaki/target
+          key: ext-fixture-${{ hashFiles('.tsubaki/Cargo.lock', '.tsubaki/tsubaki-scraper/src/**', '.tsubaki/tsubaki-core/src/**') }}
+          restore-keys: ext-fixture-
+
+      - name: Build the fixture runner
+        if: steps.any.outputs.dirs != ''
+        run: cargo build --manifest-path .tsubaki/Cargo.toml -p tsubaki-scraper --example ext_fixture
+
+      - name: Replay
+        if: steps.any.outputs.dirs != ''
+        run: .tsubaki/target/debug/examples/ext_fixture replay ${{ steps.any.outputs.dirs }}
