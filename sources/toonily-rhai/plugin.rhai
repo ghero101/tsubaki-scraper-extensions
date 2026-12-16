@@ -947,7 +947,29 @@ fn parse_chapter_list(html, series_id, seen) {
 
         // Extract chapter number from URL or text
         let chapter_text = element_text(link).trim();
-        let chapter_num = extract_chapter_number(href);
+        // Read only the chapter's own path segment: the series slug carries a
+        // hash ("just-for-a-meowment-eee779bb"), and the fallback below took
+        // its 779 for "side-story-3" (prod: Solo Leveling side stories filed
+        // as chapter 574, Just for a Meowment's as 779).
+        let segs = href.split("?")[0].split("/");
+        let seg = "";
+        for s in segs { if s != "" { seg = s; } }
+        let side = regex_find("(?i)side-?story-?\\d+(\\.\\d+)?", seg);
+        if side != "" {
+            // A side story is a special, not a regular chapter: no number,
+            // and a title the server files as "Special N".
+            let n = regex_find("\\d+(\\.\\d+)?", side);
+            if seen.contains(`side-${n}`) { continue; }
+            seen[`side-${n}`] = true;
+            let side_url = if href.starts_with("http") { href } else { make_absolute_url(href) };
+            chapters.push(#{
+                id: side_url, series_id: series_id, number: "", title: `Side Story ${n}`,
+                volume: (), language: "en", scanlator: "Toonily", url: side_url,
+                published_at: (), page_count: ()
+            });
+            continue;
+        }
+        let chapter_num = extract_chapter_number(seg);
 
         // If we couldn't get number from URL, try the text
         if chapter_num == "0" || chapter_num == "" {
