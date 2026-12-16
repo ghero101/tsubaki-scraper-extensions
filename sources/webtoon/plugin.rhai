@@ -501,7 +501,46 @@ fn get_chapters(series_id, auth) {
     // Webtoon shows newest first, reverse for chronological order
     chapters.reverse();
 
-    chapters
+    number_from_titles(chapters)
+}
+
+/// The number an episode title claims: "Episode 61", "Ep. 42 - Fate (6)",
+/// "(S2) Episode 58", "Chapter 12". "" when the title names none.
+fn title_episode_number(title) {
+    if title == () || title == "" { return ""; }
+    let tok = regex_find("(?i)(episode|ep\\.?|chapter|ch\\.)\\s*#?\\d+(\\.\\d+)?", title);
+    if tok == "" { return ""; }
+    regex_find("\\d+(\\.\\d+)?", tok)
+}
+
+/// Webtoon's "#N" is the episode's list position (episode_no). It counts
+/// notices, bonus art and Q&As, so in a series that posts them it drifts away
+/// from the episode the title names: prod had "Episode 61" filed as 82 and
+/// "Episode 15" as 16, colliding with other sources' chapters 82 and 16.
+/// When most titles carry a number, number every episode by its title, and
+/// turn an unnumbered post ("Bonus illustration") into a special so it sorts
+/// after the episodes instead of landing at 0 or on a real episode's number.
+/// Series whose titles carry no numbers ("Birthday", "Gratitude") keep the
+/// list position.
+fn number_from_titles(chapters) {
+    let numbered = 0;
+    for c in chapters {
+        if title_episode_number(c.title) != "" { numbered += 1; }
+    }
+    if chapters.len() == 0 || numbered * 2 < chapters.len() { return chapters; }
+    let out = [];
+    for c in chapters {
+        let n = title_episode_number(c.title);
+        if n != "" {
+            c.number = n;
+        } else {
+            let label = if c.title == () || c.title == "" { "Extra" } else { c.title };
+            c.number = "";
+            c.title = `Special ${c.extra.episode_no} - ${label}`;
+        }
+        out.push(c);
+    }
+    out
 }
 
 /// Get page URLs for an episode
