@@ -2,7 +2,13 @@
   "manifest_version": 1,
   "id": "mangareader",
   "name": "MangaReader",
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "deprecated": {
+    "is_deprecated": true,
+    "reason": "Site is down: mangareader.to answers Cloudflare 522 (origin unreachable) since 2026-12-03; no mirror found. Use MangaPill, MangaDex or WeebCentral. Checked 2026-12-22.",
+    "replacement_addon_id": "mangapill",
+    "sunset_date": "2026-12-22"
+  },
   "description": "MangaReader.to - Massive manga, manhwa, and manhua library",
   "author": {
     "name": "Tsubaki Team",

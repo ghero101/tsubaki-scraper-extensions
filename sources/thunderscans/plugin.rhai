@@ -18,11 +18,13 @@
 //
 // IDs: series id = slug; chapter id = chapter URL path ("/slug-chapter-12/").
 
+// ==== SITE CONFIG (kept by `tsubaki-ext restamp`) ==========================
 const SITE_ID = "thunderscans";
 const SITE_NAME = "Thunder Scans";
 const BASE_URL = "https://en-thunderscans.com";
 const SERIES_DIR = "comics";
 const CONTENT_RATING = "suggestive";
+// ==== END SITE CONFIG ======================================================
 
 fn get_headers() {
     #{
@@ -198,10 +200,15 @@ fn get_catalog(page, auth) {
 
 fn search_series(query, page, auth) {
     let p = if page < 1 { 1 } else { page };
-    // WordPress search misses titles typed with curly quotes ("Serim’s"), and
-    // catalogue titles often have them, or en/em dashes. Search on straight
-    // quotes and plain spaces instead.
-    let q = url_encode(query.trim().replace("’", "'").replace("‘", "'").replace("“", "\"").replace("”", "\"").replace(" – ", " ").replace(" — ", " ").replace("–", " ").replace("—", " "));
+    // WordPress matches each search word as a substring, but a title stored
+    // with a curly apostrophe ("Hero’s") misses a straight one and vice versa,
+    // and sites differ in which they store. Splitting on quotes and dashes
+    // ("Hero s") matches either spelling.
+    let q = query.trim();
+    for ch in ["’", "‘", "'", "“", "”", "\"", "–", "—", ":"] { q = q.replace(ch, " "); }
+    let words = [];
+    for w in q.split(" ") { if w != "" { words.push(w); } }
+    q = url_encode(words.join(" "));
     let url = if p == 1 { `${BASE_URL}/?s=${q}` } else { `${BASE_URL}/page/${p}/?s=${q}` };
     let html = fetch_html(url);
     if html == "" { return #{ series: [], has_more: false, total: 0 }; }

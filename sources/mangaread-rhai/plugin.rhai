@@ -1,428 +1,267 @@
 // MangaRead Scraper Add-on (Rhai)
-// WordPress Madara theme scraper for www.mangaread.org (Cloudflare protected)
+// Site: https://www.mangaread.org
 //
-// MangaRead is a manga/manhwa/webtoon aggregator site built on the WordPress Madara theme.
-// The site is behind Cloudflare, so we use http_get_with_headers() with Chrome TLS
-// impersonation and fall back to http_get_plain() / FlareSolverr if that fails.
+// Built from templates/scraper-madara: the "Madara" WordPress manga theme
+// (WP-Manga plugin) that a lot of manhwa/manhua readers run. Everything
+// between the SITE CONFIG markers is per-site; the rest of this file is the
+// template and is rewritten by `tsubaki-ext restamp`, so fix bugs in
+// templates/scraper-madara/plugin.rhai and restamp, not in one copy.
 //
-// URL Patterns:
-//   Search: /?s={query}&post_type=wp-manga
-//   Browse: /manga/?m_orderby=latest&page={page}
-//   Series: /manga/{slug}/
-//   Chapter: /manga/{slug}/{chapter-slug}/
-//   Chapter list AJAX: POST /wp-admin/admin-ajax.php (action=manga_get_chapters&manga={post_id})
+//   Search:   /?s={q}&post_type=wp-manga&paged={n}      -> .c-tabs-item__content
+//   Listing:  listing_url(order, page), by default
+//             /{SERIES_DIR}/?m_orderby={order}&page={n} -> .page-item-detail
+//   Series:   /{SERIES_DIR}/{slug}/ (+ legacy_series_dirs() fallbacks)
+//             .post-title h1, .summary_image img, .summary__content,
+//             .author-content, .artist-content, .genres-content, .post-status
+//   Chapters: cheapest first, stopping at the first that yields a list:
+//             1. POST {series}/ajax/chapters/       (current WP-Manga)
+//             2. li.wp-manga-chapter in the series page itself
+//             3. POST /wp-admin/admin-ajax.php action=manga_get_chapters
+//                (older WP-Manga; needs the post id from the page)
+//             4. FlareSolverr render of the series page, then of ajax/chapters
+//                (Cloudflare-challenged sites, cf_heavy() only)
+//   Pages:    .page-break img / .reading-content img (lazy-load attrs), then a
+//             WP-manga/data URL regex, then a FlareSolverr render.
 //
-// Available Rhai APIs:
-//   HTTP: http_get_with_headers(url, headers), http_get_plain(url, headers),
-//         http_post_form(url, body)
-//   HTML: html_parse(html), html_select(html, selector), element_text(el),
-//         element_attr(el, attr)
-//   Regex: regex_match(pattern, text), regex_find(pattern, text),
-//          regex_find_all(pattern, text)
-//   url_encode(text) -> string
+// Chapter numbers come from the chapter's own URL segment, never the series
+// slug: slugs can carry a hash ("just-for-a-meowment-eee779bb") whose digits
+// were filed as the chapter number. "side-story-N" chapters are specials
+// (no number, titled "Side Story N").
+//
+// IDs: series id = slug; chapter id = absolute chapter URL.
 
+// ==== SITE CONFIG (kept by `tsubaki-ext restamp`) ==========================
+const SITE_ID = "mangaread";
+const SITE_NAME = "MangaRead";
 const BASE_URL = "https://www.mangaread.org";
+const SERIES_DIR = "manga";
+const CONTENT_RATING = "suggestive";
 
-// ============================================================================
-// Helper Functions
-// ============================================================================
+/// Older series paths tried when SERIES_DIR 404s (sites that renamed it).
+fn legacy_series_dirs() { [] }
 
-/// Get standard browser headers for requests
+/// Cloudflare challenges most requests: allow the slow FlareSolverr tiers.
+fn cf_heavy() { false }
+
+/// URL of one listing page. order = latest | views | trending | rating |
+/// new-manga | alphabet (WP-Manga's m_orderby values).
+fn listing_url(order, page) {
+    `${BASE_URL}/${SERIES_DIR}/?m_orderby=${order}&page=${page}`
+}
+// ==== END SITE CONFIG ======================================================
+
 fn get_headers() {
     #{
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.5",
-        "Referer": BASE_URL
+        "Referer": BASE_URL + "/"
     }
 }
 
-/// Check if HTML looks like a Cloudflare challenge page
-fn is_cloudflare_page(html) {
-    if html.len() < 500 {
-        return true;
-    }
-    if html.contains("Just a moment") && html.contains("_cf_chl_opt") {
-        return true;
-    }
-    if html.contains("challenge-platform") && html.contains("Enable JavaScript") {
-        return true;
-    }
-    if html.contains("Attention Required") && html.contains("Cloudflare") {
-        return true;
-    }
+/// A Cloudflare challenge or block page instead of content.
+fn is_challenge(html) {
+    if html.contains("Just a moment") && html.contains("_cf_chl_opt") { return true; }
+    if html.contains("challenge-platform") && html.contains("Enable JavaScript") { return true; }
+    if html.contains("Attention Required") && html.contains("Cloudflare") { return true; }
     false
 }
 
-/// Fetch HTML with Cloudflare bypass:
-/// 1. Try http_get_with_headers (rquest with Chrome131 TLS impersonation)
-/// 2. Fall back to http_get_plain (standard reqwest, no impersonation)
-/// 3. Fall back to FlareSolverr if available
+/// No usable page: empty, a stub, or a challenge.
+fn is_cloudflare_page(html) {
+    html == () || html.len() < 500 || is_challenge(html)
+}
+
+/// Impersonating client, then a plain client, then FlareSolverr.
 fn fetch_html(url) {
-    // Tier 1: rquest with Chrome TLS impersonation (best for Cloudflare)
     try {
         let html = http_get_with_headers(url, get_headers());
-        if html.len() > 500 && !is_cloudflare_page(html) {
-            return html;
-        }
-    } catch {
-        // Fall through to next tier
-    }
-
-    // Tier 2: plain reqwest (no TLS impersonation)
+        if !is_cloudflare_page(html) { return html; }
+    } catch {}
     try {
         let html = http_get_plain(url, get_headers());
-        if html.len() > 500 && !is_cloudflare_page(html) {
-            return html;
-        }
-    } catch {
-        // Fall through
-    }
-
-    // Tier 3: FlareSolverr if available
+        if !is_cloudflare_page(html) { return html; }
+    } catch {}
     if flaresolverr_is_available() {
+        let timeout = if cf_heavy() { 60000 } else { 30000 };
         try {
-            let html = flaresolverr_get(url, 30000);
-            if html.len() > 500 && !is_cloudflare_page(html) {
-                return html;
-            }
-        } catch {
-            // Fall through
-        }
+            let html = flaresolverr_get(url, timeout);
+            if !is_cloudflare_page(html) { return html; }
+        } catch {}
     }
-
     ""
 }
 
-/// Returns metadata about this source
+/// Rendered HTML from FlareSolverr only ("" when unavailable or challenged).
+fn fetch_rendered(url) {
+    if !flaresolverr_is_available() { return ""; }
+    try {
+        let html = flaresolverr_get(url, 110000);
+        if !is_cloudflare_page(html) { return html; }
+    } catch {}
+    ""
+}
+
 fn get_source_info() {
     #{
-        id: "mangaread",
-        name: "MangaRead",
+        id: SITE_ID,
+        name: SITE_NAME,
         base_url: BASE_URL,
         language: "en",
         supported_languages: ["en"],
         requires_authentication: false,
         capability_level: "http_only",
-        nsfw: false,
-        content_types: ["manga", "manhwa", "webtoon"]
+        nsfw: CONTENT_RATING == "nsfw",
+        content_types: ["manga", "manhwa", "manhua", "webtoon"]
     }
 }
 
-/// Extract manga slug from a URL
-/// URL patterns: /manga/{slug}/, or full URL
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+fn series_dirs() {
+    let dirs = [SERIES_DIR];
+    for d in legacy_series_dirs() { if !dirs.contains(d) { dirs.push(d); } }
+    for d in ["manga", "manhwa", "webtoon", "serie", "series", "comic"] {
+        if !dirs.contains(d) { dirs.push(d); }
+    }
+    dirs
+}
+
+fn series_url(slug) { `${BASE_URL}/${SERIES_DIR}/${slug}/` }
+
+/// Series slug from a series or chapter URL ("" when none).
 fn extract_slug(url) {
-    // Try /manga/{slug}/ pattern
-    if url.contains("/manga/") {
-        let parts = url.split("/manga/");
-        if parts.len() > 1 {
-            let slug = parts[1].split("/")[0].split("?")[0];
-            if slug != "" {
-                return slug;
-            }
+    if url == () || url == "" { return ""; }
+    for dir in series_dirs() {
+        let marker = `/${dir}/`;
+        if url.contains(marker) {
+            let parts = url.split(marker);
+            let slug = parts[parts.len() - 1].split("/")[0].split("?")[0].split("#")[0];
+            if slug != "" { return slug; }
         }
     }
-
-    // Last resort: get the meaningful path segment
-    let parts = url.split("/");
-    let last_non_empty = "";
-    for part in parts {
-        if part != "" && !part.contains("?") && !part.contains(".") && part != "http:" && part != "https:" && part != "www.mangaread.org" && part != "mangaread.org" {
-            last_non_empty = part;
-        }
-    }
-    last_non_empty
+    // A bare slug, or a path whose first segment is the slug.
+    let path = url;
+    if path.contains("://") { path = path.split("://")[1]; let i = path.index_of("/"); path = if i >= 0 { path.sub_string(i) } else { "" }; }
+    let segs = [];
+    for s in path.split("?")[0].split("/") { if s != "" { segs.push(s); } }
+    if segs.len() > 0 { segs[segs.len() - 1] } else { "" }
 }
 
-/// Extract chapter number from URL or text
-fn extract_chapter_number(text) {
-    let text_lower = text.to_lower();
-
-    if text_lower.contains("chapter-") {
-        let parts = text_lower.split("chapter-");
-        if parts.len() > 1 {
-            let num_part = parts[parts.len() - 1];
-            num_part = num_part.split("/")[0].split("?")[0].split("-")[0];
-            let num = extract_number(num_part);
-            if num != "" {
-                return num;
-            }
-        }
-    }
-
-    if text_lower.contains("chapter ") {
-        let parts = text_lower.split("chapter ");
-        if parts.len() > 1 {
-            let after = parts[parts.len() - 1].trim();
-            let num = extract_number(after);
-            if num != "" {
-                return num;
-            }
-        }
-    }
-
-    if text_lower.contains("ch-") {
-        let parts = text_lower.split("ch-");
-        if parts.len() > 1 {
-            let num_part = parts[parts.len() - 1].split("/")[0].split("?")[0];
-            let num = extract_number(num_part);
-            if num != "" {
-                return num;
-            }
-        }
-    }
-
-    let num = extract_number(text);
-    if num != "" {
-        return num;
-    }
-
-    "0"
+fn make_absolute_url(url) {
+    if url == () || url == "" { return (); }
+    let u = url.replace("\t", "").replace("\r", "").replace("\n", "").trim();
+    if u.starts_with("http") { return u; }
+    if u.starts_with("//") { return `https:${u}`; }
+    if u.starts_with("/") { return `${BASE_URL}${u}`; }
+    `${BASE_URL}/${u}`
 }
 
-/// Extract a numeric value (including decimals) from the beginning of a string
+/// Leading number (with decimals) of a string, or "".
 fn extract_number(s) {
     let num = "";
-    let found_digit = false;
-
+    let found = false;
     for c in s.chars() {
-        if c >= '0' && c <= '9' {
-            num += c;
-            found_digit = true;
-        } else if c == '.' && found_digit {
-            num += c;
-        } else if found_digit {
-            break;
-        }
+        if c >= '0' && c <= '9' { num += c; found = true; }
+        else if c == '.' && found { num += c; }
+        else if found { break; }
     }
-
+    if num.ends_with(".") { num = num.sub_string(0, num.len() - 1); }
     num
 }
 
-/// Make a URL absolute if it is relative
-fn make_absolute_url(url) {
-    if url == () || url == "" {
-        return ();
-    }
-    if url.starts_with("http") {
-        return url;
-    }
-    if url.starts_with("//") {
-        return `https:${url}`;
-    }
-    if url.starts_with("/") {
-        return `${BASE_URL}${url}`;
-    }
-    `${BASE_URL}/${url}`
-}
-
-/// Trim leading/trailing ASCII whitespace (spaces, tabs, CR, LF) from a string.
-/// mangaread.org wraps chapter-image `src` values in tabs/newlines, e.g.
-///   <img src="\t\t\n\thttps://.../3.jpeg">
-/// .trim() in Rhai only strips spaces reliably, so do it explicitly.
-fn clean_url(url) {
-    if url == () || url == "" {
-        return "";
-    }
-    let s = url.replace("\t", "").replace("\r", "").replace("\n", "").trim();
-    s
-}
-
-/// Get the best image URL from an img element, handling lazy loading
-fn get_image_url(img) {
-    // Madara theme uses multiple lazy-loading patterns
-    // Priority: data-src > data-lazy-src > data-lazy > src
-    // NOTE: mangaread.org pads the chapter-image `src` with tabs/newlines, so
-    // every candidate must be whitespace-cleaned BEFORE the placeholder checks
-    // (otherwise "data:" / "blank.gif" guards miss and make_absolute_url mangles
-    // a "http"-prefixed value into ${BASE_URL}/\thttps://... ).
-    let url = clean_url(element_attr(img, "data-src"));
-
-    if url == "" || url.contains("blank.gif") || url.starts_with("data:") || url.contains("dflazy.jpg") {
-        url = clean_url(element_attr(img, "data-lazy-src"));
-    }
-    if url == "" || url.contains("blank.gif") || url.starts_with("data:") || url.contains("dflazy.jpg") {
-        url = clean_url(element_attr(img, "data-lazy"));
-    }
-    if url == "" || url.contains("blank.gif") || url.starts_with("data:") || url.contains("dflazy.jpg") {
-        url = clean_url(element_attr(img, "src"));
-    }
-
-    // Skip placeholder/invalid images
-    if url != "" {
-        if url.contains("blank.gif") || url.starts_with("data:") || url.contains("loading") || url.contains("dflazy.jpg") {
-            return ();
+/// Chapter number from a URL segment or a link text ("0" when none).
+fn extract_chapter_number(text) {
+    let t = text.to_lower();
+    for marker in ["chapter-", "chapter ", "ch-"] {
+        if t.contains(marker) {
+            let parts = t.split(marker);
+            let n = extract_number(parts[parts.len() - 1].trim().split("/")[0].split("?")[0]);
+            if n != "" { return n; }
         }
     }
-
-    if url == "" {
-        return ();
-    }
-
-    url
+    let n = extract_number(text);
+    if n != "" { n } else { "0" }
 }
 
-/// Check if a URL looks like a valid page image (not a logo, icon, etc.)
+/// Best image URL of an <img>, following the lazy-load attributes.
+fn get_image_url(img) {
+    for attr in ["data-src", "data-lazy-src", "data-lazy", "data-cfsrc", "src"] {
+        let u = element_attr(img, attr);
+        if u == () { continue; }
+        u = u.replace("\t", "").replace("\r", "").replace("\n", "").trim();
+        if u == "" || u.starts_with("data:") || u.contains("blank.gif") || u.contains("loading") { continue; }
+        return u;
+    }
+    ()
+}
+
 fn is_valid_page_image(url) {
-    if url == () || url == "" {
-        return false;
+    if url == () || url == "" { return false; }
+    let l = url.to_lower();
+    for bad in ["logo", "icon", "avatar", "banner", "advertisement", "ads/", "blank.gif",
+                "placeholder", "loading", "spinner", "gravatar", "emoji", "data:"] {
+        if l.contains(bad) { return false; }
     }
-
-    let url_lower = url.to_lower();
-
-    // Skip non-page images
-    if url_lower.contains("logo") { return false; }
-    if url_lower.contains("icon") { return false; }
-    if url_lower.contains("avatar") { return false; }
-    if url_lower.contains("banner") { return false; }
-    if url_lower.contains("advertisement") { return false; }
-    if url_lower.contains("ads/") { return false; }
-    if url_lower.contains("blank.gif") { return false; }
-    if url_lower.contains("placeholder") { return false; }
-    if url_lower.contains("loading") { return false; }
-    if url_lower.contains("spinner") { return false; }
-    if url_lower.contains("gravatar") { return false; }
-    if url_lower.contains("emoji") { return false; }
-    if url_lower.contains("dflazy.jpg") { return false; }
-    if url_lower.starts_with("data:") { return false; }
-
-    // Must look like an image or be from content path
-    if url_lower.contains(".jpg") || url_lower.contains(".jpeg") ||
-       url_lower.contains(".png") || url_lower.contains(".webp") ||
-       url_lower.contains(".gif") || url_lower.contains("wp-content/uploads") {
-        return true;
+    for ok in [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", "wp-content/uploads", "cdn", "img", "image", "chapter"] {
+        if l.contains(ok) { return true; }
     }
-
-    // CDN or image hosting patterns
-    if url_lower.contains("cdn") || url_lower.contains("img") ||
-       url_lower.contains("image") || url_lower.contains("chapter") {
-        return true;
-    }
-
     false
 }
 
-/// Strip HTML tags from text
-fn strip_html(text) {
-    if text == () || text == "" {
-        return "";
-    }
-    let cleaned = text;
-    cleaned = cleaned.replace("<br>", "\n");
-    cleaned = cleaned.replace("<br/>", "\n");
-    cleaned = cleaned.replace("<br />", "\n");
-    let result = regex_find_all("<[^>]+>", cleaned);
-    for tag in result {
-        cleaned = cleaned.replace(tag, "");
-    }
-    cleaned = cleaned.trim();
-    cleaned
+fn text_of_first(html, selector) {
+    let els = html_select(html, selector);
+    if els.len() == 0 { return ""; }
+    element_text(els[0]).trim()
 }
 
-// ============================================================================
-// Required Interface Functions
-// ============================================================================
+fn map_status(text) {
+    let t = text.to_lower().trim();
+    if t.contains("ongoing") || t.contains("publishing") || t.contains("releasing") { return "Ongoing"; }
+    if t.contains("completed") || t.contains("finished") || t.contains("end") { return "Completed"; }
+    if t.contains("hiatus") || t.contains("on hold") { return "Hiatus"; }
+    if t.contains("cancel") || t.contains("dropped") { return "Cancelled"; }
+    ()
+}
 
-/// Search for series matching a query
-fn search_series(query, page, auth) {
-    let encoded_query = url_encode(query);
-    let url = `${BASE_URL}/?s=${encoded_query}&post_type=wp-manga&paged=${page}`;
-
-    let html = fetch_html(url);
-
-    if html == "" {
-        return #{ series: [], has_more: false, total: () };
-    }
-
+/// Series cards from a Madara listing or search page.
+fn parse_cards(html, item_selector) {
     let series = [];
     let seen = #{};
-
-    // Madara theme search results
-    let items = html_select(html, "div.c-tabs-item__content");
-
-    // Fallback selectors
-    if items.len() == 0 {
-        items = html_select(html, "div.page-item-detail");
-    }
-    if items.len() == 0 {
-        items = html_select(html, "div.row.c-tabs-item");
-    }
-    if items.len() == 0 {
-        items = html_select(html, ".page-listing-item .page-item-detail");
-    }
-    if items.len() == 0 {
-        items = html_select(html, ".search-result-card");
-    }
-
+    let items = html_select(html, item_selector);
+    if items.len() == 0 { items = html_select(html, "div.page-item-detail, div.c-tabs-item__content, div.row.c-tabs-item, div.manga"); }
     for item in items {
-        let title_links = html_select(item, ".post-title a");
-        if title_links.len() == 0 {
-            title_links = html_select(item, "h3 a");
-        }
-        if title_links.len() == 0 {
-            title_links = html_select(item, "h4 a");
-        }
-        if title_links.len() == 0 {
-            continue;
-        }
-
-        let link = title_links[0];
+        let links = html_select(item, ".post-title a, h3 a, h4 a, h5 a");
+        if links.len() == 0 { continue; }
+        let link = links[0];
         let href = element_attr(link, "href");
-        if href == () || href == "" {
-            continue;
-        }
-
+        if href == () || href == "" { continue; }
         let slug = extract_slug(href);
-        if slug == "" {
-            continue;
-        }
-
-        if seen.contains(slug) {
-            continue;
-        }
+        if slug == "" || seen.contains(slug) { continue; }
         seen[slug] = true;
-
         let title = element_text(link).trim();
-        if title == "" {
-            let title_attr = element_attr(link, "title");
-            if title_attr != () {
-                title = title_attr.trim();
-            }
-        }
-        if title == "" {
-            continue;
-        }
+        if title == "" { title = `${element_attr(link, "title")}`.trim(); }
+        if title == "" { continue; }
 
-        let cover_url = ();
-        let imgs = html_select(item, ".tab-thumb img, .item-thumb img, img.img-responsive");
-        if imgs.len() == 0 {
-            imgs = html_select(item, "img");
-        }
-        if imgs.len() > 0 {
-            cover_url = get_image_url(imgs[0]);
-        }
-        cover_url = make_absolute_url(cover_url);
+        let cover = ();
+        let imgs = html_select(item, ".tab-thumb img, .item-thumb img, img.img-responsive, img");
+        if imgs.len() > 0 { cover = make_absolute_url(get_image_url(imgs[0])); }
 
         let genres = [];
-        let genre_els = html_select(item, ".mg_genres .summary-content a, .genres-content a");
-        for el in genre_els {
-            let genre = element_text(el).trim();
-            if genre != "" && !genres.contains(genre) {
-                genres.push(genre);
-            }
+        for g in html_select(item, ".mg_genres .summary-content a, .genres-content a") {
+            let name = element_text(g).trim();
+            if name != "" && !genres.contains(name) { genres.push(name); }
         }
-
-        let latest_chapter = ();
-        let ch_els = html_select(item, ".chapter a, .latest-chap .chapter a");
-        if ch_els.len() > 0 {
-            latest_chapter = element_text(ch_els[0]).trim();
-        }
+        let latest = text_of_first(item, ".chapter a, .latest-chap .chapter a, .list-chapter a");
+        let updated = text_of_first(item, ".post-on, .chapter-time");
 
         series.push(#{
             id: slug,
             title: title,
             url: make_absolute_url(href),
-            cover_url: cover_url,
+            cover_url: cover,
             alternate_titles: [],
             authors: [],
             artists: [],
@@ -430,340 +269,188 @@ fn search_series(query, page, auth) {
             genres: genres,
             tags: [],
             description: (),
-            extra: #{
-                latest_chapter: latest_chapter
-            }
+            updated_at: if updated == "" { () } else { updated },
+            extra: #{ latest_chapter: if latest == "" { () } else { latest }, source_name: SITE_NAME }
         });
     }
-
-    // Check for next page using Madara pagination
-    let has_more = false;
-    let next_links = html_select(html, "a.next, a.nextpostslink, .nav-next a, .wp-pagenavi a.next, .nextprev a, .pagination a.next, .wp-pagenavi a.nextpostslink");
-    if next_links.len() > 0 {
-        has_more = true;
-    }
-    if !has_more {
-        let next_page = page + 1;
-        let page_links = html_select(html, ".wp-pagenavi a, .pagination a, nav.navigation a");
-        for pl in page_links {
-            let pl_href = element_attr(pl, "href");
-            if pl_href != () && (pl_href.contains(`paged=${next_page}`) || pl_href.contains(`/page/${next_page}`)) {
-                has_more = true;
-                break;
-            }
-        }
-    }
-
-    #{ series: series, has_more: has_more, total: () }
+    series
 }
 
-/// Browse manga by category/order
-fn browse(page, category, auth) {
-    if category == "latest" || category == "new" || category == () || category == "" {
-        return get_latest_updates(page, auth);
+fn has_next_page(html, page) {
+    if html_select(html, "a.next, a.nextpostslink, .nav-next a, .wp-pagenavi a.next, .nextprev a, .pagination a.next").len() > 0 {
+        return true;
     }
-
-    let order = "latest";
-    if category == "popular" || category == "views" {
-        order = "views";
-    } else if category == "trending" {
-        order = "trending";
-    } else if category == "rating" {
-        order = "rating";
-    } else if category == "new-manga" {
-        order = "new-manga";
-    } else if category == "az" || category == "alphabetical" {
-        order = "alphabet";
+    let next = page + 1;
+    for a in html_select(html, ".wp-pagenavi a, .pagination a, nav.navigation a") {
+        let h = element_attr(a, "href");
+        if h != () && (h.contains(`paged=${next}`) || h.contains(`/page/${next}`) || h.contains(`page=${next}`)) { return true; }
     }
+    false
+}
 
-    let url = `${BASE_URL}/manga/?m_orderby=${order}&page=${page}`;
+// ---------------------------------------------------------------------------
+// Listings and search
+// ---------------------------------------------------------------------------
 
-    let html = fetch_html(url);
-
-    if html == "" {
-        return #{ series: [], has_more: false };
+fn madara_listing(order, page) {
+    let p = if page == () || page < 1 { 1 } else { page };
+    let html = fetch_html(listing_url(order, p));
+    // Some listings only fill their cards client-side; a rendered copy has them.
+    if (html == "" || html_select(html, ".page-item-detail, div.manga").len() == 0) && cf_heavy() {
+        html = fetch_rendered(listing_url(order, p));
     }
-
-    let series = [];
-    let seen = #{};
-
-    let items = html_select(html, ".page-item-detail");
-    if items.len() == 0 {
-        items = html_select(html, "div.manga");
-    }
-
-    for item in items {
-        let title_links = html_select(item, ".post-title a");
-        if title_links.len() == 0 {
-            title_links = html_select(item, "h3 a");
-        }
-        if title_links.len() == 0 {
-            title_links = html_select(item, "h5 a");
-        }
-        if title_links.len() == 0 {
-            continue;
-        }
-
-        let link = title_links[0];
-        let href = element_attr(link, "href");
-        if href == () || href == "" {
-            continue;
-        }
-
-        let slug = extract_slug(href);
-        if slug == "" {
-            continue;
-        }
-
-        if seen.contains(slug) {
-            continue;
-        }
-        seen[slug] = true;
-
-        let title = element_text(link).trim();
-        if title == "" {
-            let title_attr = element_attr(link, "title");
-            if title_attr != () { title = title_attr.trim(); }
-        }
-        if title == "" {
-            continue;
-        }
-
-        let cover_url = ();
-        let imgs = html_select(item, ".item-thumb img, img");
-        if imgs.len() > 0 {
-            cover_url = get_image_url(imgs[0]);
-        }
-        cover_url = make_absolute_url(cover_url);
-
-        series.push(#{
-            id: slug,
-            title: title,
-            url: make_absolute_url(href),
-            cover_url: cover_url,
-            alternate_titles: [],
-            authors: [],
-            artists: [],
-            status: (),
-            genres: [],
-            tags: [],
-            description: ()
-        });
-    }
-
-    let has_more = false;
-    let next_links = html_select(html, "a.next, a.nextpostslink, .nav-next a, .nextprev a, .pagination a.next, .wp-pagenavi a.nextpostslink");
-    if next_links.len() > 0 {
-        has_more = true;
-    }
-    if !has_more && series.len() >= 15 {
-        has_more = true;
-    }
-    if page >= 100 {
-        has_more = false;
-    }
-
+    if html == "" { return #{ series: [], has_more: false }; }
+    let series = parse_cards(html, ".page-item-detail");
+    let has_more = has_next_page(html, p) || series.len() >= 12;
+    // A catalog walk runs until a page comes back empty (many listings page
+    // with an ajax "load more" and no next link); others stop at 100 pages.
+    if order == "alphabet" { has_more = series.len() > 0; }
+    else if p >= 100 { has_more = false; }
     #{ series: series, has_more: has_more }
 }
 
-/// Get detailed series information
+fn search_series(query, page, auth) {
+    let p = if page == () || page < 1 { 1 } else { page };
+    // WordPress matches each word as a substring; titles stored with a curly
+    // apostrophe miss a straight one and vice versa, so split on quotes,
+    // dashes and colons and let the remaining words match either spelling.
+    let q = query.trim();
+    for ch in ["’", "‘", "'", "“", "”", "\"", "–", "—", ":"] { q = q.replace(ch, " "); }
+    let words = [];
+    for w in q.split(" ") { if w != "" { words.push(w); } }
+    let html = fetch_html(`${BASE_URL}/?s=${url_encode(words.join(" "))}&post_type=wp-manga&paged=${p}`);
+    if html == "" { return #{ series: [], has_more: false, total: () }; }
+    let series = parse_cards(html, "div.c-tabs-item__content");
+    #{ series: series, has_more: has_next_page(html, p), total: () }
+}
+
+fn get_latest_updates(page, auth) { madara_listing("latest", page) }
+
+fn get_popular(page, auth) { madara_listing("views", page).series }
+
+// Full catalog sync: A-Z holds still while the crawl runs; "latest"
+// reshuffles and can skip series.
+fn get_catalog(page, auth) { madara_listing("alphabet", page) }
+
+fn browse(page, category, auth) {
+    let order = switch category {
+        "popular" | "views" => "views",
+        "trending" => "trending",
+        "rating" => "rating",
+        "new-manga" => "new-manga",
+        "az" | "alphabetical" | "catalog" => "alphabet",
+        _ => "latest"
+    };
+    madara_listing(order, page)
+}
+
+// ---------------------------------------------------------------------------
+// Series
+// ---------------------------------------------------------------------------
+
+/// The series page for an id or URL as [html, url]; html is "" when no path
+/// served it.
+fn fetch_series_page(id_or_url) {
+    if id_or_url.starts_with("http") {
+        return [fetch_html(id_or_url), id_or_url];
+    }
+    // Only the configured directory and declared legacy ones: the generic
+    // guesses in series_dirs() are for reading URLs, not for lookups.
+    let dirs = [SERIES_DIR];
+    for d in legacy_series_dirs() { dirs.push(d); }
+    for dir in dirs {
+        let url = `${BASE_URL}/${dir}/${id_or_url}/`;
+        let html = fetch_html(url);
+        if html != "" && (html.contains("post-title") || html.contains("wp-manga")) { return [html, url]; }
+    }
+    ["", series_url(id_or_url)]
+}
+
+/// Labelled ".post-content_item" rows ("Alternative", "Release") as a map of
+/// lower-case heading -> value text.
+fn info_rows(html) {
+    let rows = #{};
+    for item in html_select(html, ".post-content_item") {
+        let h = html_select(item, ".summary-heading h5, .summary-heading h7, .summary-heading, h5");
+        let c = html_select(item, ".summary-content");
+        if h.len() > 0 && c.len() > 0 {
+            rows[element_text(h[0]).to_lower().trim()] = element_text(c[0]).trim();
+        }
+    }
+    rows
+}
+
+fn names_of(html, selector) {
+    let out = [];
+    for el in html_select(html, selector) {
+        let n = element_text(el).trim().replace(",", "").trim();
+        if n != "" && n != "Updating" && n != "-" && n.len() < 80 && !out.contains(n) { out.push(n); }
+    }
+    out
+}
+
 fn get_series(id_or_url, auth) {
-    let url = id_or_url;
-    let slug = id_or_url;
+    let fetched = fetch_series_page(id_or_url);
+    let html = fetched[0];
+    let url = fetched[1];
+    if html == "" { throw `${SITE_NAME}: failed to fetch series ${id_or_url}`; }
+    let slug = if id_or_url.starts_with("http") { extract_slug(id_or_url) } else { id_or_url };
 
-    if !id_or_url.starts_with("http") {
-        url = `${BASE_URL}/manga/${id_or_url}/`;
-    } else {
-        slug = extract_slug(id_or_url);
-    }
-
-    let html = fetch_html(url);
-
-    if html == "" {
-        throw `Failed to fetch series: ${id_or_url}`;
-    }
-
-    // Extract title
-    let title = "";
-    let title_els = html_select(html, ".post-title h1");
-    if title_els.len() > 0 {
-        title = element_text(title_els[0]).trim();
-    }
+    let title = text_of_first(html, ".post-title h1");
+    if title == "" { title = text_of_first(html, "h1"); }
     if title == "" {
-        let title_els2 = html_select(html, "h1");
-        if title_els2.len() > 0 {
-            title = element_text(title_els2[0]).trim();
-        }
-    }
-    if title == "" {
-        let title_match = regex_find("<title>([^<]+)</title>", html);
-        if title_match != "" {
-            title = title_match.replace("<title>", "").replace("</title>", "").trim();
-            if title.contains(" - MangaRead") {
-                title = title.split(" - MangaRead")[0].trim();
-            }
-            if title.contains(" | MangaRead") {
-                title = title.split(" | MangaRead")[0].trim();
-            }
-        }
+        let t = regex_find("<title>[^<]+</title>", html).replace("<title>", "").replace("</title>", "");
+        for sep in [" - ", " | ", " – "] { if t.contains(sep) { t = t.split(sep)[0]; } }
+        title = t.trim();
     }
 
-    // Extract cover image
-    let cover_url = ();
-    let cover_els = html_select(html, ".summary_image img");
-    if cover_els.len() == 0 {
-        cover_els = html_select(html, ".tab-summary img");
+    // In priority order: a combined selector returns document order, and the
+    // site logo comes before the cover.
+    let cover = ();
+    for sel in [".summary_image img", ".tab-summary img", ".manga-page img"] {
+        let covers = html_select(html, sel);
+        if covers.len() > 0 { cover = make_absolute_url(get_image_url(covers[0])); break; }
     }
-    if cover_els.len() == 0 {
-        cover_els = html_select(html, ".manga-page img");
-    }
-    if cover_els.len() > 0 {
-        cover_url = get_image_url(cover_els[0]);
-    }
-    cover_url = make_absolute_url(cover_url);
 
-    // Extract description
     let description = ();
-    let desc_els = html_select(html, ".summary__content p, .description-summary p, .manga-excerpt p");
-    if desc_els.len() > 0 {
-        let desc_parts = [];
-        for p in desc_els {
-            let text = element_text(p).trim();
-            if text != "" && text.len() > 5 {
-                if !text.to_lower().starts_with("show more") && !text.to_lower().starts_with("show less") {
-                    desc_parts.push(text);
-                }
-            }
-        }
-        if desc_parts.len() > 0 {
-            description = "";
-            let first = true;
-            for part in desc_parts {
-                if !first {
-                    description += "\n\n";
-                }
-                description += part;
-                first = false;
-            }
-        }
+    let parts = [];
+    for p in html_select(html, ".summary__content p, .description-summary p, .manga-excerpt p") {
+        let t = element_text(p).trim();
+        let l = t.to_lower();
+        if t.len() > 5 && !l.starts_with("show more") && !l.starts_with("show less") { parts.push(t); }
     }
-    if description == () || description == "" {
-        let desc_container = html_select(html, ".summary__content, .description-summary");
-        if desc_container.len() > 0 {
-            let raw = element_text(desc_container[0]).trim();
-            if raw != "" && raw.len() > 10 {
-                description = raw;
-            }
-        }
+    if parts.len() > 0 { description = parts.join("\n\n"); }
+    else {
+        let raw = text_of_first(html, ".summary__content, .description-summary");
+        if raw.len() > 10 { description = raw; }
     }
 
-    // Extract authors
-    let authors = [];
-    let author_els = html_select(html, ".author-content a");
-    for el in author_els {
-        let author = element_text(el).trim();
-        if author != "" && author != "Updating" && author != "-" && !authors.contains(author) {
-            authors.push(author);
-        }
-    }
-
-    // Extract artists
-    let artists = [];
-    let artist_els = html_select(html, ".artist-content a");
-    for el in artist_els {
-        let artist = element_text(el).trim();
-        if artist != "" && artist != "Updating" && artist != "-" && !artists.contains(artist) {
-            artists.push(artist);
-        }
-    }
-
-    // Extract genres
-    let genres = [];
-    let genre_els = html_select(html, ".genres-content a");
-    for el in genre_els {
-        let genre = element_text(el).trim().replace(",", "");
-        if genre != "" && genre.len() < 50 && !genres.contains(genre) {
-            genres.push(genre);
-        }
-    }
-
-    // Extract status
+    let rows = info_rows(html);
     let status = ();
-    let status_els = html_select(html, ".post-status .post-content_item");
-    for el in status_els {
-        let text = element_text(el).to_lower();
-        if text.contains("status") {
-            if text.contains("ongoing") || text.contains("publishing") {
-                status = "Ongoing";
-            } else if text.contains("completed") || text.contains("finished") {
-                status = "Completed";
-            } else if text.contains("hiatus") {
-                status = "Hiatus";
-            } else if text.contains("cancelled") || text.contains("canceled") {
-                status = "Cancelled";
-            }
-        }
-    }
+    for k in rows.keys() { if k.contains("status") { status = map_status(rows[k]); } }
     if status == () {
-        let summary_els = html_select(html, ".summary-content");
-        for el in summary_els {
-            let text = element_text(el).to_lower().trim();
-            if text == "ongoing" || text == "publishing" {
-                status = "Ongoing";
-                break;
-            } else if text == "completed" || text == "finished" {
-                status = "Completed";
-                break;
-            } else if text == "hiatus" {
-                status = "Hiatus";
-                break;
-            } else if text == "cancelled" || text == "canceled" {
-                status = "Cancelled";
-                break;
-            }
+        for el in html_select(html, ".post-status .summary-content, .summary-content") {
+            let s = map_status(element_text(el));
+            if s != () { status = s; break; }
         }
     }
 
-    // Extract alternative titles
     let alternate_titles = [];
-    let content_items = html_select(html, ".post-content_item");
-    for item in content_items {
-        let heading_els = html_select(item, ".summary-heading h5, .summary-heading h7, h5");
-        let content_els = html_select(item, ".summary-content");
-        if heading_els.len() > 0 && content_els.len() > 0 {
-            let heading = element_text(heading_els[0]).to_lower().trim();
-            if heading.contains("alternative") || heading.contains("alt name") || heading.contains("other name") {
-                let alt_text = element_text(content_els[0]).trim();
-                if alt_text != "" && alt_text != "-" && alt_text != "N/A" {
-                    let parts = alt_text.split(",");
-                    if parts.len() == 1 {
-                        parts = alt_text.split(";");
-                    }
-                    for p in parts {
-                        let cleaned = p.trim();
-                        if cleaned != "" && cleaned != title && !alternate_titles.contains(cleaned) {
-                            alternate_titles.push(cleaned);
-                        }
-                    }
+    let year = ();
+    for k in rows.keys() {
+        if k.contains("alternative") || k.contains("alt name") || k.contains("other name") {
+            let v = rows[k];
+            if v != "" && v != "-" && v != "N/A" && !v.to_lower().contains("updating") {
+                let sep = if v.contains(" / ") { " / " } else if v.contains(",") { "," } else { ";" };
+                for a in v.split(sep) {
+                    let t = a.trim();
+                    if t != "" && t != title && !alternate_titles.contains(t) { alternate_titles.push(t); }
                 }
             }
         }
-    }
-
-    // Extract year/release date
-    let year = ();
-    for item in content_items {
-        let heading_els2 = html_select(item, ".summary-heading h5, h5");
-        let content_els2 = html_select(item, ".summary-content");
-        if heading_els2.len() > 0 && content_els2.len() > 0 {
-            let heading = element_text(heading_els2[0]).to_lower().trim();
-            if heading.contains("release") || heading.contains("year") {
-                let year_text = element_text(content_els2[0]).trim();
-                let year_match = regex_find("(19|20)\\d{2}", year_text);
-                if year_match != "" {
-                    year = year_match;
-                }
-            }
+        if k.contains("release") || k.contains("year") {
+            let y = regex_find("(19|20)\\d{2}", rows[k]);
+            if y != "" { year = y; }
         }
     }
 
@@ -772,424 +459,192 @@ fn get_series(id_or_url, auth) {
         title: title,
         alternate_titles: alternate_titles,
         description: description,
-        cover_url: cover_url,
-        authors: authors,
-        artists: artists,
+        cover_url: cover,
+        authors: names_of(html, ".author-content a"),
+        artists: names_of(html, ".artist-content a"),
         status: status,
-        genres: genres,
+        genres: names_of(html, ".genres-content a"),
         tags: [],
         year: year,
-        content_rating: "suggestive",
+        content_rating: CONTENT_RATING,
         url: url,
-        extra: #{
-            auto_match_metadata: true,
-            source_name: "MangaRead"
-        }
+        extra: #{ auto_match_metadata: true, source_name: SITE_NAME }
     }
 }
 
-/// Get all chapters for a series
+// ---------------------------------------------------------------------------
+// Chapters
+// ---------------------------------------------------------------------------
+
+fn has_chapter_list(html) {
+    html != () && html != "" && (html.contains("wp-manga-chapter") || html.contains("listing-chapters_wrap"))
+}
+
+/// WP post id of the series, for the admin-ajax route ("" when not found).
+fn find_post_id(html) {
+    for pat in ["data-id=\"\\d+\"", "manga_id\\s*[:=]\\s*[\"']?\\d+", "data-post=\"\\d+\"", "postid-\\d+"] {
+        let m = regex_find(pat, html);
+        if m != "" { return regex_find("\\d+", m); }
+    }
+    ""
+}
+
 fn get_chapters(series_id, auth) {
-    let url = series_id;
-    let slug = series_id;
+    let url = if series_id.starts_with("http") { series_id } else { series_url(series_id) };
+    if !url.ends_with("/") { url += "/"; }
 
-    if !series_id.starts_with("http") {
-        url = `${BASE_URL}/manga/${series_id}/`;
-    } else {
-        slug = extract_slug(series_id);
+    // 1. Current WP-Manga: POST {series}/ajax/chapters/ (one cheap request).
+    try {
+        let html = http_post_form(`${url}ajax/chapters/`, "action=manga_get_chapters");
+        if has_chapter_list(html) && !is_challenge(html) {
+            let list = parse_chapter_list(html, series_id);
+            if list.len() > 0 { return list; }
+        }
+    } catch {}
+
+    // 2. The list inline in the series page.
+    let fetched = fetch_series_page(series_id);
+    let page = fetched[0];
+    if page != "" {
+        url = fetched[1];
+        if !url.ends_with("/") { url += "/"; }
+        if has_chapter_list(page) {
+            let list = parse_chapter_list(page, series_id);
+            if list.len() > 0 { return list; }
+        }
+        // 3. Older WP-Manga: admin-ajax with the post id.
+        let post_id = find_post_id(page);
+        if post_id != "" {
+            try {
+                let html = http_post_form(`${BASE_URL}/wp-admin/admin-ajax.php`, `action=manga_get_chapters&manga=${post_id}`);
+                if has_chapter_list(html) {
+                    let list = parse_chapter_list(html, series_id);
+                    if list.len() > 0 { return list; }
+                }
+            } catch {}
+        }
     }
 
-    let html = fetch_html(url);
-
-    if html == "" {
-        return [];
+    // 4. Cloudflare-challenged sites: a rendered page has the injected list.
+    if cf_heavy() {
+        for target in [url, `${url}ajax/chapters/`] {
+            let html = fetch_rendered(target);
+            if has_chapter_list(html) {
+                let list = parse_chapter_list(html, series_id);
+                if list.len() > 0 { return list; }
+            }
+        }
     }
+    if page == "" { throw `${SITE_NAME}: failed to fetch chapters for ${series_id}`; }
+    []
+}
 
+/// Chapters (oldest first) from a page or AJAX fragment holding the list.
+fn parse_chapter_list(html, series_id) {
     let chapters = [];
     let seen = #{};
+    let items = html_select(html, "li.wp-manga-chapter");
+    if items.len() == 0 { items = html_select(html, ".listing-chapters_wrap li, .version-chap li, ul.main li"); }
 
-    // Method 1: Try to get chapters via AJAX
-    let post_id = "";
-    let id_match = regex_find("data-id=\"(\\d+)\"", html);
-    if id_match != "" {
-        post_id = regex_find("\\d+", id_match);
-    }
-    if post_id == "" {
-        let id_match2 = regex_find("manga_id\\s*[:=]\\s*[\"']?(\\d+)", html);
-        if id_match2 != "" {
-            post_id = regex_find("\\d+", id_match2);
-        }
-    }
-    if post_id == "" {
-        let id_match3 = regex_find("data-post=\"(\\d+)\"", html);
-        if id_match3 != "" {
-            post_id = regex_find("\\d+", id_match3);
-        }
-    }
-
-    if post_id != "" {
-        try {
-            let ajax_url = `${BASE_URL}/wp-admin/admin-ajax.php`;
-            let ajax_body = `action=manga_get_chapters&manga=${post_id}`;
-            let ajax_html = http_post_form(ajax_url, ajax_body);
-
-            if ajax_html != () && ajax_html != "" && ajax_html.len() > 50 {
-                let ajax_chapters = parse_chapter_list(ajax_html, series_id, seen);
-                if ajax_chapters.len() > 0 {
-                    return ajax_chapters;
-                }
-            }
-        } catch {
-            // AJAX failed, fall through to HTML parsing
-        }
-    }
-
-    // Method 2: Parse chapters directly from the series page HTML
-    chapters = parse_chapter_list(html, series_id, seen);
-
-    chapters
-}
-
-/// Parse chapter list from HTML
-fn parse_chapter_list(html, series_id, seen) {
-    let chapters = [];
-
-    let chapter_items = html_select(html, "li.wp-manga-chapter");
-
-    if chapter_items.len() == 0 {
-        chapter_items = html_select(html, ".listing-chapters_wrap li");
-    }
-    if chapter_items.len() == 0 {
-        chapter_items = html_select(html, "ul.main li");
-    }
-    if chapter_items.len() == 0 {
-        chapter_items = html_select(html, ".version-chap li");
-    }
-
-    for item in chapter_items {
+    for item in items {
         let links = html_select(item, "a");
-        if links.len() == 0 {
+        if links.len() == 0 { continue; }
+        let href = element_attr(links[0], "href");
+        if href == () || href == "" || href == "#" { continue; }
+        let chapter_url = make_absolute_url(href);
+        let text = element_text(links[0]).trim();
+
+        // Number from the chapter's own path segment only (see header).
+        let seg = "";
+        for s in chapter_url.split("?")[0].split("/") { if s != "" { seg = s; } }
+
+        let date = text_of_first(item, ".chapter-release-date i, .chapter-release-date, span.chapter-time");
+        let published_at = if date == "" { () } else { date };
+
+        let side = regex_find("(?i)side-?story-?\\d+(\\.\\d+)?", seg);
+        if side != "" {
+            let n = regex_find("\\d+(\\.\\d+)?", side);
+            if seen.contains(`side-${n}`) { continue; }
+            seen[`side-${n}`] = true;
+            chapters.push(#{
+                id: chapter_url, series_id: series_id, number: "", title: `Side Story ${n}`,
+                volume: (), language: "en", scanlator: SITE_NAME, url: chapter_url,
+                published_at: published_at, page_count: (), extra: #{}
+            });
             continue;
         }
 
-        let link = links[0];
-        let href = element_attr(link, "href");
-        if href == () || href == "" {
-            continue;
-        }
+        let number = extract_chapter_number(seg);
+        if number == "0" { number = extract_chapter_number(text); }
+        if seen.contains(number) { continue; }
+        seen[number] = true;
 
-        let chapter_text = element_text(link).trim();
-        let chapter_num = extract_chapter_number(href);
-
-        if chapter_num == "0" || chapter_num == "" {
-            chapter_num = extract_chapter_number(chapter_text);
-        }
-
-        if seen.contains(chapter_num) {
-            continue;
-        }
-        seen[chapter_num] = true;
-
-        let chapter_title = ();
-        if chapter_text.contains("-") {
-            let parts = chapter_text.split("-");
-            if parts.len() > 1 {
-                let title_part = "";
-                for i in 1..parts.len() {
-                    if title_part != "" { title_part += "-"; }
-                    title_part += parts[i];
-                }
-                title_part = title_part.trim();
-                if title_part != "" && title_part.len() > 1 {
-                    chapter_title = title_part;
-                }
-            }
-        }
-        if chapter_title == () && chapter_text.contains(":") {
-            let parts = chapter_text.split(":");
-            if parts.len() > 1 {
-                let title_part = "";
-                for i in 1..parts.len() {
-                    if title_part != "" { title_part += ":"; }
-                    title_part += parts[i];
-                }
-                title_part = title_part.trim();
-                if title_part != "" && title_part.len() > 1 {
-                    chapter_title = title_part;
-                }
-            }
-        }
-
-        let chapter_url = href;
-        if !href.starts_with("http") {
-            chapter_url = make_absolute_url(href);
-        }
-
-        let published_at = ();
-        let date_els = html_select(item, ".chapter-release-date, .chapter-release-date i, span.chapter-time");
-        if date_els.len() > 0 {
-            let date_text = element_text(date_els[0]).trim();
-            if date_text != "" {
-                published_at = date_text;
+        // Title: whatever follows the number in the link text.
+        let title = ();
+        for sep in [" - ", ":", " – "] {
+            if title == () && text.contains(sep) {
+                let rest = text.sub_string(text.index_of(sep) + sep.len()).trim();
+                if rest.len() > 1 { title = rest; }
             }
         }
 
         chapters.push(#{
             id: chapter_url,
             series_id: series_id,
-            number: chapter_num,
-            title: chapter_title,
+            number: number,
+            title: title,
             volume: (),
             language: "en",
-            scanlator: "MangaRead",
+            scanlator: SITE_NAME,
             url: chapter_url,
             published_at: published_at,
             page_count: (),
             extra: #{}
         });
     }
-
+    // Madara lists newest first.
     chapters.reverse();
-
     chapters
 }
 
-/// Get page image URLs for a chapter
+// ---------------------------------------------------------------------------
+// Pages
+// ---------------------------------------------------------------------------
+
 fn get_chapter_pages(chapter_id, auth) {
-    let url = chapter_id;
-
-    if !chapter_id.starts_with("http") {
-        url = make_absolute_url(chapter_id);
-    }
-
+    let url = if chapter_id.starts_with("http") { chapter_id } else { make_absolute_url(chapter_id) };
     let html = fetch_html(url);
-
-    if html == "" {
-        return [];
+    let pages = if html == "" { [] } else { extract_page_images(html, url) };
+    if pages.len() == 0 {
+        let rendered = fetch_rendered(url);
+        if rendered != "" { pages = extract_page_images(rendered, url); }
     }
-
-    let pages = extract_page_images(html, url);
-
-    // If no images found, retry with FlareSolverr which renders JS
-    if pages.len() == 0 && flaresolverr_is_available() {
-        try {
-            let fs_html = flaresolverr_get(url, 30000);
-            if fs_html.len() > 500 {
-                pages = extract_page_images(fs_html, url);
-            }
-        } catch {}
-    }
-
     pages
 }
 
-/// Extract page images from chapter HTML using multiple selector strategies
-fn extract_page_images(html, referer_url) {
+fn page_entry(idx, url, referer) {
+    #{ index: idx, url: url, headers: #{ "Referer": referer }, referer: referer }
+}
+
+fn extract_page_images(html, referer) {
     let pages = [];
-    let idx = 0;
-    let seen_urls = #{};
-
-    let selectors = [
-        "img.wp-manga-chapter-img",
-        "div.page-break img",
-        ".reading-content .page-break img",
-        ".reading-content img",
-        ".read-container img",
-        "#image-list img",
-        "#readerarea img",
-        ".entry-content img",
-        ".text-left img"
-    ];
-
-    for selector in selectors {
-        let page_imgs = html_select(html, selector);
-
-        for img in page_imgs {
-            let img_url = get_image_url(img);
-
-            if img_url != () && img_url != "" && is_valid_page_image(img_url) {
-                let full_url = make_absolute_url(img_url);
-                full_url = full_url.trim();
-
-                if seen_urls.contains(full_url) {
-                    continue;
-                }
-                seen_urls[full_url] = true;
-
-                pages.push(#{
-                    index: idx,
-                    url: full_url,
-                    headers: #{ "Referer": referer_url },
-                    referer: referer_url
-                });
-                idx += 1;
-            }
-        }
-
-        if pages.len() > 0 {
-            break;
-        }
-    }
-
-    // Fallback A: regex straight for Madara's canonical page-image path.
-    // mangaread.org serves pages from /wp-content/uploads/WP-manga/data/...
-    // and pads the src with tabs/newlines, so match the bare URL (no quote
-    // anchoring) and whitespace-clean each hit.
-    if pages.len() == 0 {
-        let data_matches = regex_find_all("https?://[^\"'\\s]+/WP-manga/data/[^\"'\\s]+\\.(?:jpg|jpeg|png|webp|gif)", html);
-        for raw in data_matches {
-            let curl = clean_url(raw);
-            if curl == "" || seen_urls.contains(curl) {
-                continue;
-            }
-            seen_urls[curl] = true;
-            pages.push(#{
-                index: idx,
-                url: curl,
-                headers: #{ "Referer": referer_url },
-                referer: referer_url
-            });
-            idx += 1;
-        }
-    }
-
-    // Fallback B: generic image-URL regex extraction
-    if pages.len() == 0 {
-        let img_matches = regex_find_all("\"(https?://[^\"]+(?:\\.jpg|\\.jpeg|\\.png|\\.webp)[^\"]*)\"", html);
-        for img_url in img_matches {
-            let curl = clean_url(img_url.replace("\"", ""));
-
-            if curl != "" && is_valid_page_image(curl) {
-                if seen_urls.contains(curl) {
-                    continue;
-                }
-                seen_urls[curl] = true;
-
-                pages.push(#{
-                    index: idx,
-                    url: curl,
-                    headers: #{ "Referer": referer_url },
-                    referer: referer_url
-                });
-                idx += 1;
-            }
-        }
-    }
-
-    pages
-}
-
-/// Get latest manga updates
-fn get_latest_updates(page, auth) {
-    madara_listing("latest", page)
-}
-
-// Full catalog sync: the whole directory A-Z (m_orderby=alphabet), paged
-// until the site runs out of pages. Alphabetical order holds still while the
-// crawl runs; the latest order reshuffles and can skip series.
-fn get_catalog(page, auth) {
-    madara_listing("alphabet", page)
-}
-
-fn madara_listing(order, page) {
-    let url = `${BASE_URL}/manga/?m_orderby=${order}&page=${page}`;
-
-    let html = fetch_html(url);
-
-    if html == "" {
-        return #{ series: [], has_more: false };
-    }
-
-    let series = [];
     let seen = #{};
-
-    let items = html_select(html, ".page-item-detail");
-    if items.len() == 0 {
-        items = html_select(html, "div.manga");
+    for selector in ["div.page-break img", ".reading-content .page-break img", ".reading-content img",
+                     ".read-container img", "#image-list img", "#readerarea img", ".entry-content img", ".text-left img"] {
+        for img in html_select(html, selector) {
+            let u = make_absolute_url(get_image_url(img));
+            if u == () || !is_valid_page_image(u) || seen.contains(u) { continue; }
+            seen[u] = true;
+            pages.push(page_entry(pages.len(), u, referer));
+        }
+        if pages.len() > 0 { return pages; }
     }
-
-    for item in items {
-        let title_links = html_select(item, ".post-title a");
-        if title_links.len() == 0 {
-            title_links = html_select(item, "h3 a");
-        }
-        if title_links.len() == 0 {
-            title_links = html_select(item, "h5 a");
-        }
-        if title_links.len() == 0 {
-            continue;
-        }
-
-        let link = title_links[0];
-        let href = element_attr(link, "href");
-        if href == () || href == "" {
-            continue;
-        }
-
-        let slug = extract_slug(href);
-        if slug == "" {
-            continue;
-        }
-
-        if seen.contains(slug) {
-            continue;
-        }
-        seen[slug] = true;
-
-        let title = element_text(link).trim();
-        if title == "" {
-            let title_attr = element_attr(link, "title");
-            if title_attr != () { title = title_attr.trim(); }
-        }
-        if title == "" {
-            continue;
-        }
-
-        let cover_url = ();
-        let imgs = html_select(item, ".item-thumb img, img");
-        if imgs.len() > 0 {
-            cover_url = get_image_url(imgs[0]);
-        }
-        cover_url = make_absolute_url(cover_url);
-
-        let updated_at = ();
-        let ch_els = html_select(item, ".chapter a, .list-chapter a");
-        if ch_els.len() > 0 {
-            let date_els = html_select(item, ".post-on, .chapter-time");
-            if date_els.len() > 0 {
-                updated_at = element_text(date_els[0]).trim();
-            }
-        }
-
-        series.push(#{
-            id: slug,
-            title: title,
-            url: make_absolute_url(href),
-            cover_url: cover_url,
-            updated_at: updated_at
-        });
+    // WP-Manga's own storage path, unquoted: some themes pad src with
+    // whitespace, so match the bare URL.
+    for u in regex_find_all("https?://[^\"'\\s<>]+/WP-manga/data/[^\"'\\s<>]+\\.(?:jpg|jpeg|png|webp|gif|avif)", html) {
+        if seen.contains(u) { continue; }
+        seen[u] = true;
+        pages.push(page_entry(pages.len(), u, referer));
     }
-
-    let has_more = false;
-    let next_links = html_select(html, "a.next, a.nextpostslink, .nav-next a, .nextprev a, .pagination a.next, .wp-pagenavi a.nextpostslink");
-    if next_links.len() > 0 {
-        has_more = true;
-    }
-    if !has_more && series.len() >= 15 {
-        has_more = true;
-    }
-    // The page cap only guards the latest listing; a catalog walk ends when
-    // the site runs out of pages.
-    if order != "alphabet" && page >= 100 {
-        has_more = false;
-    }
-
-    // Many Madara sites page the directory with an ajax "load more" (no
-    // next link) and short pages, so a catalog walk just runs until a page
-    // comes back empty.
-    if order == "alphabet" {
-        has_more = series.len() > 0;
-    }
-
-    #{ series: series, has_more: has_more }
+    pages
 }

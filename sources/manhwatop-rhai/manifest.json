@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "manhwatop",
   "name": "ManhwaTop",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "ManhwaTop - Manhwa, manga, and manhua reader",
   "author": {
     "name": "Tsubaki Team",
@@ -49,7 +49,8 @@
       "manhwa",
       "manga",
       "manhua",
-      "aggregator"
+      "aggregator",
+      "madara"
     ]
   },
   "rate_limiting": {

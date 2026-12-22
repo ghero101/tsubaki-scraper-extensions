@@ -2,8 +2,8 @@
   "manifest_version": 1,
   "id": "lagoonscans",
   "name": "Lagoon Scans",
-  "version": "1.1.0",
-  "description": "Lagoon Scans — read chapters straight from the scanlation group's own site (lagoonscans.com).",
+  "version": "1.1.1",
+  "description": "Lagoon Scans — read chapters straight from the scanlation group's own site (lagoonscans.net).",
   "author": {
     "name": "Tsubaki Community",
     "url": "https://github.com/ghero101"
@@ -20,6 +20,8 @@
   "capabilities": {
     "level": "http_only",
     "allowed_domains": [
+      "www.lagoonscans.net",
+      "lagoonscans.net",
       "lagoonscans.com",
       "www.lagoonscans.com",
       "i0.wp.com",
@@ -44,7 +46,7 @@
     "type": "none"
   },
   "source_info": {
-    "base_url": "https://lagoonscans.com",
+    "base_url": "https://lagoonscans.net",
     "language": "en",
     "content_rating": "suggestive",
     "tags": [
