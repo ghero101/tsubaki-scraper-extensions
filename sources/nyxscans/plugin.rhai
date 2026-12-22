@@ -248,19 +248,33 @@ fn get_series(id_or_url, auth) {
     s
 }
 
+/// Rows per /post/chapters call (a fn: the host only exposes string consts).
+fn chapter_page() { 100 }
+
 fn get_chapters(series_id, auth) {
     let slug = slug_of(series_id);
     let item = find_item(slug);
     if item == () { throw `${SITE_NAME}: series '${slug}' not found`; }
-    let data = fetch_json(`${API_URL}/post/chapters?postId=${item["id"]}`);
-    if type_of(data) == "map" && data["chapters"] != () { data = data["chapters"]; }
-    if type_of(data) != "array" { return []; }
+    // /post/chapters returns at most `take` rows (100 by default), so a long
+    // series lost its newest chapters. Page with take/skip until a short page.
+    let data = [];
+    let skip = 0;
+    while skip < 5000 {
+        let batch = fetch_json(`${API_URL}/post/chapters?postId=${item["id"]}&take=${chapter_page()}&skip=${skip}`);
+        if type_of(batch) == "map" && batch["chapters"] != () { batch = batch["chapters"]; }
+        if type_of(batch) != "array" { break; }
+        data += batch;
+        if batch.len() < chapter_page() { break; }
+        skip += chapter_page();
+    }
 
     let chapters = [];
+    let seen = #{};
     for ch in data {
         if ch["isLocked"] == true { continue; }
         let ch_slug = str_or(ch["slug"], "");
-        if ch_slug == "" { continue; }
+        if ch_slug == "" || seen.contains(ch_slug) { continue; }
+        seen[ch_slug] = true;
         let number = str_or(ch["number"], "0");
         if number.ends_with(".0") { number = number.sub_string(0, number.len() - 2); }
         let title = str_or(ch["title"], "");
