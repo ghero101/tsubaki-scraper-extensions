@@ -3,7 +3,7 @@
 //
 // API Endpoints (api.hivetoons.org/api):
 //   GET /query - Search/browse series (returns series data)
-//   GET /post/chapters?postId={id} - Get all chapters for a series (flat JSON array)
+//   GET /post/chapters?postId={id}&take&skip - chapters (flat JSON array, 100 per call by default)
 // Chapter pages:
 //   Fetched by scraping HTML from hivetoons.org/series/{slug}/{chapter-slug}
 //   Images hosted on storage.hivetoon.com
@@ -341,19 +341,26 @@ fn get_chapters(series_id, auth) {
     }
 
     // Step 2: Fetch chapters from the dedicated chapters endpoint
-    let chapters_url = `${API_URL}/post/chapters?postId=${post_id}`;
-    let ch_response = api_get(chapters_url);
-
-    if ch_response == "" || ch_response == () {
-        return [];
+    // The endpoint returns at most `take` rows (100 by default), so long
+    // series lost their newest chapters. Page with take/skip until a short page.
+    let chapters_data = [];
+    let skip = 0;
+    while skip < 5000 {
+        let ch_response = api_get(`${API_URL}/post/chapters?postId=${post_id}&take=100&skip=${skip}`);
+        if ch_response == "" || ch_response == () { break; }
+        let batch = ();
+        try { batch = json_parse(ch_response); } catch { batch = (); }
+        if type_of(batch) != "array" { break; }
+        chapters_data += batch;
+        if batch.len() < 100 { break; }
+        skip += 100;
     }
-
-    let chapters_data = json_parse(ch_response);
-    if chapters_data == () || chapters_data.len() == 0 {
+    if chapters_data.len() == 0 {
         return [];
     }
 
     let chapters = [];
+    let seen = #{};
 
     for ch in chapters_data {
         let ch_number = if ch["number"] != () { ch["number"] } else { "" };
@@ -361,6 +368,8 @@ fn get_chapters(series_id, auth) {
         let ch_slug = if ch["slug"] != () { ch["slug"] } else { "" };
         let ch_created = if ch["createdAt"] != () { ch["createdAt"] } else { () };
         let is_locked = if ch["isLocked"] != () { ch["isLocked"] } else { false };
+        if ch_slug == "" || seen.contains(ch_slug) { continue; }
+        seen[ch_slug] = true;
 
         // Format chapter number - remove trailing .0
         let number = `${ch_number}`;

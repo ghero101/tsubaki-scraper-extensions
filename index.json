@@ -1,6 +1,6 @@
 {
-  "version": 128,
-  "updated_at": "2026-12-22T06:09:57Z",
+  "version": 129,
+  "updated_at": "2026-12-22T06:30:52Z",
   "addons": [
     {
       "id": "asurascans",
@@ -1427,16 +1427,16 @@
     {
       "id": "hivetoons",
       "name": "HiveToons",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "HiveToons - Manhwa and webtoon scanlation group (formerly Void Scans)",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/hivetoons-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/hivetoons-rhai/hivetoons-rhai_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/hivetoons-rhai/hivetoons-rhai_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/hivetoons-rhai/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/hivetoons-rhai/hivetoons-rhai_1-0-0.zip",
@@ -1471,6 +1471,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/hivetoons-rhai/hivetoons-rhai_1-1-0.zip",
           "released_at": "2026-11-26T13:00:49Z",
+          "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/hivetoons-rhai/hivetoons-rhai_1-1-1.zip",
+          "released_at": "2026-12-22T06:30:52Z",
           "changelog": "Updated"
         }
       }
@@ -2388,16 +2393,16 @@
     {
       "id": "vortexscans",
       "name": "Vortex Scans",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Vortex Scans — read chapters straight from the scanlation group's own site (vortexscans.org).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/vortexscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-1-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-1-2.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/vortexscans/manifest.json",
-      "latest_version": "1.1.1",
+      "latest_version": "1.1.2",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-0-0.zip",
@@ -2417,6 +2422,11 @@
         "1.1.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-1-1.zip",
           "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
+        },
+        "1.1.2": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-1-2.zip",
+          "released_at": "2026-12-22T06:30:52Z",
           "changelog": "Updated"
         }
       }
@@ -2501,16 +2511,16 @@
     {
       "id": "nyxscans",
       "name": "Nyx Scans",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Nyx Scans — read chapters straight from the scanlation group's own site (nyxscans.com).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/nyxscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-1-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-1-2.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/nyxscans/manifest.json",
-      "latest_version": "1.1.1",
+      "latest_version": "1.1.2",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-0-0.zip",
@@ -2530,6 +2540,11 @@
         "1.1.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-1-1.zip",
           "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
+        },
+        "1.1.2": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-1-2.zip",
+          "released_at": "2026-12-22T06:30:52Z",
           "changelog": "Updated"
         }
       }
@@ -2748,6 +2763,48 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangasushi/mangasushi_1-2-0.zip",
           "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
+        }
+      }
+    },
+    {
+      "id": "rackusreads",
+      "name": "Rackus Reads",
+      "version": "1.0.0",
+      "description": "Rackus Reads — read chapters straight from the scanlation group's own site (rackusreads.com).",
+      "author": "Tsubaki Team",
+      "technology": "rhai",
+      "addon_type": "scraper",
+      "nsfw": false,
+      "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/rackusreads/icon.png",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rackusreads/rackusreads_1-0-0.zip",
+      "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/rackusreads/manifest.json",
+      "latest_version": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rackusreads/rackusreads_1-0-0.zip",
+          "released_at": "2026-12-22T07:00:00Z",
+          "changelog": "New: read chapters straight from the scanlation group's site."
+        }
+      }
+    },
+    {
+      "id": "stonescape",
+      "name": "Stone Scape",
+      "version": "1.0.0",
+      "description": "Stone Scape — read chapters straight from the scanlation group's own site (stonescape.xyz).",
+      "author": "Tsubaki Team",
+      "technology": "rhai",
+      "addon_type": "scraper",
+      "nsfw": false,
+      "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/stonescape/icon.png",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/stonescape/stonescape_1-0-0.zip",
+      "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/stonescape/manifest.json",
+      "latest_version": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/stonescape/stonescape_1-0-0.zip",
+          "released_at": "2026-12-22T07:00:00Z",
+          "changelog": "New: read chapters straight from the scanlation group's site."
         }
       }
     }
