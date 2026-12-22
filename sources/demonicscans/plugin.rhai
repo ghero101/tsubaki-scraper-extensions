@@ -28,11 +28,20 @@ fn is_cloudflare_page(html) {
 /// Three-tier fetch: plain HTTP -> FlareSolverr -> browser. Each tier is wrapped
 /// so a CF challenge or exception falls through instead of aborting the call.
 fn fetch_html(url) {
-    let http_html = "";
-    try {
-        http_html = http_get_with_headers(url, get_headers());
-        if http_html != "" && !is_cloudflare_page(http_html) { return http_html; }
-    } catch {}
+    // About one plain request in three comes back empty or fails outright
+    // (seen 2026-12-22 from two networks; the very next request succeeds).
+    // That alone gave chapters "no pages" on prod, so retry once on the
+    // impersonating client and once on the plain one before FlareSolverr.
+    let last = "";
+    for attempt in 0..3 {
+        let http_html = "";
+        try {
+            http_html = if attempt < 2 { http_get_with_headers(url, get_headers()) } else { http_get_plain(url, get_headers()) };
+        } catch {}
+        if http_html == () || http_html == "" { continue; }
+        if !is_cloudflare_page(http_html) { return http_html; }
+        last = http_html;
+    }
 
     if flaresolverr_is_available() {
         try {
@@ -55,7 +64,7 @@ fn fetch_html(url) {
         }
     }
 
-    http_html
+    last
 }
 
 fn get_source_info() {
@@ -133,7 +142,31 @@ fn get_popular(page, auth) {
     browse_list(page)
 }
 
+/// The site matches the query as one substring of the stored title, so a
+/// title with an apostrophe or colon ("Hero’s", "Trait Master: Limitless")
+/// finds nothing as typed. Search the longest clean run of words first, then
+/// the other runs, and keep the first that finds something.
 fn search_series(query, page, auth) {
+    let q = `${query}`;
+    for ch in ["’", "‘", "'", "\"", "“", "”", ":", "–", "—", "!", "?"] { q = q.replace(ch, "|"); }
+    let runs = [];
+    for part in q.split("|") {
+        let t = part.trim();
+        if t.len() >= 3 { runs.push(t); }
+    }
+    runs.sort(|a, b| b.len() - a.len());
+    if runs.len() == 0 { runs.push(`${query}`.trim()); }
+    let tried = 0;
+    for r in runs {
+        if tried >= 3 { break; }
+        tried += 1;
+        let res = search_once(r);
+        if res.series.len() > 0 { return res; }
+    }
+    #{ series: [], has_more: false, total: 0 }
+}
+
+fn search_once(query) {
     let encoded = url_encode(query);
     let url = `${BASE_URL}/search.php?manga=${encoded}`;
     let html = fetch_html(url);

@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "demonicscans",
   "name": "DemonicScans",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "Scraper for DemonicScans manga scanlation site.",
   "author": {
     "name": "Tsubaki Community",
