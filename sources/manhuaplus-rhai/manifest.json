@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "manhuaplus",
   "name": "ManhuaPlus",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "ManhuaPlus - Chinese manhua reader with large collection",
   "author": {
     "name": "Tsubaki Team",
@@ -48,7 +48,8 @@
     "tags": [
       "manhua",
       "manga",
-      "aggregator"
+      "aggregator",
+      "madara"
     ]
   },
   "rate_limiting": {

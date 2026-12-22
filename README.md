@@ -39,8 +39,9 @@ one (plugin, manifest; add an `icon.png`, then run `tsubaki-ext build`):
 
 | Template | Platform | Sources built from it |
 |---|---|---|
-| `scraper-mangathemesia` | Themesia "MangaReader" WordPress theme | Thunder Scans, Kingofshojo, Lagoon Scans, Madara Scans |
-| `scraper-iken` | Next.js CMS with a JSON API on `api.<domain>/api` | Vortex Scans, Ken Scans, Magus Manga, Nyx Scans (HiveToons runs it too) |
+| `scraper-mangathemesia` | Themesia "MangaReader" WordPress theme | Thunder Scans, Kingofshojo, Lagoon Scans, Madara Scans, Rokari Comics |
+| `scraper-madara` | Madara WordPress theme (WP-Manga) | MangaRead, ManhuaPlus, ManhwaTop, Mangasushi, Toonily |
+| `scraper-iken` | Next.js CMS with a JSON API on `api.<domain>/api` | Vortex Scans, Nyx Scans (HiveToons runs it too; Ken Scans and Magus Manga have moved off it) |
 | `scraper-nextcms` | Next.js platform with `/series/comic/{slug}` and `/api/search` | Drake Scans, Elf Toon, Valir Scans |
 
 ```bash
@@ -49,5 +50,12 @@ tsubaki-ext new iken vortexscans "Vortex Scans" https://vortexscans.org https://
 tsubaki-ext new nextcms drakescans "Drake Scans" https://drakecomic.net - 1.0.0
 ```
 
-Coin-locked early-access chapters are skipped by all three: they can't be
+Coin-locked early-access chapters are skipped by all of them: they can't be
 read for free, and they appear once the group unlocks them.
+
+A templated source keeps its per-site settings between the `SITE CONFIG`
+marker lines at the top of its `plugin.rhai`; everything else is the
+template's. Fix a platform bug in `templates/scraper-*/plugin.rhai`, then run
+`tsubaki-ext restamp` to rebuild every source built from it (and bump their
+versions). `tsubaki-ext validate` warns about a source that has drifted from
+its template, and `restamp --check` fails on it.

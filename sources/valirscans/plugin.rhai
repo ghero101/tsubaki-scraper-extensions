@@ -26,9 +26,11 @@
 // Novels share the catalogue (/series/novel/...) and are left out.
 // IDs: series id = slug; chapter id = "{slug}|{number}".
 
+// ==== SITE CONFIG (kept by `tsubaki-ext restamp`) ==========================
 const SITE_ID = "valirscans";
 const SITE_NAME = "Valir Scans";
 const BASE_URL = "https://valirscans.org";
+// ==== END SITE CONFIG ======================================================
 
 fn get_headers() {
     #{

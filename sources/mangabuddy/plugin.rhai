@@ -12,14 +12,16 @@
 //             -> props.pageProps.ssrItems[]  + props.pageProps.ssrPagination
 //   Search:   /search?q={query}&page={n}     (server-side filtered)
 //             -> same ssrItems / ssrPagination shape
-//   Series:   /{slug}                         e.g. /jinx
+//   Series:   /titles/{hsid}-{slug} since 2026-12 (/{slug} redirects there)
 //             -> props.pageProps.initialManga (newest 50 chapters only)
 //   Chapters: https://api.mangak.io/titles/{initialManga.id}/chapters
 //             -> data.chapters[] (all; `number` is the list position)
-//   Reader:   /{slug}/{chapter-slug}          e.g. /jinx/bounus-92-5
-//             -> props.pageProps.{...}.images[]  (array of full image URLs)
+//   Reader:   /titles/{hsid}-{slug}/{chid}-{chapter-slug} (old /{slug}/{chapter-slug}
+//             redirects) -> pageProps.initialChapter.pages[{url}] (2026-12;
+//             was .images[] before)
 //
-//   ssrItem / initialManga slug: take last path segment of `url` (e.g. "/jinx" -> "jinx")
+//   Series id = the bare slug (item.slug, or the URL with "titles/{hsid}-"
+//   stripped), so ids saved before the 2026-12 URL change still resolve.
 //   chapter id  : chapter `url` minus leading slash (e.g. "jinx/bounus-92-5")
 //   page images : full URLs on rx.*.org CDN; REQUIRE Referer: https://mangak.io/
 //
@@ -165,9 +167,17 @@ fn slug_from_url(url) {
     if path.ends_with("/") {
         path = path.sub_string(0, path.len() - 1);
     }
-    // Series slug is the single segment (series URLs are /{slug}); if a longer
-    // path is given, take the FIRST segment as the series slug.
+    // Since 2026-12 series URLs are /titles/{hsid}-{slug} (the old /{slug}
+    // still redirects there). The id stays the bare slug so links saved before
+    // the change keep working: drop the "titles/" segment and the hsid.
     let parts = path.split("/");
+    if parts.len() > 1 && parts[0] == "titles" {
+        let seg = parts[1];
+        let dash = seg.index_of("-");
+        if dash > 0 { return seg.sub_string(dash + 1); }
+        return seg;
+    }
+    // Older layout: /{slug}[/chapter]; take the FIRST segment.
     if parts.len() > 0 && parts[0] != "" {
         return parts[0];
     }
@@ -247,9 +257,9 @@ fn num_to_str(n) {
 /// Build a search/browse series-card map from an ssrItem object
 fn item_to_series(item) {
     let url = get_str(item, "url");
-    let slug = slug_from_url(url);
+    let slug = get_str(item, "slug");
     if slug == "" {
-        slug = get_str(item, "slug");
+        slug = slug_from_url(url);
     }
     let title = get_str(item, "name");
     let cover = make_absolute_url(get_str(item, "cover"));
@@ -679,7 +689,11 @@ fn get_chapter_pages(chapter_id, auth) {
         // full CDN URLs). Fall back to a top-level `images` array, then to any
         // nested map exposing an `images` array.
         let ic = props["initialChapter"];
-        if type_of(ic) == "map" && type_of(ic["images"]) == "array" {
+        if type_of(ic) == "map" && type_of(ic["pages"]) == "array" {
+            // 2026-12 layout: pages: [{url, width, height}]
+            images = ic["pages"];
+        }
+        if type_of(images) != "array" && type_of(ic) == "map" && type_of(ic["images"]) == "array" {
             images = ic["images"];
         }
         if type_of(images) != "array" && type_of(props["images"]) == "array" {

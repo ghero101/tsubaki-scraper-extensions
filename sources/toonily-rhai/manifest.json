@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "toonily",
   "name": "Toonily",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Toonily - Korean manhwa and webtoon reader",
   "author": {
     "name": "Tsubaki Team",
@@ -48,7 +48,8 @@
     "tags": [
       "manhwa",
       "webtoon",
-      "adult"
+      "adult",
+      "madara"
     ],
     "default_series_type": "manhwa",
     "content_formats": [

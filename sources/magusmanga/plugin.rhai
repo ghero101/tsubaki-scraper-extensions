@@ -1,60 +1,53 @@
 // Magus Manga Scraper Add-on (Rhai)
 // Scanlation group site: https://magustoon.org
 //
-// Built from templates/scraper-iken: the Next.js scanlation CMS that HiveToons,
-// Vortex Scans, Ken Scans, Magus Manga, Nyx Scans and others run. Each site
-// exposes the same public JSON API on api.<domain>/api; only the constants at
-// the top differ between sites.
+// Magus left the iken CMS in late 2026 (api.magustoon.org/api/query now 404s)
+// for an Angular site on a REST API at api.magustoon.org/api/v1 (verified
+// 2026-12-22 against the site's own requests):
 //
-//   Browse/search: GET {API}/query?page&perPage&orderBy&order[&query_string]
-//                  -> {posts:[{id, slug, postTitle, featuredImage, seriesType,
-//                      seriesStatus, genres, author, artist, ...}], totalCount}
-//   Chapters:      GET {API}/post/chapters?postId={id}
-//                  -> [{number, slug, title, createdAt, isLocked, price}]
-//                  Coin-locked early-access chapters (isLocked) are skipped:
-//                  they can't be read for free, and they show up here once
-//                  the group unlocks them.
-//   Pages:         chapter page HTML {BASE}/series/{slug}/{chapterSlug}; the
-//                  page images are the /upload/series/<folder>/... URLs in its
-//                  server-rendered payload. Site chrome from the same bucket
-//                  (/upload/series/featured/, /upload/settings/) is dropped.
+//   List:     GET {API}/series?page&perPage&sort   sort = latest | newest |
+//             popular | alphabetical  -> {data:[{id, slug, title,
+//             alternativeTitles, cover, type, status}], totalItems,
+//             totalPages, current, next}
+//   Search:   GET {API}/series/search?q&page&perPage   (same shape)
+//   Series:   GET {API}/series/{slug} -> {..., description (HTML), author,
+//             artist, genres:[{name}], releaseDate}
+//   Chapters: GET {API}/series/{slug}/chapters?page&perPage (newest first,
+//             up to 100 per page) -> {data:[{slug, number, title, isFree,
+//             requiresPurchase, createdAt}], next}
+//   Pages:    GET {API}/series/{slug}/chapters/{chapterSlug}
+//             -> {images:[{url, order}], requiresPurchase}
 //
-// Novels share the catalogue on some sites (seriesType "NOVEL") and are
-// filtered out: they have no page images.
+// Coin-priced chapters (requiresPurchase) are skipped: they can't be read for
+// free and show up once they become free. Novels share the catalogue and are
+// dropped (no page images).
 //
-// IDs: series id = slug; chapter id = "{seriesSlug}|{chapterSlug}" ('|' keeps
-// it a single path segment for the server's routes).
+// IDs are unchanged from the iken version: series id = slug; chapter id =
+// "{seriesSlug}|{chapterSlug}".
 
 const SITE_ID = "magusmanga";
 const SITE_NAME = "Magus Manga";
 const BASE_URL = "https://magustoon.org";
-const API_URL = "https://api.magustoon.org/api";
-// (Not a const: the host only exposes string constants inside functions.)
-fn per_page() { 20 }
+const API_URL = "https://api.magustoon.org/api/v1";
+// (Not consts: the host only exposes string constants inside functions.)
+fn per_page() { 24 }
+fn chapters_per_page() { 100 }
 
 fn get_headers() {
     #{
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/json, text/html;q=0.9, */*;q=0.8",
-        "Origin": BASE_URL,
+        "Accept": "application/json, text/plain, */*",
         "Referer": BASE_URL + "/"
     }
 }
 
-fn fetch(url) {
+fn fetch_json(url) {
     let body = "";
     try { body = http_get_with_headers(url, get_headers()); } catch { body = ""; }
-    if body == () { body = ""; }
-    if body == "" {
+    if body == () || body == "" {
         try { body = http_get_plain(url, get_headers()); } catch { body = ""; }
-        if body == () { body = ""; }
     }
-    body
-}
-
-fn fetch_json(url) {
-    let body = fetch(url);
-    if body == "" { return (); }
+    if body == () || body == "" { return (); }
     let data = ();
     try { data = json_parse(body); } catch { data = (); }
     data
@@ -83,14 +76,12 @@ fn strip_html(s) {
     let t = `${s}`;
     t = t.replace("<br>", "\n").replace("<br/>", "\n").replace("<br />", "\n");
     t = t.replace("</p>", "\n\n");
-    let tags = regex_find_all("<[^>]+>", t);
-    for tag in tags { t = t.replace(tag, ""); }
+    for tag in regex_find_all("<[^>]+>", t) { t = t.replace(tag, ""); }
     t.replace("&amp;", "&").replace("&quot;", "\"").replace("&#39;", "'").replace("&nbsp;", " ").trim()
 }
 
 fn map_status(raw) {
     let s = str_or(raw, "").to_lower();
-    if s == "" { return (); }
     if s.contains("ongoing") { return "ongoing"; }
     if s.contains("complete") { return "completed"; }
     if s.contains("hiatus") { return "hiatus"; }
@@ -98,34 +89,20 @@ fn map_status(raw) {
     ()
 }
 
-fn is_novel(item) {
-    str_or(item["seriesType"], "").to_upper() == "NOVEL"
-}
-
 fn slug_of(id_or_url) {
     let s = `${id_or_url}`.trim();
     let i = s.index_of("/series/");
     if i >= 0 { s = s.sub_string(i + 8); }
-    s = s.split("?")[0];
-    s = s.split("/")[0];
-    s = s.split("|")[0];
-    s
+    s.split("?")[0].split("/")[0].split("|")[0]
 }
 
+/// Series map from a list item or the detail object; () for novels.
 fn parse_item(item) {
     if type_of(item) != "map" { return (); }
-    if is_novel(item) { return (); }
+    if str_or(item["type"], "").to_upper() == "NOVEL" { return (); }
     let slug = str_or(item["slug"], "");
-    let title = str_or(item["postTitle"], "");
+    let title = str_or(item["title"], "");
     if slug == "" || title == "" { return (); }
-
-    let genres = [];
-    if item["genres"] != () {
-        for g in item["genres"] {
-            let name = if type_of(g) == "map" { str_or(g["name"], "") } else { str_or(g, "") };
-            if name != "" && !genres.contains(name) { genres.push(name); }
-        }
-    }
 
     let alt = [];
     let raw_alt = item["alternativeTitles"];
@@ -134,144 +111,117 @@ fn parse_item(item) {
     } else if type_of(raw_alt) == "array" {
         for p in raw_alt { let t = str_or(p, ""); if t != "" && t != title { alt.push(t); } }
     }
-
+    let genres = [];
+    if type_of(item["genres"]) == "array" {
+        for g in item["genres"] {
+            let name = if type_of(g) == "map" { str_or(g["name"], "") } else { str_or(g, "") };
+            if name != "" && !genres.contains(name) { genres.push(name); }
+        }
+    }
     let authors = [];
     let a = str_or(item["author"], "");
     if a != "" { authors.push(a); }
     let artists = [];
     let r = str_or(item["artist"], "");
     if r != "" { artists.push(r); }
-
     let year = ();
-    let ry = str_or(item["releaseYear"], "");
-    if ry != "" { let y = regex_find("(19|20)\\d\\d", ry); if y != "" { year = parse_int(y); } }
-
-    let description = strip_html(item["postContent"]);
+    let y = regex_find("(19|20)\\d\\d", str_or(item["releaseDate"], ""));
+    if y != "" { year = parse_int(y); }
+    let description = strip_html(item["description"]);
 
     #{
         id: slug,
         title: title,
         url: `${BASE_URL}/series/${slug}`,
-        cover_url: item["featuredImage"],
+        cover_url: item["cover"],
         description: if description == "" { () } else { description },
         alternate_titles: alt,
         authors: authors,
         artists: artists,
-        status: map_status(item["seriesStatus"]),
+        status: map_status(item["status"]),
         genres: genres,
         tags: [],
         year: year,
         content_rating: "suggestive",
-        extra: #{ source_name: SITE_NAME, post_id: item["id"], type: item["seriesType"] }
+        extra: #{ source_name: SITE_NAME, post_id: item["id"], type: item["type"] }
     }
 }
 
-fn query(page, order_by, q) {
-    let p = if page < 1 { 1 } else { page };
-    let url = `${API_URL}/query?page=${p}&perPage=${per_page()}&series_type=Comic&adult=true&order=desc&orderBy=${order_by}&status=All&tags_ids=[]`;
-    if q != "" { url += `&query_string=${url_encode(q)}`; }
+/// One page of a list endpoint as {series, has_more}.
+fn list(url) {
     let data = fetch_json(url);
-    if type_of(data) != "map" || data["posts"] == () {
-        return #{ series: [], has_more: false, total: 0 };
+    if type_of(data) != "map" || type_of(data["data"]) != "array" {
+        return #{ series: [], has_more: false };
     }
     let series = [];
-    for item in data["posts"] {
+    for item in data["data"] {
         let s = parse_item(item);
         if s != () { series.push(s); }
     }
-    let total = if data["totalCount"] != () { data["totalCount"] } else { 0 };
-    #{ series: series, has_more: p * per_page() < total, total: total }
+    #{ series: series, has_more: data["next"] != () }
 }
 
+fn page_of(page) { if page < 1 { 1 } else { page } }
+
 fn get_latest_updates(page, auth) {
-    let r = query(page, "updated_at", "");
-    #{ series: r.series, has_more: r.has_more }
+    list(`${API_URL}/series?page=${page_of(page)}&perPage=${per_page()}&sort=latest`)
 }
 
 fn get_popular(page, auth) {
-    query(page, "totalViews", "").series
+    list(`${API_URL}/series?page=${page_of(page)}&perPage=${per_page()}&sort=popular`).series
 }
 
-// Full catalog sync: every comic on the site, by title (orderBy=postTitle is
-// the one stable order the API honours), paged until totalCount is reached.
+// Full catalog sync: alphabetical is the one stable order.
 fn get_catalog(page, auth) {
-    let r = query(page, "postTitle", "");
-    #{ series: r.series, has_more: r.has_more }
+    list(`${API_URL}/series?page=${page_of(page)}&perPage=${per_page()}&sort=alphabetical`)
 }
 
 fn search_series(q, page, auth) {
-    query(page, "updated_at", q.trim())
-}
-
-/// The API has no by-slug detail route, so find the series through a title
-/// search on its slug and pick the exact slug match.
-fn find_item(slug) {
-    // Direct lookup by slug ({post:{...}}); the title search below misses
-    // slugs that don't read like the title ("a-stepmother-s-m-rchen" for
-    // "A Stepmother's Märchen").
-    let direct = fetch_json(`${API_URL}/post?postSlug=${url_encode(slug)}`);
-    if type_of(direct) == "map" && type_of(direct["post"]) == "map" && str_or(direct["post"]["slug"], "") != "" {
-        return direct["post"];
-    }
-    let terms = [slug.replace("-", " "), slug];
-    for t in terms {
-        let url = `${API_URL}/query?page=1&perPage=${per_page()}&series_type=Comic&adult=true&order=desc&orderBy=updated_at&status=All&tags_ids=[]&query_string=${url_encode(t)}`;
-        let data = fetch_json(url);
-        if type_of(data) != "map" || data["posts"] == () { continue; }
-        for item in data["posts"] {
-            if str_or(item["slug"], "") == slug { return item; }
-        }
-    }
-    ()
+    let r = list(`${API_URL}/series/search?q=${url_encode(q.trim())}&page=${page_of(page)}&perPage=${per_page()}`);
+    #{ series: r.series, has_more: r.has_more, total: () }
 }
 
 fn get_series(id_or_url, auth) {
     let slug = slug_of(id_or_url);
-    let item = find_item(slug);
-    if item == () { throw `${SITE_NAME}: series '${slug}' not found`; }
+    let item = fetch_json(`${API_URL}/series/${url_encode(slug)}`);
+    if type_of(item) != "map" || item["slug"] == () { throw `${SITE_NAME}: series '${slug}' not found`; }
     let s = parse_item(item);
     if s == () { throw `${SITE_NAME}: '${slug}' is not a comic`; }
-
-    // The query result usually omits the synopsis; the series page's
-    // og:description carries it.
-    if s.description == () {
-        let page = fetch(`${BASE_URL}/series/${slug}`);
-        let m = regex_find("og:description\" content=\"[^\"]+", page);
-        if m != "" {
-            let d = strip_html(m.replace("og:description\" content=\"", ""));
-            if d != "" { s.description = d; }
-        }
-    }
     s
 }
 
 fn get_chapters(series_id, auth) {
     let slug = slug_of(series_id);
-    let item = find_item(slug);
-    if item == () { throw `${SITE_NAME}: series '${slug}' not found`; }
-    let data = fetch_json(`${API_URL}/post/chapters?postId=${item["id"]}`);
-    if type_of(data) == "map" && data["chapters"] != () { data = data["chapters"]; }
-    if type_of(data) != "array" { return []; }
-
     let chapters = [];
-    for ch in data {
-        if ch["isLocked"] == true { continue; }
-        let ch_slug = str_or(ch["slug"], "");
-        if ch_slug == "" { continue; }
-        let number = str_or(ch["number"], "0");
-        if number.ends_with(".0") { number = number.sub_string(0, number.len() - 2); }
-        let title = str_or(ch["title"], "");
-        let c = #{
-            id: `${slug}|${ch_slug}`,
-            series_id: slug,
-            number: number,
-            title: if title == "" { `Chapter ${number}` } else { `Chapter ${number}: ${title}` },
-            language: "en",
-            scanlator: SITE_NAME,
-            url: `${BASE_URL}/series/${slug}/${ch_slug}`
-        };
-        if ch["createdAt"] != () { c.published_at = ch["createdAt"]; }
-        chapters.push(c);
+    let page = 1;
+    while page <= 50 {
+        let data = fetch_json(`${API_URL}/series/${url_encode(slug)}/chapters?page=${page}&perPage=${chapters_per_page()}`);
+        if type_of(data) != "map" || type_of(data["data"]) != "array" {
+            if page == 1 { throw `${SITE_NAME}: no chapter list for '${slug}'`; }
+            break;
+        }
+        for ch in data["data"] {
+            if ch["requiresPurchase"] == true { continue; }
+            if ch["publishStatus"] != () && str_or(ch["publishStatus"], "PUBLIC") != "PUBLIC" { continue; }
+            let ch_slug = str_or(ch["slug"], "");
+            if ch_slug == "" { continue; }
+            let number = str_or(ch["number"], "0");
+            if number.ends_with(".0") { number = number.sub_string(0, number.len() - 2); }
+            let title = str_or(ch["title"], "");
+            let c = #{
+                id: `${slug}|${ch_slug}`,
+                series_id: slug,
+                number: number,
+                title: if title == "" { `Chapter ${number}` } else { `Chapter ${number}: ${title}` },
+                language: "en",
+                scanlator: SITE_NAME,
+                url: `${BASE_URL}/series/${slug}/${ch_slug}`
+            };
+            if ch["createdAt"] != () { c.published_at = ch["createdAt"]; }
+            chapters.push(c);
+        }
+        if data["next"] == () { break; }
+        page += 1;
     }
     chapters
 }
@@ -291,18 +241,16 @@ fn get_chapter_pages(chapter_id, auth) {
         slug = parts[0];
         if parts.len() > 1 { ch_slug = parts[1]; }
     }
-    let url = `${BASE_URL}/series/${slug}/${ch_slug}`;
-    let html = fetch(url);
-    if html == "" { throw `${SITE_NAME}: could not load ${url}`; }
-
-    let found = regex_find_all("https://[^\"'\\s\\\\]+/upload/series/[^\"'\\s\\\\]+\\.(?:webp|jpe?g|png|gif|avif)", html);
+    let data = fetch_json(`${API_URL}/series/${url_encode(slug)}/chapters/${url_encode(ch_slug)}`);
+    if type_of(data) != "map" { throw `${SITE_NAME}: could not load chapter ${slug}/${ch_slug}`; }
+    if data["requiresPurchase"] == true { throw `${SITE_NAME}: chapter ${ch_slug} is coin-locked`; }
+    let images = data["images"];
+    if type_of(images) != "array" { return []; }
     let pages = [];
-    let seen = #{};
     let idx = 0;
-    for u in found {
-        if u.contains("/upload/series/featured/") || u.contains("/upload/settings/") { continue; }
-        if seen.contains(u) { continue; }
-        seen[u] = true;
+    for img in images {
+        let u = if type_of(img) == "map" { str_or(img["url"], "") } else { str_or(img, "") };
+        if u == "" { continue; }
         pages.push(#{ index: idx, url: u, headers: #{ "Referer": BASE_URL + "/" }, referer: BASE_URL + "/" });
         idx += 1;
     }

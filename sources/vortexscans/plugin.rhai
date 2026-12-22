@@ -25,18 +25,21 @@
 // IDs: series id = slug; chapter id = "{seriesSlug}|{chapterSlug}" ('|' keeps
 // it a single path segment for the server's routes).
 
+// ==== SITE CONFIG (kept by `tsubaki-ext restamp`) ==========================
 const SITE_ID = "vortexscans";
 const SITE_NAME = "Vortex Scans";
 const BASE_URL = "https://vortexscans.org";
 const API_URL = "https://api.vortexscans.org/api";
 // (Not a const: the host only exposes string constants inside functions.)
 fn per_page() { 20 }
+// ==== END SITE CONFIG ======================================================
 
 fn get_headers() {
     #{
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "application/json, text/html;q=0.9, */*;q=0.8",
-        "Origin": BASE_URL,
+        // No Origin header: the sites' WAF answers 403 to a cross-origin
+        // request from a non-browser (Nyx Scans, checked 2026-12-22).
         "Referer": BASE_URL + "/"
     }
 }

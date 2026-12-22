@@ -26,9 +26,11 @@
 // Novels share the catalogue (/series/novel/...) and are left out.
 // IDs: series id = slug; chapter id = "{slug}|{number}".
 
+// ==== SITE CONFIG (kept by `tsubaki-ext restamp`) ==========================
 const SITE_ID = "{{ID}}";
 const SITE_NAME = "{{NAME}}";
 const BASE_URL = "{{BASE_URL}}";
+// ==== END SITE CONFIG ======================================================
 
 fn get_headers() {
     #{

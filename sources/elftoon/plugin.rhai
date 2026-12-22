@@ -26,9 +26,11 @@
 // Novels share the catalogue (/series/novel/...) and are left out.
 // IDs: series id = slug; chapter id = "{slug}|{number}".
 
+// ==== SITE CONFIG (kept by `tsubaki-ext restamp`) ==========================
 const SITE_ID = "elftoon";
 const SITE_NAME = "Elf Toon";
 const BASE_URL = "https://elftoon.net";
+// ==== END SITE CONFIG ======================================================
 
 fn get_headers() {
     #{
