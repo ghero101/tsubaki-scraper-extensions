@@ -1,6 +1,6 @@
 {
-  "version": 127,
-  "updated_at": "2026-12-16T04:10:42Z",
+  "version": 128,
+  "updated_at": "2026-12-22T06:09:57Z",
   "addons": [
     {
       "id": "asurascans",
@@ -140,16 +140,16 @@
     {
       "id": "demonicscans",
       "name": "DemonicScans",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "description": "Scraper for DemonicScans manga scanlation site.",
       "author": "Tsubaki Community",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/demonicscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-9.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-10.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/demonicscans/manifest.json",
-      "latest_version": "1.0.9",
+      "latest_version": "1.0.10",
       "versions": {
         "1.0.8": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-8.zip",
@@ -184,6 +184,11 @@
         "1.0.9": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-9.zip",
           "released_at": "2026-12-01T01:11:33Z",
+          "changelog": "Updated"
+        },
+        "1.0.10": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/demonicscans/demonicscans_1-0-10.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       },
@@ -1544,16 +1549,16 @@
     {
       "id": "mangabuddy",
       "name": "MangaBuddy",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "MangaBuddy / MangaK - Popular manga, manhwa, and manhua aggregator",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangabuddy-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangabuddy/mangabuddy_1-2-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangabuddy/mangabuddy_1-2-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangabuddy/manifest.json",
-      "latest_version": "1.2.0",
+      "latest_version": "1.2.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangabuddy-rhai/mangabuddy-rhai_1-0-0.zip",
@@ -1579,22 +1584,27 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangabuddy/mangabuddy_1-2-0.zip",
           "released_at": "2026-12-01T04:14:29Z",
           "changelog": "Updated"
+        },
+        "1.2.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangabuddy/mangabuddy_1-2-1.zip",
+          "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
         }
       }
     },
     {
       "id": "toonily",
       "name": "Toonily",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "description": "Toonily - Korean manhwa and webtoon reader",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": true,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/toonily-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-1-2.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/toonily-rhai/manifest.json",
-      "latest_version": "1.1.2",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.3": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-0-3.zip",
@@ -1624,6 +1634,11 @@
         "1.1.2": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-1-2.zip",
           "released_at": "2026-12-16T04:10:42Z",
+          "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/toonily-rhai/toonily-rhai_1-2-0.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
@@ -1697,16 +1712,16 @@
     {
       "id": "manhuaplus",
       "name": "ManhuaPlus",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "ManhuaPlus - Chinese manhua reader with large collection",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manhuaplus-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuaplus-rhai/manhuaplus-rhai_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuaplus-rhai/manhuaplus-rhai_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manhuaplus-rhai/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuaplus-rhai/manhuaplus-rhai_1-0-0.zip",
@@ -1721,6 +1736,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuaplus-rhai/manhuaplus-rhai_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuaplus-rhai/manhuaplus-rhai_1-2-0.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
@@ -1769,16 +1789,16 @@
     {
       "id": "mangareader",
       "name": "MangaReader",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "MangaReader.to - Massive manga, manhwa, and manhua library",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangareader-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangareader-rhai/mangareader-rhai_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangareader-rhai/mangareader-rhai_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangareader-rhai/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangareader-rhai/mangareader-rhai_latest.zip",
@@ -1803,6 +1823,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangareader-rhai/mangareader-rhai_1-1-0.zip",
           "released_at": "2026-11-12T01:28:02Z",
+          "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangareader-rhai/mangareader-rhai_1-2-0.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
@@ -1897,16 +1922,16 @@
     {
       "id": "manhuafast",
       "name": "ManhuaFast",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "ManhuaFast - Manhua, manhwa, and manga reader",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manhuafast-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-1-1.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manhuafast-rhai/manifest.json",
-      "latest_version": "1.1.1",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-0-0.zip",
@@ -1931,6 +1956,11 @@
         "1.1.1": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-1-1.zip",
           "released_at": "2026-12-04T02:40:03Z",
+          "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhuafast-rhai/manhuafast-rhai_1-2-0.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
@@ -2055,16 +2085,16 @@
     {
       "id": "mangaread",
       "name": "MangaRead",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "MangaRead - Manga, manhwa, and webtoon reader",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangaread-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangaread-rhai/mangaread-rhai_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangaread-rhai/mangaread-rhai_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangaread-rhai/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangaread-rhai/mangaread-rhai_1-0-0.zip",
@@ -2085,22 +2115,27 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangaread-rhai/mangaread-rhai_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
           "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangaread-rhai/mangaread-rhai_1-2-0.zip",
+          "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
         }
       }
     },
     {
       "id": "manhwatop",
       "name": "ManhwaTop",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "ManhwaTop - Manhwa, manga, and manhua reader",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manhwatop-rhai/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhwatop-rhai/manhwatop-rhai_1-2-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhwatop-rhai/manhwatop-rhai_1-3-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/manhwatop-rhai/manifest.json",
-      "latest_version": "1.2.0",
+      "latest_version": "1.3.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhwatop-rhai/manhwatop-rhai_1-0-0.zip",
@@ -2120,6 +2155,11 @@
         "1.2.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhwatop-rhai/manhwatop-rhai_1-2-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.3.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/manhwatop-rhai/manhwatop-rhai_1-3-0.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
@@ -2204,16 +2244,16 @@
     {
       "id": "thunderscans",
       "name": "Thunder Scans",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Thunder Scans — read chapters straight from the scanlation group's own site (en-thunderscans.com).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/thunderscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/thunderscans/thunderscans_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/thunderscans/thunderscans_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/thunderscans/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/thunderscans/thunderscans_1-0-0.zip",
@@ -2229,22 +2269,27 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/thunderscans/thunderscans_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
           "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/thunderscans/thunderscans_1-1-1.zip",
+          "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
         }
       }
     },
     {
       "id": "kingofshojo",
       "name": "Kingofshojo",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Kingofshojo — read chapters straight from the scanlation group's own site (kingofshojo.com).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/kingofshojo/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kingofshojo/kingofshojo_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kingofshojo/kingofshojo_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/kingofshojo/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kingofshojo/kingofshojo_1-0-0.zip",
@@ -2260,22 +2305,27 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kingofshojo/kingofshojo_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
           "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/kingofshojo/kingofshojo_1-1-1.zip",
+          "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
         }
       }
     },
     {
       "id": "lagoonscans",
       "name": "Lagoon Scans",
-      "version": "1.1.0",
-      "description": "Lagoon Scans — read chapters straight from the scanlation group's own site (lagoonscans.com).",
+      "version": "1.1.1",
+      "description": "Lagoon Scans — read chapters straight from the scanlation group's own site (lagoonscans.net).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/lagoonscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/lagoonscans/lagoonscans_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/lagoonscans/lagoonscans_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/lagoonscans/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/lagoonscans/lagoonscans_1-0-0.zip",
@@ -2291,22 +2341,27 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/lagoonscans/lagoonscans_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
           "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/lagoonscans/lagoonscans_1-1-1.zip",
+          "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
         }
       }
     },
     {
       "id": "madarascans",
       "name": "Madara Scans",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Madara Scans — read chapters straight from the scanlation group's own site (madarascans.net).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/madarascans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/madarascans/madarascans_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/madarascans/madarascans_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/madarascans/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/madarascans/madarascans_1-0-0.zip",
@@ -2322,22 +2377,27 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/madarascans/madarascans_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
           "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/madarascans/madarascans_1-1-1.zip",
+          "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
         }
       }
     },
     {
       "id": "vortexscans",
       "name": "Vortex Scans",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Vortex Scans — read chapters straight from the scanlation group's own site (vortexscans.org).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/vortexscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/vortexscans/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-0-0.zip",
@@ -2352,6 +2412,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/vortexscans/vortexscans_1-1-1.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
@@ -2400,16 +2465,16 @@
     {
       "id": "magusmanga",
       "name": "Magus Manga",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Magus Manga — read chapters straight from the scanlation group's own site (magustoon.org).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/magusmanga/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/magusmanga/magusmanga_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/magusmanga/magusmanga_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/magusmanga/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/magusmanga/magusmanga_1-0-0.zip",
@@ -2425,22 +2490,27 @@
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/magusmanga/magusmanga_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
           "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/magusmanga/magusmanga_1-2-0.zip",
+          "released_at": "2026-12-22T06:09:57Z",
+          "changelog": "Updated"
         }
       }
     },
     {
       "id": "nyxscans",
       "name": "Nyx Scans",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Nyx Scans — read chapters straight from the scanlation group's own site (nyxscans.com).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/nyxscans/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/nyxscans/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-0-0.zip",
@@ -2455,6 +2525,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/nyxscans/nyxscans_1-1-1.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
@@ -2591,16 +2666,16 @@
     {
       "id": "rokaricomics",
       "name": "Rokari Comics",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Rokari Comics — read chapters straight from the scanlation group's own site (rokaricomics.com).",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/rokaricomics/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rokaricomics/rokaricomics_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rokaricomics/rokaricomics_1-1-1.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/rokaricomics/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.1.1",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rokaricomics/rokaricomics_1-0-0.zip",
@@ -2610,6 +2685,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rokaricomics/rokaricomics_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.1.1": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/rokaricomics/rokaricomics_1-1-1.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
@@ -2643,16 +2723,16 @@
     {
       "id": "mangasushi",
       "name": "Mangasushi",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Mangasushi (mangasushi.org): manga straight from the Mangasushi scanlation group's own site.",
       "author": "Tsubaki Team",
       "technology": "rhai",
       "addon_type": "scraper",
       "nsfw": false,
       "icon_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangasushi/icon.png",
-      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangasushi/mangasushi_1-1-0.zip",
+      "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangasushi/mangasushi_1-2-0.zip",
       "manifest_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/sources/mangasushi/manifest.json",
-      "latest_version": "1.1.0",
+      "latest_version": "1.2.0",
       "versions": {
         "1.0.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangasushi/mangasushi_1-0-0.zip",
@@ -2662,6 +2742,11 @@
         "1.1.0": {
           "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangasushi/mangasushi_1-1-0.zip",
           "released_at": "2026-11-13T16:23:08Z",
+          "changelog": "Updated"
+        },
+        "1.2.0": {
+          "download_url": "https://raw.githubusercontent.com/ghero101/tsubaki-scraper-extensions/master/dist/mangasushi/mangasushi_1-2-0.zip",
+          "released_at": "2026-12-22T06:09:57Z",
           "changelog": "Updated"
         }
       }
