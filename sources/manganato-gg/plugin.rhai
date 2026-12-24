@@ -429,7 +429,7 @@ fn search_series(query, page, auth) {
         series.push(#{
             id: slug,
             title: title,
-            url: `/manga/${slug}`,
+            url: `${get_mirror()}/manga/${slug}`,
             cover_url: cover_url,
             alternate_titles: [],
             authors: authors,
@@ -649,6 +649,20 @@ fn get_series(id_or_url, auth) {
 }
 
 /// Get all chapters for a series
+/// The JSON chapter list can repeat a chapter (the same slug on two pages),
+/// which breaks the output contract (duplicate_id). Keep the first.
+fn dedupe_chapters(chapters) {
+    let seen = #{};
+    let out = [];
+    for ch in chapters {
+        let k = ch.id;
+        if seen.contains(k) { continue; }
+        seen[k] = true;
+        out.push(ch);
+    }
+    out
+}
+
 fn get_chapters(series_id, auth) {
     let slug = series_id;
 
@@ -703,7 +717,7 @@ fn get_chapters(series_id, auth) {
                             volume: (),
                             language: "en",
                             scanlator: (),
-                            url: chapter_path,
+                            url: `${get_mirror()}${chapter_path}`,
                             published_at: ch["updated_at"],
                             page_count: (),
                             extra: #{}
@@ -715,7 +729,7 @@ fn get_chapters(series_id, auth) {
         if !more { break; }
     }
     if chapters.len() > 0 {
-        return chapters;
+        return dedupe_chapters(chapters);
     }
 
     // Fallback: scrape the static page, but ONLY links under this series' slug
@@ -752,14 +766,14 @@ fn get_chapters(series_id, auth) {
             volume: (),
             language: "en",
             scanlator: (),
-            url: chapter_path,
+            url: `${get_mirror()}${chapter_path}`,
             published_at: (),
             page_count: (),
             extra: #{}
         });
     }
 
-    chapters
+    dedupe_chapters(chapters)
 }
 
 /// Get page URLs for a chapter
@@ -1002,7 +1016,7 @@ fn nato_listing(base, page) {
         series.push(#{
             id: slug,
             title: title,
-            url: `/manga/${slug}`,
+            url: `${get_mirror()}/manga/${slug}`,
             cover_url: cover_url,
             updated_at: ()
         });
